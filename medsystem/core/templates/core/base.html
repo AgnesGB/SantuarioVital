@@ -5,129 +5,158 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edda - {% block title %}{% endblock %}</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    {% include 'core/_tema.html' %}
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#3b82f6',
-                        secondary: '#8b5cf6',
-                        accent: '#06b6d4',
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-        body {
-            font-family: 'Inter', sans-serif;
-        }
-        .gradient-bg {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        }
-        .card-hover {
-            transition: all 0.3s ease;
-        }
-        .card-hover:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-        }
+        body { font-family: 'Inter', sans-serif; background-color: rgb(var(--n-bg)); color: rgb(var(--n-ink)); }
+        /* títulos com a fonte de pergaminho (Cinzel), como no rpgarchive */
+        main h1, main h2 { font-family: 'Cinzel', ui-serif, Georgia, serif; letter-spacing: .01em; }
+        .gradient-bg { background: linear-gradient(135deg, rgb(var(--c-amber-600)) 0%, rgb(var(--c-purple-600)) 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgba(0,0,0,.12), 0 10px 10px -5px rgba(0,0,0,.05); }
+        ::selection { background: rgb(var(--c-amber-500) / .35); }
+        :where(a, button, summary, [tabindex]):focus-visible { outline: 2px solid rgb(var(--c-amber-500)); outline-offset: 2px; border-radius: .5rem; }
+
+        /* topo e rodapé no estilo do rpgarchive */
+        .topo { background: rgb(var(--n-bg) / .92); backdrop-filter: blur(8px); border-bottom: 1px solid rgb(var(--n-line)); }
+        .marca { font-family: 'Cinzel', ui-serif, Georgia, serif; color: rgb(var(--a-ink)); letter-spacing: .06em; }
+        .nav-link { display:flex; align-items:center; gap:.5rem; padding:.45rem .75rem; border-radius:.5rem; font-size:.875rem;
+                    color: rgb(var(--c-gray-600)); transition: background-color .15s, color .15s; }
+        .nav-link:hover, .nav-link[aria-expanded="true"] { background: rgb(var(--c-gray-100)); color: rgb(var(--n-ink)); }
+        .nav-link.ativo { background: rgb(var(--c-gray-100)); color: rgb(var(--n-ink)); font-weight: 500; }
+        .nav-link i { color: rgb(var(--a-ink)); opacity: .85; }
+        .menu { background: rgb(var(--n-surface)); border: 1px solid rgb(var(--n-line)); border-radius: .75rem;
+                box-shadow: 0 12px 28px -8px rgba(0,0,0,.35); padding: .25rem; }
+        .menu a, .menu button { display:block; width:100%; text-align:left; padding:.5rem .75rem; border-radius:.5rem; font-size:.875rem;
+                color: rgb(var(--c-gray-700)); }
+        .menu a:hover, .menu button:hover { background: rgb(var(--c-gray-100)); color: rgb(var(--n-ink)); }
+        .menu i { width: 1.25rem; color: rgb(var(--a-ink)); }
+        .btn-tema { display:inline-flex; align-items:center; justify-content:center; width:2.25rem; height:2.25rem; border-radius:.5rem;
+                    color: rgb(var(--c-gray-600)); }
+        .btn-tema:hover { background: rgb(var(--c-gray-100)); color: rgb(var(--n-ink)); }
+        html[data-theme="dark"] .so-claro, html[data-theme="light"] .so-escuro { display: none; }
+        /* telas médias: o menu mostra só os ícones (o nome aparece ao passar o mouse) */
+        @media (max-width: 1279px) { .nav-centro .nav-link > span { display: none; } .nav-centro .nav-link { padding: .5rem .6rem; } }
+        .rodape { border-top: 1px solid rgb(var(--n-line)); color: rgb(var(--c-gray-500)); }
+
+        /* ---------- modo escuro: o que não dá pra resolver só com as variáveis de cor ---------- */
+        html[data-theme="dark"] .bg-white { background-color: rgb(var(--n-surface) / var(--tw-bg-opacity, 1)); }
+        /* fundos cinza-escuros com texto branco (selos) continuam escuros */
+        html[data-theme="dark"] .bg-gray-700, html[data-theme="dark"] .bg-gray-800, html[data-theme="dark"] .bg-gray-900 { background-color: rgb(68 64 60 / var(--tw-bg-opacity, 1)); }
+        html[data-theme="dark"] .hover\:bg-white:hover { background-color: rgb(var(--c-gray-100)); }
+        html[data-theme="dark"] .from-white { --tw-gradient-from: rgb(var(--n-surface)) var(--tw-gradient-from-position); --tw-gradient-to: rgb(var(--n-surface) / 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+        html[data-theme="dark"] .to-white { --tw-gradient-to: rgb(var(--n-surface)) var(--tw-gradient-to-position); }
+        /* cartões brancos ganham uma borda fina em vez de sombra clara */
+        html[data-theme="dark"] .bg-white:where(.rounded, .rounded-md, .rounded-lg, .rounded-xl, .rounded-2xl) { outline: 1px solid rgb(var(--n-line)); outline-offset: -1px; }
+        html[data-theme="dark"] :where(.shadow, .shadow-md, .shadow-lg, .shadow-xl, .shadow-2xl) { --tw-shadow-color: rgb(0 0 0 / .55); --tw-shadow: var(--tw-shadow-colored); }
+        /* campos de formulário */
+        html[data-theme="dark"] :where(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=submit]):not([type=button]), select, textarea) {
+            background-color: rgb(var(--c-gray-50)); color: rgb(var(--n-ink)); border-color: rgb(var(--c-gray-300)); }
+        html[data-theme="dark"] ::placeholder { color: rgb(var(--c-gray-400)); }
+        html[data-theme="dark"] img { opacity: .96; }
     </style>
     {% block extra_css %}
     {% endblock %}
 </head>
 
-<body class="bg-gray-50 flex flex-col min-h-screen">
+<body class="flex flex-col min-h-screen">
     <!-- Navbar -->
-    <nav class="bg-white shadow-lg">
+    <nav class="topo sticky top-0 z-40">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16">
+            <div class="flex justify-between items-center h-14 gap-3">
                 <div class="flex items-center">
-                    <a href="{% url 'home' %}" class="flex items-center">
-                        <span class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Edda</span>
+                    <a href="{% url 'home' %}" class="marca flex items-center gap-2 text-xl font-semibold">
+                        <i class="fas fa-feather-alt text-base"></i><span>Edda</span>
                     </a>
                 </div>
 
                 {% if user.is_authenticated %}
-                <div class="hidden md:flex items-center space-x-1">
+                <div class="nav-centro hidden md:flex items-center gap-0.5 min-w-0">
                     {% if is_medico_or_admin %}
-                    <a href="{% url 'paciente-list' %}" class="px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition flex items-center gap-2">
+                    <a href="{% url 'paciente-list' %}" class="nav-link">
                         <i class="fas fa-user-injured"></i>
                         <span>Pacientes</span>
                     </a>
                     {% endif %}
-                    <a href="{% url 'doenca-list' %}" class="px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition flex items-center gap-2">
+                    <a href="{% url 'doenca-list' %}" class="nav-link">
                         <i class="fas fa-disease"></i>
                         <span>Doenças</span>
                     </a>
-                    <a href="{% url 'raca-list' %}" class="px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition flex items-center gap-2">
-                        <i class="fas fa-users mr-2"></i>
+                    <a href="{% url 'raca-list' %}" class="nav-link">
+                        <i class="fas fa-users"></i>
                         <span>Raças</span>
                     </a>
-                    <a href="{% url 'besta-list' %}" class="px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition flex items-center gap-2">
+                    <a href="{% url 'besta-list' %}" class="nav-link">
                         <i class="fas fa-paw"></i>
                         <span>Bestiário</span>
                     </a>
                     <div class="relative">
-                        <button onclick="toggleDropdown('farmacia-dropdown')" class="px-4 py-2 rounded-lg text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition flex items-center gap-2">
+                        <button onclick="toggleDropdown('farmacia-dropdown')" class="nav-link">
                             <i class="fas fa-flask"></i>
                             <span>Farmácia</span>
                             <i class="fas fa-chevron-down text-xs"></i>
                         </button>
-                        <div id="farmacia-dropdown" class="absolute hidden bg-white shadow-lg rounded-lg mt-1 w-48 z-50 border border-gray-200">
-                            <a href="{% url 'ingrediente-list' %}" class="block px-4 py-2 text-gray-700 hover:bg-purple-50 rounded-t-lg transition">
+                        <div id="farmacia-dropdown" class="menu absolute hidden mt-1 w-52 z-50">
+                            <a href="{% url 'ingrediente-list' %}">
                                 <i class="fas fa-leaf mr-2"></i>Ingredientes
                             </a>
-                            <a href="{% url 'remedio-list' %}" class="block px-4 py-2 text-gray-700 hover:bg-purple-50 rounded-b-lg transition">
+                            <a href="{% url 'remedio-list' %}">
                                 <i class="fas fa-pills mr-2"></i>Remédios
                             </a>
                         </div>
                     </div>
-                    <a href="{% url 'relatorio-list' %}" class="px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition flex items-center gap-2">
+                    <a href="{% url 'relatorio-list' %}" class="nav-link">
                         <i class="fas fa-file-alt"></i>
                         <span>Expedições</span>
                     </a>
                     <div class="relative">
-                        <button onclick="toggleDropdown('acervo-dropdown')" class="px-4 py-2 rounded-lg text-gray-700 hover:bg-amber-50 hover:text-amber-700 transition flex items-center gap-2">
+                        <button onclick="toggleDropdown('acervo-dropdown')" class="nav-link">
                             <i class="fas fa-book-open"></i>
                             <span>Acervo</span>
                             <i class="fas fa-chevron-down text-xs"></i>
                         </button>
-                        <div id="acervo-dropdown" class="absolute hidden bg-white shadow-lg rounded-lg mt-1 w-48 z-50 border border-gray-200">
-                            <a href="{% url 'acervo' %}" class="block px-4 py-2 text-gray-700 hover:bg-amber-50 rounded-t-lg transition">
+                        <div id="acervo-dropdown" class="menu absolute hidden mt-1 w-52 z-50">
+                            <a href="{% url 'acervo' %}">
                                 <i class="fas fa-landmark mr-2"></i>Biblioteca
                             </a>
-                            <a href="{% url 'mapa-list' %}" class="block px-4 py-2 text-gray-700 hover:bg-amber-50 rounded-b-lg transition">
+                            <a href="{% url 'mapa-list' %}">
                                 <i class="fas fa-project-diagram mr-2"></i>Teorização
                             </a>
+                            {% if is_admin %}
+                            <a href="{% url 'lingua-pagina' %}">
+                                <i class="fas fa-language mr-2"></i>Língua Antiga
+                            </a>
+                            {% endif %}
                         </div>
                     </div>
                 </div>
 
-                <div class="flex items-center gap-4">
+                <div class="flex items-center gap-1">
+                    {% include 'core/_botao_tema.html' %}
                     <div class="relative">
-                        <button onclick="toggleDropdown('user-dropdown')" class="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-gray-100 transition">
-                            <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center text-white font-semibold">
+                        <button onclick="toggleDropdown('user-dropdown')" class="nav-link">
+                            <div class="w-8 h-8 bg-gradient-to-br from-amber-400 to-amber-700 rounded-full flex items-center justify-center text-white font-semibold shadow">
                                 {{ user.nickname|first|upper }}
                             </div>
-                            <span class="hidden md:block font-medium text-gray-700">{{ user.nickname }}</span>
+                            <span class="hidden md:block font-medium">{{ user.nickname }}</span>
                             <i class="fas fa-chevron-down text-xs text-gray-500"></i>
                         </button>
-                        <div id="user-dropdown" class="absolute right-0 hidden bg-white shadow-lg rounded-lg mt-1 w-48 z-50 border border-gray-200">
-                            <div class="px-4 py-2 border-b">
+                        <div id="user-dropdown" class="menu absolute right-0 hidden mt-1 w-52 z-50">
+                            <div class="px-3 py-2 mb-1 border-b border-gray-200">
                                 <p class="text-sm text-gray-500">Conectado como</p>
                                 <p class="font-medium text-gray-900">{{ user.nickname }}</p>
                             </div>
-                            <a href="{% url 'anotacao-list' %}" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition">
+                            <a href="{% url 'anotacao-list' %}">
                                 <i class="fas fa-book mr-2"></i>
                                 <span>Anotações</span>
                             </a>
                             <form action="{% url 'logout' %}" method="post">
                                 {% csrf_token %}
-                                <button type="submit" class="w-full text-left px-4 py-2 text-red-600 hover:bg-red-50 rounded-b-lg transition">
+                                <button type="submit" class="text-red-600">
                                     <i class="fas fa-sign-out-alt mr-2"></i>
                                     <span>Sair</span>
                                 </button>
@@ -136,8 +165,9 @@
                     </div>
                 </div>
                 {% else %}
-                <div class="flex items-center">
-                    <a href="{% url 'login' %}" class="px-6 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg hover:shadow-lg transition flex items-center gap-2">
+                <div class="flex items-center gap-1">
+                    {% include 'core/_botao_tema.html' %}
+                    <a href="{% url 'login' %}" class="px-5 py-2 bg-amber-500 text-stone-900 font-medium rounded-lg hover:bg-amber-400 transition flex items-center gap-2">
                         <i class="fas fa-sign-in-alt"></i>
                         <span>Entrar</span>
                     </a>
@@ -169,14 +199,10 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-gray-800 text-gray-300 mt-auto">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-            <div class="text-center">
-                <p class="text-sm">
-                    <strong class="text-white">Edda</strong> - Sistema de Gerenciamento do Reino de Edda
-                </p>
-                <p class="text-xs mt-2">© {% now "Y" %} - Todos os direitos reservados</p>
-            </div>
+    <footer class="rodape mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center">
+            <p class="text-sm"><span class="marca font-semibold">Edda</span> · Sistema de Gerenciamento do Reino de Edda</p>
+            <p class="text-xs mt-1 opacity-75">© {% now "Y" %} · Todos os direitos reservados</p>
         </div>
     </footer>
 
@@ -219,6 +245,22 @@
         });
     </script>
 
+    <script>
+        // dica com o nome em cada item do menu (útil quando só o ícone aparece)
+        document.querySelectorAll('.nav-centro .nav-link').forEach(a => {
+            const t = a.querySelector('span'); if (t && !a.title) a.title = t.textContent.trim();
+        });
+        // marca no menu a área em que a pessoa está
+        document.querySelectorAll('nav a.nav-link').forEach(a => {
+            const href = a.getAttribute('href');
+            if (href && href !== '/' && location.pathname.startsWith(href)) a.classList.add('ativo');
+        });
+        function alternarTema() {
+            const escuro = document.documentElement.dataset.theme !== 'dark';
+            document.documentElement.dataset.theme = escuro ? 'dark' : 'light';
+            try { localStorage.setItem('tema', escuro ? 'escuro' : 'claro'); } catch (e) {}
+        }
+    </script>
     {% block extra_js %}{% endblock %}
 </body>
 </html>

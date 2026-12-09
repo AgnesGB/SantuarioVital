@@ -5,7 +5,7 @@
 {% block content %}
 <div class="max-w-2xl mx-auto">
     <div class="flex items-center gap-4 mb-6">
-        <div class="w-14 h-14 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex items-center justify-center shadow-lg text-white text-2xl font-bold">
+        <div class="w-14 h-14 bg-gradient-to-br from-amber-500 to-amber-700 rounded-full flex items-center justify-center shadow-lg text-white text-2xl font-bold">
             {{ usuario.nickname|first|upper }}
         </div>
         <div>
@@ -28,7 +28,7 @@
             {% else %}<span></span>{% endif %}
             <div class="flex gap-3">
                 <a href="{% url 'home' %}" class="px-5 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition">Cancelar</a>
-                <button type="submit" class="px-5 py-2 bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-lg hover:shadow-lg transition font-medium">Salvar</button>
+                <button type="submit" class="px-5 py-2 bg-gradient-to-r from-amber-500 to-amber-700 text-white rounded-lg hover:shadow-lg transition font-medium">Salvar</button>
             </div>
         </div>
     </form>

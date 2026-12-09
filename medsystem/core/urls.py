@@ -16,7 +16,7 @@ from .views import (
     RemedioListView, RemedioDetailView, RemedioCreateView, RemedioUpdateView, RemedioDeleteView, alterar_tipo_usuario,
     UsuarioUpdateView, UsuarioDeleteView
 )
-from . import views_acervo
+from . import views_acervo, views_lingua
 from django.contrib.auth import views as auth_views
 from django.conf import settings
 from django.conf.urls.static import static
@@ -128,5 +128,15 @@ urlpatterns = [
     path('teorizacao/<int:pk>/sair/', views_acervo.mapa_sair, name='mapa-sair'),
     path('teorizacao/compartilhado/<uuid:token>/', views_acervo.mapa_compartilhado, name='mapa-compartilhado'),
     path('teorizacao/compartilhado/<uuid:token>/estado/', views_acervo.mapa_compartilhado_estado, name='mapa-compartilhado-estado'),
+
+    # Língua Antiga de Ellonius (só administradores)
+    path('lingua-antiga/', views_lingua.pagina, name='lingua-pagina'),
+    path('lingua-antiga/app/<str:nome>', views_lingua.arquivo, name='lingua-arquivo'),
+    path('lingua-antiga/api/ia', views_lingua.api_ia, name='lingua-api-ia'),
+    path('lingua-antiga/api/testar', views_lingua.api_testar, name='lingua-api-testar'),
+    path('lingua-antiga/api/modelos', views_lingua.api_modelos, name='lingua-api-modelos'),
+    path('lingua-antiga/api/config', views_lingua.api_config, name='lingua-api-config'),
+    path('lingua-antiga/api/notas', views_lingua.api_notas, name='lingua-api-notas'),
+    path('lingua-antiga/api/notas/<str:id_nota>', views_lingua.api_nota, name='lingua-api-nota'),
 
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

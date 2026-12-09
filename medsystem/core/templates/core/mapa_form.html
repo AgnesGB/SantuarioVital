@@ -5,7 +5,7 @@
 {% block content %}
 <div class="max-w-3xl mx-auto">
     <div class="flex items-center gap-4 mb-6">
-        <div class="w-14 h-14 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg text-white text-2xl">
+        <div class="w-14 h-14 bg-gradient-to-br from-amber-500 to-amber-700 rounded-2xl flex items-center justify-center shadow-lg text-white text-2xl">
             <i class="fas fa-project-diagram"></i>
         </div>
         <div>
@@ -19,7 +19,7 @@
         {% include 'core/_acervo_form_campos.html' with cor_foco='#6366f1' %}
         <div class="flex justify-end gap-3 pt-2">
             <a href="{% if form.instance.pk %}{% url 'mapa-detail' form.instance.pk %}{% else %}{% url 'mapa-list' %}{% endif %}" class="px-5 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition">Cancelar</a>
-            <button type="submit" class="px-5 py-2 bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-lg hover:shadow-lg transition font-medium">
+            <button type="submit" class="px-5 py-2 bg-gradient-to-r from-amber-500 to-amber-700 text-white rounded-lg hover:shadow-lg transition font-medium">
                 {% if form.instance.pk %}Salvar{% else %}Criar e abrir{% endif %}
             </button>
         </div>

@@ -359,3 +359,80 @@ class OrdemAlfabeticaTests(TestCase):
         self.client.force_login(medico)
         lista = self.client.get(reverse('paciente-list')).context['pacientes']
         self.assertEqual([p.nome for p in lista], esperado)
+
+
+class LinguaAntigaTests(TestCase):
+    def setUp(self):
+        self.adm = Usuario.objects.create_user(username='adm', password='x', nickname='Adm', tipo='ADM')
+        self.adm2 = Usuario.objects.create_user(username='adm2', password='x', nickname='Adm2', tipo='ADM')
+        self.med = Usuario.objects.create_user(username='med', password='x', nickname='Med', tipo='MED')
+
+    def test_so_administrador_entra(self):
+        url = reverse('lingua-pagina')
+        self.assertEqual(self.client.get(url).status_code, 302)  # sem login -> login
+        self.client.force_login(self.med)
+        self.assertEqual(self.client.get(url).status_code, 403)
+        self.assertEqual(self.client.get(reverse('lingua-arquivo', args=['app.js'])).status_code, 403)
+        self.assertEqual(self.client.get(reverse('lingua-api-notas')).status_code, 403)
+        self.assertEqual(self.client.get(reverse('lingua-api-config')).status_code, 403)
+        self.client.force_login(self.adm)
+        resp = self.client.get(url)
+        self.assertEqual(resp.status_code, 200)
+        html = resp.content.decode()
+        self.assertIn('window.LA_BASE="/lingua-antiga"', html)
+        self.assertIn('/lingua-antiga/app/app.js', html)
+        for nome in ['ponte.js', 'app.js', 'app.css']:
+            self.assertEqual(self.client.get(reverse('lingua-arquivo', args=[nome])).status_code, 200, nome)
+        self.assertEqual(self.client.get(reverse('lingua-arquivo', args=['pagina.html'])).status_code, 404)
+
+    def test_link_no_menu_so_pra_admin(self):
+        self.client.force_login(self.med)
+        self.assertNotIn(reverse('lingua-pagina'), self.client.get(reverse('home')).content.decode())
+        self.client.force_login(self.adm)
+        self.assertIn(reverse('lingua-pagina'), self.client.get(reverse('home')).content.decode())
+
+    def test_caderno_por_administrador(self):
+        self.client.force_login(self.adm)
+        notas = reverse('lingua-api-notas')
+        n = self.client.post(notas, json.dumps({'titulo': 'Sael yn', 'etiquetas': ['tradução', ' ']}),
+                             content_type='application/json').json()
+        self.assertEqual(n['titulo'], 'Sael yn')
+        self.assertEqual(n['etiquetas'], ['tradução'])
+        url = reverse('lingua-api-nota', args=[n['id']])
+        n2 = self.client.post(url, json.dumps({'texto': 'olá'}), content_type='application/json').json()
+        self.assertEqual((n2['id'], n2['titulo'], n2['texto']), (n['id'], 'Sael yn', 'olá'))
+        self.assertEqual(len(self.client.get(notas).json()), 1)
+        # o outro administrador não vê nem apaga a nota
+        self.client.force_login(self.adm2)
+        self.assertEqual(self.client.get(notas).json(), [])
+        self.assertEqual(self.client.delete(url).status_code, 404)
+        self.client.force_login(self.adm)
+        self.assertEqual(self.client.delete(url).status_code, 200)
+        self.assertEqual(self.client.get(notas).json(), [])
+
+    @override_settings(LINGUA_IA_CHAVE='chave-do-servidor-1234')
+    def test_config_nao_mostra_chave(self):
+        self.client.force_login(self.adm)
+        url = reverse('lingua-api-config')
+        cfg = self.client.get(url).json()
+        self.assertEqual(cfg['provedor'], 'gemini')
+        self.assertTrue(cfg['chave_padrao'])
+        cfg = self.client.post(url, json.dumps({'provedor': 'groq', 'url': 'https://api.groq.com/openai/v1',
+                                                'modelo': 'x', 'chave': 'minha-chave-secreta-abcd'}),
+                               content_type='application/json').json()
+        self.assertEqual((cfg['provedor'], cfg['fim_chave'], cfg['chave_padrao']), ('groq', 'abcd', False))
+        self.assertNotIn('minha-chave-secreta', json.dumps(cfg))
+
+    def test_ia_sem_chave_avisa(self):
+        self.client.force_login(self.adm)
+        with self.settings(LINGUA_IA_CHAVE=''):
+            r = self.client.post(reverse('lingua-api-ia'), json.dumps({'prompt': 'oi'}), content_type='application/json')
+        self.assertEqual(r.status_code, 502)
+        self.assertEqual(r.json()['codigo'], 'nao_configurado')
+
+    def test_api_exige_csrf(self):
+        from django.test import Client
+        c = Client(enforce_csrf_checks=True)
+        c.force_login(self.adm)
+        r = c.post(reverse('lingua-api-notas'), '{}', content_type='application/json')
+        self.assertEqual(r.status_code, 403)

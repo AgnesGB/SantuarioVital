@@ -132,3 +132,7 @@ AUTH_USER_MODEL = 'core.Usuario'
 LOGIN_URL = '/login/'
 LOGIN_REDIRECT_URL = 'home'
 LOGOUT_REDIRECT_URL = 'home'
+
+# Chave da IA do tradutor da Língua Antiga (Gemini). Fica fora do código: defina a variável de
+# ambiente LINGUA_IA_CHAVE no servidor, ou cole a chave na aba Configurações da página.
+LINGUA_IA_CHAVE = os.environ.get('LINGUA_IA_CHAVE', '')

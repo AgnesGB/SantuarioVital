@@ -55,7 +55,7 @@
         {% if not somente_leitura %}
         <div class="flex -space-x-2 mr-1" title="Quem edita este mapa">
             {% for p in participantes %}
-            <div class="w-8 h-8 rounded-full border-2 border-white flex items-center justify-center text-white text-xs font-semibold {% if forloop.first %}bg-gradient-to-r from-indigo-500 to-purple-600{% else %}bg-gradient-to-r from-sky-500 to-cyan-600{% endif %}"
+            <div class="w-8 h-8 rounded-full border-2 border-white flex items-center justify-center text-white text-xs font-semibold {% if forloop.first %}bg-gradient-to-r from-amber-500 to-amber-700{% else %}bg-gradient-to-r from-sky-500 to-cyan-600{% endif %}"
                  title="{{ p.nickname }}{% if forloop.first %} (dono){% endif %}">{{ p.nickname|first|upper }}</div>
             {% endfor %}
         </div>
@@ -80,7 +80,7 @@
     {% if not somente_leitura %}
     <aside class="lg:w-72 shrink-0 bg-white rounded-xl shadow-md p-4 flex flex-col lg:h-[calc(100vh-230px)] lg:min-h-[480px]">
         <div class="flex gap-2 mb-4">
-            <button id="nova-ideia" type="button" class="flex-1 px-3 py-2 bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-lg hover:shadow-lg transition text-sm font-medium">
+            <button id="nova-ideia" type="button" class="flex-1 px-3 py-2 bg-gradient-to-r from-amber-500 to-amber-700 text-white rounded-lg hover:shadow-lg transition text-sm font-medium">
                 <i class="fas fa-lightbulb mr-1"></i>Ideia
             </button>
             <button id="nova-imagem" type="button" class="flex-1 px-3 py-2 bg-gradient-to-r from-sky-500 to-cyan-600 text-white rounded-lg hover:shadow-lg transition text-sm font-medium">
@@ -158,7 +158,7 @@
         relatorio:   { nome: 'Expedição',  plural: 'Expedições',  icone: 'fa-map-marked-alt', cor: '#0d9488', faixa: 'from-teal-500 to-emerald-600' },
         besta:       { nome: 'Criatura',   plural: 'Bestiário',   icone: 'fa-paw',           cor: '#dc2626', faixa: 'from-red-500 to-rose-600' },
         doenca:      { nome: 'Doença',     plural: 'Doenças',     icone: 'fa-disease',       cor: '#db2777', faixa: 'from-pink-500 to-fuchsia-600' },
-        raca:        { nome: 'Raça',       plural: 'Raças',       icone: 'fa-users',         cor: '#4f46e5', faixa: 'from-indigo-500 to-blue-600' },
+        raca:        { nome: 'Raça',       plural: 'Raças',       icone: 'fa-users',         cor: '#4f46e5', faixa: 'from-amber-500 to-amber-700' },
         ingrediente: { nome: 'Ingrediente',plural: 'Ingredientes',icone: 'fa-leaf',          cor: '#16a34a', faixa: 'from-green-500 to-lime-600' },
         remedio:     { nome: 'Remédio',    plural: 'Remédios',    icone: 'fa-pills',         cor: '#9333ea', faixa: 'from-purple-500 to-violet-600' },
         paciente:    { nome: 'Paciente',   plural: 'Pacientes',   icone: 'fa-user-injured',  cor: '#2563eb', faixa: 'from-blue-500 to-sky-600' },

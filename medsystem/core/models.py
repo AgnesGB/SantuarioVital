@@ -486,3 +486,50 @@ class Imagem(models.Model):
 @receiver(post_delete, sender=Imagem)
 def apagar_arquivo_imagem(sender, instance, **kwargs):
     instance.arquivo.delete(save=False)
+
+
+# ---------------------------------------------------------------- Língua Antiga (só administradores)
+def _id_nota():
+    return uuid.uuid4().hex[:12]
+
+
+class NotaLingua(models.Model):
+    """Uma nota do Caderno da Língua Antiga. Cada administrador tem o seu caderno."""
+    id = models.CharField(primary_key=True, max_length=32, default=_id_nota, editable=False)
+    usuario = models.ForeignKey('Usuario', on_delete=models.CASCADE, related_name='notas_lingua')
+    titulo = models.CharField(max_length=300, blank=True)
+    texto = models.TextField(blank=True)
+    html = models.TextField(blank=True)
+    etiquetas = models.JSONField(default=list, blank=True)
+    criada = models.DateTimeField(auto_now_add=True)
+    alterada = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "Nota da Língua Antiga"
+        verbose_name_plural = "Notas da Língua Antiga"
+        ordering = ['-criada']
+
+    def __str__(self):
+        return self.titulo or '(sem título)'
+
+    def como_dict(self):
+        fmt = '%Y-%m-%dT%H:%M:%S'
+        return {'id': self.id, 'titulo': self.titulo, 'texto': self.texto, 'html': self.html,
+                'etiquetas': list(self.etiquetas or []), 'criada': self.criada.strftime(fmt),
+                'alterada': self.alterada.strftime(fmt)}
+
+
+class ConfigLingua(models.Model):
+    """Configuração da IA do tradutor da Língua Antiga. Uma só, vale para todos os administradores."""
+    provedor = models.CharField(max_length=30, default='gemini')
+    url = models.CharField(max_length=300, blank=True)
+    modelo = models.CharField(max_length=200, blank=True)
+    chave = models.CharField(max_length=300, blank=True)
+    usar_documento = models.BooleanField(default=True)
+
+    class Meta:
+        verbose_name = "Configuração da Língua Antiga"
+        verbose_name_plural = "Configuração da Língua Antiga"
+
+    def __str__(self):
+        return f'IA da Língua Antiga ({self.provedor})'

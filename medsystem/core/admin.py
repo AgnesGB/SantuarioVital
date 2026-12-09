@@ -48,3 +48,19 @@ admin.site.register(ComentarioLivro)
 admin.site.register(MapaTeorizacao)
 
 admin.site.register(Imagem)
+
+
+# Língua Antiga: a chave da IA não aparece aqui (só é trocada pela página da língua).
+from .models import ConfigLingua, NotaLingua  # noqa: E402
+
+
+@admin.register(NotaLingua)
+class NotaLinguaAdmin(admin.ModelAdmin):
+    list_display = ('titulo', 'usuario', 'alterada')
+    search_fields = ('titulo', 'texto')
+
+
+@admin.register(ConfigLingua)
+class ConfigLinguaAdmin(admin.ModelAdmin):
+    list_display = ('provedor', 'modelo', 'usar_documento')
+    exclude = ('chave',)

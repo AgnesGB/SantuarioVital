@@ -7,7 +7,7 @@
     <!-- Conteúdo Principal -->
     <div class="flex-1">
         <!-- Hero Section -->
-        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl shadow-xl p-8 mb-6 text-white">
+        <div class="bg-gradient-to-r from-amber-500 to-amber-700 rounded-2xl shadow-xl p-8 mb-6 text-white">
             <h1 class="text-4xl font-bold mb-2">Bem-vinde ao Gerenciamento de Edda</h1>
             <p class="text-indigo-100 text-lg">Medicina, bestiário, expedições e a biblioteca do reino em um só lugar</p>
         </div>
@@ -150,7 +150,7 @@
 
                 <!-- Card Expedições -->
                 <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden">
-                    <div class="bg-gradient-to-r from-blue-500 to-cyan-500 h-2"></div>
+                    <div class="bg-gradient-to-r from-amber-500 to-amber-700 h-2"></div>
                     <div class="p-6">
                         <div class="flex items-center mb-4">
                             <div class="bg-blue-100 p-3 rounded-lg">
@@ -214,7 +214,7 @@
 
                 <!-- Card Teorização -->
                 <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden">
-                    <div class="bg-gradient-to-r from-indigo-500 to-purple-600 h-2"></div>
+                    <div class="bg-gradient-to-r from-amber-500 to-amber-700 h-2"></div>
                     <div class="p-6">
                         <div class="flex items-center mb-4">
                             <div class="bg-indigo-100 p-3 rounded-lg w-14 h-14 flex items-center justify-center">
@@ -257,7 +257,7 @@
 
     <!-- Sidebar Lateral - Membros -->
     <div class="w-80 flex-shrink-0">
-        <div class="bg-white rounded-xl shadow-lg p-6 sticky top-6">
+        <div class="bg-white rounded-xl shadow-lg p-6 sticky top-20">
             <div class="flex items-center mb-6">
                 <div class="bg-indigo-100 p-2 rounded-lg">
                     <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -271,7 +271,7 @@
                 <div class="space-y-3 max-h-[calc(100vh-200px)] overflow-y-auto">
                     {% for usuario in usuarios %}
                     <div class="flex items-center p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
-                        <div class="bg-gradient-to-br from-indigo-500 to-purple-500 w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm">
+                        <div class="bg-gradient-to-br from-amber-500 to-amber-700 w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm">
                             {{ usuario.nickname|slice:":1"|upper }}
                         </div>
                         <div class="ml-3 flex-1">
