@@ -1,8 +1,10 @@
 <style>
     .acervo-form .input, .acervo-form .textarea, .acervo-form .select,
     .acervo-form input[type="text"], .acervo-form textarea, .acervo-form select {
-        width: 100%; padding: .6rem .9rem; border: 1px solid #d1d5db; border-radius: .5rem; background: #fff;
+        width: 100%; padding: .6rem .9rem; border: 1px solid rgb(var(--c-gray-300)); border-radius: .5rem;
+        background: rgb(var(--n-surface)); color: rgb(var(--n-ink));
     }
+    html[data-theme="dark"] .acervo-form :is(.input, .textarea, .select, input[type="text"], textarea, select) { background: rgb(var(--c-gray-50)); }
     .acervo-form input:focus, .acervo-form textarea:focus, .acervo-form select:focus {
         outline: none; border-color: transparent; box-shadow: 0 0 0 2px {{ cor_foco|default:'#f59e0b' }};
     }

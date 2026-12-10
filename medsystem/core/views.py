@@ -99,6 +99,7 @@ class UsuarioDeleteView(AdminRequiredMixin, DeleteView):
             ('anotação(ões) pessoal(is)', u.anotacoes.count()),
             ('mapa(s) de teorização', u.mapas.count()),
             ('comentário(s) em livros', u.comentarios_livro.count()),
+            ('nota(s) da Língua Antiga', u.notas_lingua.count()),
         ] if total]
         return context
 
@@ -126,6 +127,10 @@ class UsuarioDeleteView(AdminRequiredMixin, DeleteView):
                 comentario.autor = novo_dono
                 comentario.texto = f'[{antigo.nickname}] {comentario.texto}'
                 comentario.save(update_fields=['autor', 'texto'])
+            for nota in antigo.notas_lingua.all():
+                nota.usuario = novo_dono
+                nota.titulo = f'{nota.titulo} ({de})'[:200]
+                nota.save(update_fields=['usuario', 'titulo'])
             resposta = super().form_valid(form)
         messages.success(self.request, f'Usuário {antigo.nickname} excluído. O conteúdo dele agora é seu.')
         return resposta

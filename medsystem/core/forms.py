@@ -293,6 +293,7 @@ class UsuarioAdminForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
         self.editor = editor
         self.fields['username'].help_text = ''
+        self.fields['is_active'].help_text = ''
 
     def clean(self):
         cleaned = super().clean()

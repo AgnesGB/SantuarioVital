@@ -20,6 +20,11 @@ from .models import (
     Imagem
 )
 
+admin.site.site_header = 'Edda'
+admin.site.site_title = 'Edda · admin'
+admin.site.index_title = 'Painel'
+
+
 class RemedioIngredienteInline(admin.TabularInline):
     model = RemedioIngrediente
     extra = 1

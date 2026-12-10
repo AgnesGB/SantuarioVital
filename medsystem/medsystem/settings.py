@@ -47,6 +47,7 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "core.middleware_admin.AdminEmPortugues",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
@@ -56,7 +57,7 @@ ROOT_URLCONF = "medsystem.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
+        "DIRS": [BASE_DIR / "templates"],  # templates/admin: tema do painel
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -127,6 +128,8 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 CSRF_TRUSTED_ORIGINS=['https://localhost:8000']
 
 STATIC_URL = "static/"
+# collectstatic junta aqui o CSS/JS do admin; no PythonAnywhere a aba Web serve /static/ desta pasta
+STATIC_ROOT = BASE_DIR / "staticfiles"
 AUTH_USER_MODEL = 'core.Usuario'
 
 LOGIN_URL = '/login/'

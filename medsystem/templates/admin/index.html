@@ -1,0 +1,130 @@
+{% extends "admin/base_site.html" %}
+{% load edda_admin %}
+
+{% block extrastyle %}{{ block.super }}
+<style>
+  .dashboard #content { width: auto; max-width: 1320px; margin: 0 auto; }
+  .edda-painel { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 1.5rem; align-items: start; }
+  @media (max-width: 1024px) { .edda-painel { grid-template-columns: 1fr; } }
+  .edda-hero { position: relative; overflow: hidden; background: var(--edda-surface); border: 1px solid var(--edda-line);
+    border-radius: 1rem; padding: 1.6rem 1.8rem; box-shadow: var(--edda-shadow); margin-bottom: 1.5rem; }
+  .edda-hero::after { content: ""; position: absolute; right: -60px; top: -60px; width: 240px; height: 240px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(245,158,11,.22), transparent 70%); pointer-events: none; }
+  .edda-hero h1 { margin: 0 0 .3rem !important; font-size: 1.7rem !important; }
+  .edda-hero p { margin: 0; color: var(--edda-muted); font-size: .9rem; }
+  .edda-atalhos { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+  .edda-atalhos a { display: inline-flex; align-items: center; gap: .45rem; padding: .45rem .85rem; border-radius: .55rem; font-size: .8rem;
+    font-weight: 500; background: var(--edda-surface-2); color: var(--body-fg); border: 1px solid var(--edda-line); }
+  .edda-atalhos a:hover { border-color: var(--edda-accent-strong); color: var(--edda-accent); text-decoration: none; }
+  .edda-atalhos a i { color: var(--edda-accent); }
+
+  .edda-app { margin-bottom: 1.6rem; }
+  .edda-app-titulo { display: flex; align-items: baseline; gap: .6rem; margin: 0 0 .7rem; }
+  .edda-app-titulo h2 { font-family: "Cinzel", Georgia, serif; font-size: 1.05rem; font-weight: 600; letter-spacing: .04em; margin: 0; color: var(--edda-ink); }
+  .edda-app-titulo span { font-size: .75rem; color: var(--edda-muted); }
+  .edda-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: .8rem; }
+  .edda-card { display: flex; flex-direction: column; gap: .7rem; background: var(--edda-surface); border: 1px solid var(--edda-line);
+    border-radius: .9rem; padding: 1rem; box-shadow: var(--edda-shadow); transition: transform .15s, border-color .15s; }
+  .edda-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--edda-accent-strong) 55%, var(--edda-line)); }
+  .edda-card-topo { display: flex; align-items: center; gap: .75rem; }
+  .edda-icone { flex: none; width: 2.4rem; height: 2.4rem; border-radius: .7rem; display: grid; place-items: center;
+    background: var(--edda-accent-soft); color: var(--edda-accent); font-size: 1rem; }
+  .edda-card-nome { font-weight: 600; font-size: .9rem; color: var(--edda-ink); line-height: 1.2; }
+  .edda-card-nome:hover { color: var(--edda-accent); text-decoration: none; }
+  .edda-card-conta { font-size: .75rem; color: var(--edda-muted); margin-top: .15rem; }
+  .edda-card-acoes { display: flex; gap: .4rem; margin-top: auto; }
+  .edda-card-acoes a { flex: 1; text-align: center; font-size: .75rem; font-weight: 600; padding: .4rem .5rem; border-radius: .5rem;
+    border: 1px solid var(--edda-line); color: var(--body-fg); }
+  .edda-card-acoes a:hover { text-decoration: none; border-color: var(--edda-accent-strong); color: var(--edda-accent); }
+  .edda-card-acoes a.add { background: var(--button-bg); border-color: var(--button-bg); color: var(--button-fg); }
+  .edda-card-acoes a.add:hover { background: var(--button-hover-bg); color: var(--button-fg); }
+
+  .edda-recentes { background: var(--edda-surface); border: 1px solid var(--edda-line); border-radius: 1rem; box-shadow: var(--edda-shadow);
+    overflow: hidden; position: sticky; top: 5rem; }
+  .edda-recentes h2 { font-family: "Cinzel", Georgia, serif; font-size: .95rem; font-weight: 600; letter-spacing: .04em; margin: 0;
+    padding: .85rem 1rem; background: var(--edda-surface-2); border-bottom: 1px solid var(--edda-line); color: var(--edda-ink); }
+  .edda-recentes ul { list-style: none; margin: 0; padding: .3rem 0; }
+  .edda-recentes li { display: flex; gap: .65rem; padding: .55rem 1rem; align-items: flex-start; list-style: none; }
+  .edda-recentes li + li { border-top: 1px solid var(--hairline-color); }
+  .edda-recentes .marca { flex: none; width: 1.6rem; height: 1.6rem; border-radius: .45rem; display: grid; place-items: center; font-size: .7rem; }
+  .edda-recentes .marca.add { background: rgba(16,185,129,.15); color: #10b981; }
+  .edda-recentes .marca.chg { background: var(--edda-accent-soft); color: var(--edda-accent); }
+  .edda-recentes .marca.del { background: rgba(239,68,68,.15); color: #ef4444; }
+  .edda-recentes .obj { font-size: .82rem; color: var(--body-fg); word-break: break-word; }
+  .edda-recentes .tipo { font-size: .7rem; color: var(--edda-muted); }
+  .edda-recentes .vazio { padding: 1rem; color: var(--edda-muted); font-size: .85rem; }
+</style>
+{% endblock %}
+
+{% block bodyclass %}{{ block.super }} dashboard{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block coltype %}colM{% endblock %}
+{% block content_title %}{% endblock %}
+
+{% block content %}
+<div class="edda-hero">
+  <h1>Olá, {% firstof user.first_name user.get_username %}</h1>
+  <p>Painel de administração do Edda. Escolha o que quer cuidar hoje.</p>
+  <div class="edda-atalhos">
+    {% if site_url %}<a href="{{ site_url }}"><i class="fas fa-house"></i> Voltar ao site</a>{% endif %}
+    <a href="{% url 'lingua-pagina' %}"><i class="fas fa-language"></i> Língua Antiga</a>
+    {% if user.has_usable_password %}<a href="{% url 'admin:password_change' %}"><i class="fas fa-key"></i> Trocar senha</a>{% endif %}
+  </div>
+</div>
+
+<div class="edda-painel">
+  <div id="content-main">
+    {% for app in app_list %}
+    <section class="edda-app">
+      <div class="edda-app-titulo"><h2>{{ app.name }}</h2><span>{{ app.models|length }} tabela{{ app.models|length|pluralize }}</span></div>
+      <div class="edda-grade">
+        {% for model in app.models %}
+        <div class="edda-card">
+          <div class="edda-card-topo">
+            <div class="edda-icone"><i class="fas {{ model.object_name|icone_admin }}"></i></div>
+            <div>
+              {% if model.admin_url %}<a class="edda-card-nome" href="{{ model.admin_url }}">{{ model.name }}</a>
+              {% else %}<span class="edda-card-nome">{{ model.name }}</span>{% endif %}
+              {% with n=model|contagem_admin %}{% if n is not None %}<div class="edda-card-conta">{{ n }} registro{{ n|pluralize }}</div>{% endif %}{% endwith %}
+            </div>
+          </div>
+          <div class="edda-card-acoes">
+            {% if model.admin_url %}<a href="{{ model.admin_url }}">{% if model.view_only %}Ver{% else %}Abrir{% endif %}</a>{% endif %}
+            {% if model.add_url %}<a class="add" href="{{ model.add_url }}"><i class="fas fa-plus"></i> Novo</a>{% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% empty %}
+    <p>Você não tem permissão para ver nada aqui.</p>
+    {% endfor %}
+  </div>
+
+  <aside class="edda-recentes">
+    <h2>Últimas ações</h2>
+    {% load log %}
+    {% get_admin_log 12 as admin_log for_user user %}
+    {% if not admin_log %}
+      <div class="vazio">Nada por aqui ainda.</div>
+    {% else %}
+    <ul>
+      {% for entry in admin_log %}
+      <li>
+        <span class="marca {% if entry.is_addition %}add{% elif entry.is_deletion %}del{% else %}chg{% endif %}">
+          <i class="fas {% if entry.is_addition %}fa-plus{% elif entry.is_deletion %}fa-trash{% else %}fa-pen{% endif %}"></i>
+        </span>
+        <div>
+          <div class="obj">{% if entry.is_deletion or not entry.get_admin_url %}{{ entry.object_repr }}{% else %}<a href="{{ entry.get_admin_url }}">{{ entry.object_repr }}</a>{% endif %}</div>
+          <div class="tipo">{% if entry.content_type %}{{ entry.content_type.name|capfirst }}{% endif %} · {{ entry.action_time|timesince }} atrás</div>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}
+
+{% block sidebar %}{% endblock %}
