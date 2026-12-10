@@ -5,3 +5,7 @@
 
 # Arquivos gerados pelo collectstatic
 staticfiles/
+
+# Cache do Python
+__pycache__/
+*.pyc
