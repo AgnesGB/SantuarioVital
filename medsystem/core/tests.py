@@ -522,19 +522,34 @@ class FichaTests(TestCase):
         self.maria = Usuario.objects.create_user(username='maria', password='x', nickname='Maria', tipo='MED')
 
     def test_cada_um_edita_a_sua(self):
-        url = reverse('minha-ficha')
+        url, editar = reverse('minha-ficha'), reverse('editar-ficha')
         self.assertEqual(self.client.get(url).status_code, 302)
         self.client.force_login(self.joao)
         self.assertIn(url, self.client.get(reverse('home')).content.decode())
-        self.assertEqual(self.client.get(url).status_code, 200)
-        r = self.client.post(url, {'personagem': 'Tiberius', 'raca': 'Humanos', 'classe': 'Mago', 'nivel': '2',
+        self.assertRedirects(self.client.get(url), editar)        # ficha nova abre direto na edição
+        self.assertEqual(self.client.get(editar).status_code, 200)
+        magias = [{'nome': 'Bola de fogo', 'afinidade': 'Fogo', 'circulo': '2', 'custo': '4 PR', 'lixo': 'x'},
+                  {'nome': '  ', 'descricao': 'sem nome some'}]
+        r = self.client.post(editar, {'lista_magias': json.dumps(magias), 'hab_raca': 'Asas de fada','personagem': 'Tiberius', 'raca': 'Humanos', 'classe': 'Mago', 'nivel': '2',
                                    'forca': '-1', 'destreza': '0', 'constituicao': '3', 'inteligencia': '5',
                                    'sabedoria': '2', 'carisma': '1', 'pericias': ['Ocultismo', 'Investigação'],
                                    'salvaguardas': ['Inteligência'], 'vida': '45/45', 'magias': 'Bola de fogo'})
         self.assertRedirects(r, url)
         f = self.joao.ficha
         self.assertEqual((f.personagem, f.nivel, f.forca, f.pericias, f.vida), ('Tiberius', 2, -1, ['Ocultismo', 'Investigação'], '45/45'))
-        self.assertIn('Tiberius', self.client.get(url).content.decode())
+        self.assertEqual(f.lista_magias, [{'nome': 'Bola de fogo', 'afinidade': 'Fogo', 'circulo': 2, 'custo': '4 PR',
+                                           'tipo': '', 'execucao': '', 'alcance': '', 'duracao': '', 'resistencia': '',
+                                           'descricao': '', 'aprimoramentos': ''}])
+        pagina = self.client.get(url).content.decode()                # agora a ficha abre em modo de exibição
+        for texto in ('Tiberius', 'Bola de fogo', 'Asas de fada', 'Editar ficha'):
+            self.assertIn(texto, pagina)
+        self.assertEqual(self.client.post(editar, {'lista_magias': '{quebrado', 'nivel': '0'}).status_code, 200)
+        # as setinhas de PV guardam o valor novo; campo que não é barra é recusado
+        recurso = reverse('ficha-recurso')
+        self.assertEqual(self.client.post(recurso, {'campo': 'vida', 'valor': '31/45'}).json()['valor'], '31/45')
+        self.assertEqual(self.client.post(recurso, {'campo': 'personagem', 'valor': 'x'}).status_code, 400)
+        f.refresh_from_db()
+        self.assertEqual((f.vida, f.personagem), ('31/45', 'Tiberius'))
 
     def test_admin_le_mas_nao_edita(self):
         url = reverse('ver-ficha', args=[self.joao.pk])
@@ -543,6 +558,6 @@ class FichaTests(TestCase):
         self.client.force_login(self.adm)
         resp = self.client.get(url)
         self.assertEqual(resp.status_code, 200)
-        self.assertIn('só leitura', resp.content.decode())
-        self.assertNotIn('Salvar ficha', resp.content.decode())
+        self.assertIn('Ficha de Joao', resp.content.decode())
+        self.assertNotIn('Editar ficha', resp.content.decode())
         self.assertFalse(Usuario.objects.get(pk=self.joao.pk).__class__.objects.filter(ficha__isnull=False).exists())

@@ -604,8 +604,15 @@ class FichaPersonagem(models.Model):
     dano_desarmado = models.CharField('Dano desarmado', max_length=50, blank=True)
     proficiencia = models.CharField('Proficiência', max_length=50, blank=True)
 
-    magias = models.TextField('Magias e rituais', blank=True)
-    habilidades = models.TextField('Habilidades e características', blank=True)
+    # cards: nome, afinidade, circulo, custo (PR), tipo, execucao, alcance, duracao, resistencia, descricao, aprimoramentos
+    lista_magias = models.JSONField('Magias', default=list, blank=True)
+    magias = models.TextField('Anotações sobre magias', blank=True)
+    hab_atributo = models.TextField('Habilidades de atributo', blank=True)
+    hab_classe = models.TextField('Habilidades de classe', blank=True)
+    hab_subclasse = models.TextField('Habilidades de especialização', blank=True)
+    hab_raca = models.TextField('Habilidades de raça', blank=True)
+    hab_origem = models.TextField('Habilidades de origem', blank=True)
+    habilidades = models.TextField('Outras habilidades', blank=True)
     inventario = models.TextField('Inventário', blank=True)
     historia = models.TextField('História e aparência', blank=True)
     notas = models.TextField('Anotações', blank=True)

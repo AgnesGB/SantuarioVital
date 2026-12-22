@@ -1,0 +1,200 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Editar ficha{% if ficha.personagem %} · {{ ficha.personagem }}{% endif %}{% endblock %}
+
+{% block content %}
+{% include 'core/_ficha_estilo.html' %}
+
+<div class="max-w-6xl mx-auto px-4 py-8 ficha">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div class="flex items-center gap-4">
+            <div class="w-14 h-14 bg-gradient-to-br from-amber-500 to-amber-700 rounded-2xl flex items-center justify-center shadow-lg text-white text-2xl">
+                <i class="fas fa-pen"></i>
+            </div>
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">Editar ficha</h1>
+                <p class="text-gray-600">Só registro: escreva os valores como estão na ficha do Minecraft.</p>
+            </div>
+        </div>
+        {% if ficha.personagem %}<a href="{% url 'minha-ficha' %}" class="botao claro"><i class="fas fa-eye mr-1"></i>Ver ficha sem salvar</a>{% endif %}
+    </div>
+
+    <form method="post" enctype="multipart/form-data" class="space-y-5" id="formFicha">
+        {% csrf_token %}
+        {{ form.lista_magias }}
+        {% if form.errors %}
+        <div class="bg-red-50 border-l-4 border-red-500 rounded-lg p-4 text-red-700">
+            {% for campo, erros in form.errors.items %}{% for e in erros %}<p>{{ e }}</p>{% endfor %}{% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="caixa">
+            <h2><i class="fas fa-user"></i>Personagem</h2>
+            <div class="grid md:grid-cols-3 gap-4">
+                {% for campo in form %}{% if campo.name in "personagem raca origem classe subclasse nivel" %}
+                <div><label class="rotulo" for="{{ campo.id_for_label }}">{{ campo.label }}</label>{{ campo }}</div>
+                {% endif %}{% endfor %}
+            </div>
+            <div class="mt-4"><label class="rotulo" for="{{ form.feitos.id_for_label }}">{{ form.feitos.label }}</label>{{ form.feitos }}</div>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-5">
+            <div class="caixa lg:col-span-2">
+                <h2><i class="fas fa-dumbbell"></i>Atributos</h2>
+                <div class="grid grid-cols-3 md:grid-cols-6 gap-3">
+                    {% for campo, sigla in atributos %}
+                    <div class="atr"><div class="sigla">{{ sigla }}</div>{{ campo }}<div class="text-xs text-gray-500 mt-1">{{ campo.label }}</div></div>
+                    {% endfor %}
+                </div>
+                <h2 class="mt-6"><i class="fas fa-heart-pulse"></i>Recursos</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                    {% for campo in recursos %}
+                    <div><label class="rotulo" for="{{ campo.id_for_label }}">{{ campo.label }}</label>{{ campo }}</div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="caixa marcas">
+                <h2><i class="fas fa-dice-d20"></i>Perícias</h2>
+                {% for sigla, nomes in pericias_por_atr.items %}{% if nomes %}
+                <div class="grupo-per">{{ sigla }}</div>
+                {% for opcao in form.pericias %}{% if opcao.choice_label in nomes %}{{ opcao }}{% endif %}{% endfor %}
+                {% endif %}{% endfor %}
+                <h2 class="mt-5"><i class="fas fa-shield-halved"></i>Salvaguardas</h2>
+                {% for opcao in form.salvaguardas %}{{ opcao }}{% endfor %}
+            </div>
+        </div>
+
+        <div class="caixa" data-abas>
+            <h2><i class="fas fa-bolt"></i>Habilidades</h2>
+            <div class="abas" role="tablist">
+                {% for campo, rotulo, icone in abas %}
+                <button type="button" class="aba" role="tab" data-aba="{{ campo.name }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"><i class="fas {{ icone }}"></i>{{ rotulo }}{% if campo.value %}<span class="ponto" title="tem texto"></span>{% endif %}</button>
+                {% endfor %}
+            </div>
+            {% for campo, rotulo, icone in abas %}
+            <div data-painel="{{ campo.name }}" {% if not forloop.first %}hidden{% endif %}>
+                <label class="rotulo" for="{{ campo.id_for_label }}">{{ campo.label }}</label>{{ campo }}
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="caixa">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <h2 style="margin:0"><i class="fas fa-wand-sparkles"></i>Magias <span class="text-sm font-normal text-gray-500" id="contaMagias"></span></h2>
+                <button type="button" class="botao forte" id="novaMagia"><i class="fas fa-plus mr-1"></i>Magia</button>
+            </div>
+            <div class="magias" id="editorMagias"></div>
+            <p class="vazio mt-2" id="semMagias">Nenhuma magia ainda. Clique em “+ Magia”.</p>
+            <div class="mt-5"><label class="rotulo" for="{{ form.magias.id_for_label }}">{{ form.magias.label }}</label>{{ form.magias }}</div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-5">
+            {% for campo in textos %}
+            <div class="caixa"><label class="rotulo text-base" for="{{ campo.id_for_label }}">{{ campo.label }}</label>{{ campo }}</div>
+            {% endfor %}
+            <div class="caixa">
+                <label class="rotulo text-base" for="{{ form.arquivo.id_for_label }}">{{ form.arquivo.label }}</label>
+                <p class="text-xs text-gray-500 mb-2">Opcional: um print ou PDF da ficha.</p>
+                {{ form.arquivo }}
+            </div>
+        </div>
+
+        <div class="flex justify-end gap-3 sticky bottom-3">
+            <button type="submit" class="botao forte px-6 py-2.5"><i class="fas fa-save mr-1"></i>Salvar ficha</button>
+        </div>
+    </form>
+
+    <datalist id="lista-raca">{% for r in racas %}<option value="{{ r }}">{% endfor %}</datalist>
+    <datalist id="lista-classe">{% for c in classes %}<option value="{{ c }}">{% endfor %}</datalist>
+    <datalist id="lista-subclasse">{% for s in subclasses %}<option value="{{ s }}">{% endfor %}</datalist>
+    <datalist id="lista-origem">{% for o in origens %}<option value="{{ o }}">{% endfor %}</datalist>
+    <datalist id="lista-afinidade"></datalist>
+    <datalist id="lista-tipo"></datalist>
+</div>
+
+<script>
+(function () {
+    var oculto = document.querySelector('input[name="lista_magias"]');
+    var caixa = document.getElementById('editorMagias');
+    var magias = [];
+    try { magias = JSON.parse(oculto.value || '[]'); } catch (e) { magias = []; }
+
+    var CAMPOS = [
+        ['nome', 'Nome da magia'], ['afinidade', 'Afinidade'], ['circulo', 'Círculo'], ['custo', 'PR'], ['tipo', 'Tipo'],
+        ['execucao', 'Execução'], ['alcance', 'Alcance'], ['duracao', 'Duração'], ['resistencia', 'Resistência'],
+    ];
+    var EXEMPLOS = { afinidade: 'Fogo', circulo: '1', custo: '4', tipo: 'Ofensivo', execucao: 'Ação Padrão', alcance: '9m',
+                     duracao: 'Instantânea', resistencia: 'DES reduz à metade' };
+    var LONGOS = [['descricao', 'Descrição', 'O que a magia faz', 4], ['aprimoramentos', 'Aprimoramentos', 'O que muda ao gastar mais PR, subir de círculo…', 3]];
+
+    function afinidades() {   // sugere nas listas o que já foi digitado em outros cards
+        ['afinidade', 'tipo'].forEach(function (c) {
+            var vistas = {};
+            caixa.querySelectorAll('input[data-c="' + c + '"]').forEach(function (i) { if (i.value.trim()) vistas[i.value.trim()] = 1; });
+            document.getElementById('lista-' + c).innerHTML = Object.keys(vistas).sort().map(function (a) {
+                var o = document.createElement('option'); o.value = a; return o.outerHTML; }).join('');
+        });
+    }
+    function contar() {
+        var n = caixa.children.length;
+        document.getElementById('contaMagias').textContent = n ? '(' + n + ')' : '';
+        document.getElementById('semMagias').hidden = n > 0;
+    }
+    function campo(nome, rotulo, valor) {
+        var i = document.createElement('input');
+        i.type = nome === 'circulo' ? 'number' : 'text';
+        if (nome === 'circulo') { i.min = 0; i.max = 10; }
+        if (nome === 'afinidade' || nome === 'tipo') i.setAttribute('list', 'lista-' + nome);
+        i.placeholder = EXEMPLOS[nome] || rotulo; i.title = rotulo; i.dataset.c = nome; i.value = valor == null ? '' : valor;
+        if (nome === 'nome') return i;
+        var l = document.createElement('label'); l.className = 'mini';
+        var s = document.createElement('span'); s.textContent = rotulo;
+        l.appendChild(s); l.appendChild(i);
+        return l;
+    }
+    function card(m, foco) {
+        var d = document.createElement('div');
+        d.className = 'magia editavel';
+        var tirar = document.createElement('button');
+        tirar.type = 'button'; tirar.className = 'tirar'; tirar.title = 'Tirar esta magia'; tirar.innerHTML = '<i class="fas fa-trash"></i>';
+        tirar.onclick = function () {
+            var nome = d.querySelector('[data-c="nome"]').value.trim();
+            if (!nome || confirm('Tirar “' + nome + '” da ficha?')) { d.remove(); contar(); afinidades(); }
+        };
+        d.appendChild(tirar);
+        d.appendChild(campo('nome', CAMPOS[0][1], m.nome));
+        for (var k = 1; k < CAMPOS.length; k += 2) {
+            var linha = document.createElement('div'); linha.className = 'linha';
+            linha.appendChild(campo(CAMPOS[k][0], CAMPOS[k][1], m[CAMPOS[k][0]]));
+            if (CAMPOS[k + 1]) linha.appendChild(campo(CAMPOS[k + 1][0], CAMPOS[k + 1][1], m[CAMPOS[k + 1][0]]));
+            d.appendChild(linha);
+        }
+        LONGOS.forEach(function (L) {
+            var l = document.createElement('label'); l.className = 'mini';
+            var s = document.createElement('span'); s.textContent = L[1];
+            var t = document.createElement('textarea');
+            t.rows = L[3]; t.placeholder = L[2]; t.dataset.c = L[0]; t.value = m[L[0]] || '';
+            l.appendChild(s); l.appendChild(t); d.appendChild(l);
+        });
+        caixa.appendChild(d);
+        if (foco) d.querySelector('[data-c="nome"]').focus();
+    }
+
+    magias.forEach(function (m) { card(m, false); });
+    contar(); afinidades();
+    caixa.addEventListener('change', function (e) { if (e.target.dataset.c === 'afinidade' || e.target.dataset.c === 'tipo') afinidades(); });
+    document.getElementById('novaMagia').onclick = function () { card({}, true); contar(); };
+
+    document.getElementById('formFicha').addEventListener('submit', function () {
+        var lista = [];
+        caixa.querySelectorAll('.magia').forEach(function (d) {
+            var m = {};
+            d.querySelectorAll('[data-c]').forEach(function (i) { m[i.dataset.c] = i.value; });
+            if (m.nome && m.nome.trim()) lista.push(m);
+        });
+        oculto.value = JSON.stringify(lista);
+    });
+})();
+</script>
+{% endblock %}
