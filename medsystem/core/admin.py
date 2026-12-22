@@ -79,3 +79,12 @@ class RitualProprioAdmin(admin.ModelAdmin):
     list_display = ('nome', 'usuario', 'circulo', 'compartilhado', 'alterado')
     list_filter = ('circulo', 'compartilhado')
     search_fields = ('nome', 'nota')
+
+
+from .models import FichaPersonagem  # noqa: E402
+
+
+@admin.register(FichaPersonagem)
+class FichaPersonagemAdmin(admin.ModelAdmin):
+    list_display = ('personagem', 'usuario', 'raca', 'classe', 'nivel', 'alterada')
+    search_fields = ('personagem', 'usuario__nickname')

@@ -293,6 +293,7 @@
                             <div id="user-menu-{{ usuario.id }}" class="hidden absolute right-0 mt-2 w-52 bg-white rounded-lg shadow-lg border border-gray-200 z-10">
                                 <div class="py-1">
                                     <a href="{% url 'usuario-update' usuario.id %}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-indigo-50"><i class="fas fa-pen w-4 mr-1 text-indigo-500"></i>Editar usuário</a>
+                                    <a href="{% url 'ver-ficha' usuario.id %}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-indigo-50"><i class="fas fa-scroll w-4 mr-1 text-indigo-500"></i>Ver ficha</a>
                                     {% if usuario.tipo != 'ADM' %}
                                     <form method="post" action="{% url 'alternar-ocultista' usuario.id %}">
                                         {% csrf_token %}

@@ -1,0 +1,114 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Ficha{% if ficha.personagem %} · {{ ficha.personagem }}{% endif %}{% endblock %}
+
+{% block content %}
+<style>
+    .ficha .rotulo { display:block; font-size:.8rem; font-weight:600; letter-spacing:.03em; color:rgb(var(--c-gray-600)); margin-bottom:.35rem; }
+    .ficha .caixa { background:rgb(var(--n-surface)); border:1px solid rgb(var(--c-gray-200)); border-radius:1rem; padding:1.25rem; box-shadow:0 4px 14px rgba(0,0,0,.06); }
+    .ficha .caixa h2 { font-size:1.05rem; font-weight:700; color:rgb(var(--c-gray-900)); margin-bottom:1rem; display:flex; align-items:center; gap:.5rem; }
+    .ficha .caixa h2 i { color:#b45309; }
+    .ficha .atr { text-align:center; border:1px solid rgb(var(--c-gray-200)); border-radius:.75rem; padding:.6rem .4rem; }
+    .ficha .atr .sigla { font-size:.75rem; font-weight:700; letter-spacing:.1em; color:#b45309; }
+    .ficha .atr input { text-align:center; font-size:1.6rem; font-weight:700; padding:.2rem; }
+    .ficha .marcas ul, .ficha .marcas div { list-style:none; padding:0; margin:0; }
+    .ficha .marcas label { display:flex; align-items:center; gap:.45rem; font-size:.92rem; color:rgb(var(--c-gray-700)); padding:.15rem 0; cursor:pointer; }
+    .ficha .marcas input { width:auto !important; accent-color:#b45309; }
+    .ficha .grupo-per { font-size:.72rem; font-weight:700; letter-spacing:.1em; color:rgb(var(--c-gray-500)); margin:.6rem 0 .1rem; }
+    .ficha :disabled { opacity:1; cursor:default; }
+    .ficha :is(input[type="text"], input[type="number"], input[type="file"], select, textarea) { width:100%; padding:.5rem .75rem; border:1px solid rgb(var(--c-gray-300)); border-radius:.5rem; background:rgb(var(--n-surface)); color:rgb(var(--n-ink)); }
+    html[data-theme="dark"] .ficha :is(input[type="text"], input[type="number"], input[type="file"], select, textarea) { background:rgb(var(--c-gray-50)); }
+    .ficha :is(input, select, textarea):focus { outline:none; border-color:transparent; box-shadow:0 0 0 2px #f59e0b; }
+    .ficha textarea { font-family: Georgia, 'Times New Roman', serif; line-height:1.6; }
+</style>
+
+<div class="max-w-6xl mx-auto px-4 py-8 ficha">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div class="flex items-center gap-4">
+            <div class="w-14 h-14 bg-gradient-to-br from-amber-500 to-amber-700 rounded-2xl flex items-center justify-center shadow-lg text-white text-2xl">
+                <i class="fas fa-scroll"></i>
+            </div>
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">{{ ficha.personagem|default:"Ficha de personagem" }}</h1>
+                <p class="text-gray-600">
+                    {% if pode_editar %}Sua ficha do Sistema RPG Midiri{% else %}Ficha de {{ dono.nickname }} (só leitura){% endif %}
+                    {% if ficha.pk %}· atualizada em {{ ficha.alterada|date:"d/m/Y H:i" }}{% endif %}
+                </p>
+            </div>
+        </div>
+        {% if ficha.arquivo %}
+        <a href="{{ ficha.arquivo.url }}" target="_blank" rel="noopener" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition"><i class="fas fa-paperclip mr-1"></i>Abrir arquivo da ficha</a>
+        {% endif %}
+    </div>
+
+    <form method="post" enctype="multipart/form-data" class="acervo-form space-y-5">
+        {% csrf_token %}
+        {% if form.errors %}
+        <div class="bg-red-50 border-l-4 border-red-500 rounded-lg p-4 text-red-700">
+            {% for campo, erros in form.errors.items %}{% for e in erros %}<p>{{ e }}</p>{% endfor %}{% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="caixa">
+            <h2><i class="fas fa-user"></i>Personagem</h2>
+            <div class="grid md:grid-cols-3 gap-4">
+                {% for campo in form %}{% if campo.name in "personagem raca origem classe subclasse nivel" %}
+                <div><label class="rotulo" for="{{ campo.id_for_label }}">{{ campo.label }}</label>{{ campo }}</div>
+                {% endif %}{% endfor %}
+            </div>
+            <div class="mt-4"><label class="rotulo" for="{{ form.feitos.id_for_label }}">{{ form.feitos.label }}</label>{{ form.feitos }}</div>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-5">
+            <div class="caixa lg:col-span-2">
+                <h2><i class="fas fa-dumbbell"></i>Atributos</h2>
+                <div class="grid grid-cols-3 md:grid-cols-6 gap-3">
+                    {% for campo, sigla in atributos %}
+                    <div class="atr"><div class="sigla">{{ sigla }}</div>{{ campo }}<div class="text-xs text-gray-500 mt-1">{{ campo.label }}</div></div>
+                    {% endfor %}
+                </div>
+                <h2 class="mt-6"><i class="fas fa-heart-pulse"></i>Recursos</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                    {% for campo in recursos %}
+                    <div><label class="rotulo" for="{{ campo.id_for_label }}">{{ campo.label }}</label>{{ campo }}</div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="caixa marcas">
+                <h2><i class="fas fa-dice-d20"></i>Perícias</h2>
+                {% for sigla, nomes in pericias_por_atr.items %}{% if nomes %}
+                <div class="grupo-per">{{ sigla }}</div>
+                {% for opcao in form.pericias %}{% if opcao.choice_label in nomes %}{{ opcao }}{% endif %}{% endfor %}
+                {% endif %}{% endfor %}
+                <h2 class="mt-5"><i class="fas fa-shield-halved"></i>Salvaguardas</h2>
+                {% for opcao in form.salvaguardas %}{{ opcao }}{% endfor %}
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-5">
+            {% for campo in textos %}
+            <div class="caixa">
+                <label class="rotulo text-base" for="{{ campo.id_for_label }}">{{ campo.label }}</label>{{ campo }}
+            </div>
+            {% endfor %}
+            <div class="caixa">
+                <label class="rotulo text-base" for="{{ form.arquivo.id_for_label }}">{{ form.arquivo.label }}</label>
+                <p class="text-xs text-gray-500 mb-2">Opcional: um print ou PDF da ficha.</p>
+                {{ form.arquivo }}
+            </div>
+        </div>
+
+        {% if pode_editar %}
+        <div class="flex justify-end gap-3 sticky bottom-3">
+            <button type="submit" class="px-6 py-2.5 bg-gradient-to-r from-amber-500 to-amber-700 text-white rounded-lg shadow-lg hover:shadow-xl transition font-medium"><i class="fas fa-save mr-1"></i>Salvar ficha</button>
+        </div>
+        {% endif %}
+    </form>
+
+    <datalist id="lista-raca">{% for r in racas %}<option value="{{ r }}">{% endfor %}</datalist>
+    <datalist id="lista-classe">{% for c in classes %}<option value="{{ c }}">{% endfor %}</datalist>
+    <datalist id="lista-subclasse">{% for s in subclasses %}<option value="{{ s }}">{% endfor %}</datalist>
+    <datalist id="lista-origem">{% for o in origens %}<option value="{{ o }}">{% endfor %}</datalist>
+</div>
+{% endblock %}

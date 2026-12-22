@@ -513,3 +513,36 @@ class GrimorioTests(TestCase):
         self.client.force_login(self.adm)
         self.client.post(reverse('usuario-delete', args=[self.oc.pk]))
         self.assertEqual(list(self.adm.rituais.values_list('nome', flat=True)), ['Chama mansa (de Oc)'])
+
+
+class FichaTests(TestCase):
+    def setUp(self):
+        self.adm = Usuario.objects.create_user(username='adm', password='x', nickname='Adm', tipo='ADM')
+        self.joao = Usuario.objects.create_user(username='joao', password='x', nickname='Joao', tipo='OUT')
+        self.maria = Usuario.objects.create_user(username='maria', password='x', nickname='Maria', tipo='MED')
+
+    def test_cada_um_edita_a_sua(self):
+        url = reverse('minha-ficha')
+        self.assertEqual(self.client.get(url).status_code, 302)
+        self.client.force_login(self.joao)
+        self.assertIn(url, self.client.get(reverse('home')).content.decode())
+        self.assertEqual(self.client.get(url).status_code, 200)
+        r = self.client.post(url, {'personagem': 'Tiberius', 'raca': 'Humanos', 'classe': 'Mago', 'nivel': '2',
+                                   'forca': '-1', 'destreza': '0', 'constituicao': '3', 'inteligencia': '5',
+                                   'sabedoria': '2', 'carisma': '1', 'pericias': ['Ocultismo', 'Investigação'],
+                                   'salvaguardas': ['Inteligência'], 'vida': '45/45', 'magias': 'Bola de fogo'})
+        self.assertRedirects(r, url)
+        f = self.joao.ficha
+        self.assertEqual((f.personagem, f.nivel, f.forca, f.pericias, f.vida), ('Tiberius', 2, -1, ['Ocultismo', 'Investigação'], '45/45'))
+        self.assertIn('Tiberius', self.client.get(url).content.decode())
+
+    def test_admin_le_mas_nao_edita(self):
+        url = reverse('ver-ficha', args=[self.joao.pk])
+        self.client.force_login(self.maria)
+        self.assertEqual(self.client.get(url).status_code, 403)
+        self.client.force_login(self.adm)
+        resp = self.client.get(url)
+        self.assertEqual(resp.status_code, 200)
+        self.assertIn('só leitura', resp.content.decode())
+        self.assertNotIn('Salvar ficha', resp.content.decode())
+        self.assertFalse(Usuario.objects.get(pk=self.joao.pk).__class__.objects.filter(ficha__isnull=False).exists())

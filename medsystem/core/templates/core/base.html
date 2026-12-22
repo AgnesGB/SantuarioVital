@@ -155,6 +155,10 @@
                                 <p class="text-sm text-gray-500">Conectado como</p>
                                 <p class="font-medium text-gray-900">{{ user.nickname }}</p>
                             </div>
+                            <a href="{% url 'minha-ficha' %}">
+                                <i class="fas fa-scroll mr-2"></i>
+                                <span>Minha ficha</span>
+                            </a>
                             <a href="{% url 'anotacao-list' %}">
                                 <i class="fas fa-book mr-2"></i>
                                 <span>Anotações</span>

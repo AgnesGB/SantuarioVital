@@ -573,3 +573,48 @@ class RitualProprio(models.Model):
                 'nota': self.nota, 'erro': self.erro, 'compartilhado': self.compartilhado,
                 'autor': self.usuario.nickname, 'meu': eu is not None and self.usuario_id == eu.pk,
                 'criado': self.criado.strftime(fmt), 'alterado': self.alterado.strftime(fmt)}
+
+
+# ---------------------------------------------------------------- Ficha de personagem (Sistema RPG Midiri)
+class FichaPersonagem(models.Model):
+    """A ficha de cada usuário. Só registro: os números são escritos à mão, nada é calculado aqui."""
+    usuario = models.OneToOneField('Usuario', on_delete=models.CASCADE, related_name='ficha')
+    personagem = models.CharField('Nome do personagem', max_length=120, blank=True)
+    raca = models.CharField('Raça', max_length=100, blank=True)
+    classe = models.CharField('Classe', max_length=100, blank=True)
+    subclasse = models.CharField('Especialização', max_length=100, blank=True)
+    origem = models.CharField('Origem', max_length=100, blank=True)
+    nivel = models.PositiveSmallIntegerField('Nível', default=0)
+    feitos = models.TextField('Feitos e índole', blank=True)
+
+    forca = models.SmallIntegerField('Força', default=0)
+    destreza = models.SmallIntegerField('Destreza', default=0)
+    constituicao = models.SmallIntegerField('Constituição', default=0)
+    inteligencia = models.SmallIntegerField('Inteligência', default=0)
+    sabedoria = models.SmallIntegerField('Sabedoria', default=0)
+    carisma = models.SmallIntegerField('Carisma', default=0)
+    pericias = models.JSONField('Perícias proficientes', default=list, blank=True)
+    salvaguardas = models.JSONField('Salvaguardas proficientes', default=list, blank=True)
+
+    vida = models.CharField('Pontos de Vida', max_length=50, blank=True)
+    classe_armadura = models.CharField('Classe de Armadura', max_length=50, blank=True)
+    ressonancia = models.CharField('Pontos de Ressonância', max_length=50, blank=True)
+    essencia = models.CharField('Essência', max_length=50, blank=True)
+    pavor = models.CharField('Pavor', max_length=50, blank=True)
+    dano_desarmado = models.CharField('Dano desarmado', max_length=50, blank=True)
+    proficiencia = models.CharField('Proficiência', max_length=50, blank=True)
+
+    magias = models.TextField('Magias e rituais', blank=True)
+    habilidades = models.TextField('Habilidades e características', blank=True)
+    inventario = models.TextField('Inventário', blank=True)
+    historia = models.TextField('História e aparência', blank=True)
+    notas = models.TextField('Anotações', blank=True)
+    arquivo = models.FileField('Arquivo da ficha', upload_to='fichas/', blank=True)
+    alterada = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "Ficha de personagem"
+        verbose_name_plural = "Fichas de personagem"
+
+    def __str__(self):
+        return self.personagem or f'Ficha de {self.usuario}'

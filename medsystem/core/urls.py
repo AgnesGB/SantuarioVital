@@ -16,7 +16,7 @@ from .views import (
     RemedioListView, RemedioDetailView, RemedioCreateView, RemedioUpdateView, RemedioDeleteView, alterar_tipo_usuario,
     UsuarioUpdateView, UsuarioDeleteView
 )
-from . import views_acervo, views_grimorio, views_lingua
+from . import views_acervo, views_ficha, views_grimorio, views_lingua
 from django.contrib.auth import views as auth_views
 from django.conf import settings
 from django.conf.urls.static import static
@@ -145,5 +145,9 @@ urlpatterns = [
     path('grimorio/api/rituais', views_grimorio.api_rituais, name='grimorio-api-rituais'),
     path('grimorio/api/rituais/<str:id_ritual>', views_grimorio.api_ritual, name='grimorio-api-ritual'),
     path('usuario/<int:usuario_id>/ocultista/', views_grimorio.alternar_ocultista, name='alternar-ocultista'),
+
+    # Ficha de personagem (cada um edita a sua; administrador lê a de todos)
+    path('ficha/', views_ficha.minha_ficha, name='minha-ficha'),
+    path('ficha/<int:usuario_id>/', views_ficha.ver_ficha, name='ver-ficha'),
 
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
