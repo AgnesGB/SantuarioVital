@@ -436,3 +436,80 @@ class LinguaAntigaTests(TestCase):
         c.force_login(self.adm)
         r = c.post(reverse('lingua-api-notas'), '{}', content_type='application/json')
         self.assertEqual(r.status_code, 403)
+
+
+class GrimorioTests(TestCase):
+    def setUp(self):
+        self.adm = Usuario.objects.create_user(username='adm', password='x', nickname='Adm', tipo='ADM')
+        self.med = Usuario.objects.create_user(username='med', password='x', nickname='Med', tipo='MED')
+        self.oc = Usuario.objects.create_user(username='oc', password='x', nickname='Oc', tipo='BRU', ocultista=True)
+
+    def _novo(self, **extra):
+        dados = {'nome': 'Chama mansa', 'circulo': 2, 'camadas': [{'nome': '', 'frase': '@ Kyn Fay Aven Akra Tha'}],
+                 'leitura': ['acende', ' ']}
+        dados.update(extra)
+        return self.client.post(reverse('grimorio-api-rituais'), json.dumps(dados), content_type='application/json')
+
+    def test_acesso_admin_e_ocultista(self):
+        url = reverse('grimorio-pagina')
+        self.assertEqual(self.client.get(url).status_code, 302)
+        self.client.force_login(self.med)
+        self.assertEqual(self.client.get(url).status_code, 403)
+        self.assertEqual(self.client.get(reverse('grimorio-api-rituais')).status_code, 403)
+        self.assertNotIn(url, self.client.get(reverse('home')).content.decode())
+        for u in (self.adm, self.oc):
+            self.client.force_login(u)
+            resp = self.client.get(url)
+            self.assertEqual(resp.status_code, 200)
+            self.assertIn('window.GR_BASE="/grimorio"', resp.content.decode())
+            self.assertIn(url, self.client.get(reverse('home')).content.decode())
+            for nome in ['app.js', 'app.css']:
+                self.assertEqual(self.client.get(reverse('grimorio-arquivo', args=[nome])).status_code, 200)
+            self.assertEqual(self.client.get(reverse('grimorio-arquivo', args=['pagina.html'])).status_code, 404)
+
+    def test_admin_da_e_tira_a_marca(self):
+        url = reverse('alternar-ocultista', args=[self.med.pk])
+        self.client.force_login(self.oc)
+        self.client.post(url)
+        self.med.refresh_from_db()
+        self.assertFalse(self.med.ocultista)          # ocultista não dá a marca
+        self.client.force_login(self.adm)
+        self.client.post(url)
+        self.med.refresh_from_db()
+        self.assertTrue(self.med.ocultista)
+        self.client.force_login(self.med)
+        self.assertEqual(self.client.get(reverse('grimorio-pagina')).status_code, 200)
+        self.client.force_login(self.adm)
+        self.client.post(url)
+        self.med.refresh_from_db()
+        self.assertFalse(self.med.ocultista)
+
+    def test_rituais_por_dono_e_compartilhados(self):
+        self.client.force_login(self.oc)
+        r = self._novo().json()
+        self.assertEqual((r['nome'], r['circulo'], r['leitura'], r['meu']), ('Chama mansa', 2, ['acende'], True))
+        self.assertEqual(self._novo(nome='').status_code, 400)
+        self.assertEqual(self._novo(camadas=[{'frase': '  '}]).status_code, 400)
+        url = reverse('grimorio-api-ritual', args=[r['id']])
+        r2 = self.client.post(url, json.dumps({'circulo': 9}), content_type='application/json').json()
+        self.assertEqual((r2['id'], r2['circulo'], r2['nome']), (r['id'], 5, 'Chama mansa'))
+        # privado: o admin não vê, não altera, não apaga
+        self.client.force_login(self.adm)
+        self.assertEqual(self.client.get(reverse('grimorio-api-rituais')).json(), [])
+        self.assertEqual(self.client.delete(url).status_code, 404)
+        # compartilhado: vê, mas continua sem poder mexer
+        self.client.force_login(self.oc)
+        self.client.post(url, json.dumps({'compartilhado': True}), content_type='application/json')
+        self.client.force_login(self.adm)
+        lista = self.client.get(reverse('grimorio-api-rituais')).json()
+        self.assertEqual([(x['id'], x['meu'], x['autor']) for x in lista], [(r['id'], False, 'Oc')])
+        self.assertEqual(self.client.post(url, '{"nome":"meu"}', content_type='application/json').status_code, 404)
+        self.client.force_login(self.oc)
+        self.assertEqual(self.client.delete(url).status_code, 200)
+
+    def test_excluir_usuario_passa_rituais_pro_admin(self):
+        self.client.force_login(self.oc)
+        self._novo()
+        self.client.force_login(self.adm)
+        self.client.post(reverse('usuario-delete', args=[self.oc.pk]))
+        self.assertEqual(list(self.adm.rituais.values_list('nome', flat=True)), ['Chama mansa (de Oc)'])

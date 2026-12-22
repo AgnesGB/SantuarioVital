@@ -40,6 +40,13 @@ class Usuario(AbstractUser):
     nickname = models.CharField(max_length=100)
     tipo = models.CharField(max_length=3, choices=TIPO_CHOICES, default='OUT')
     cidade = models.ForeignKey('Cidade', on_delete=models.SET_NULL, null=True, blank=True)
+    # Marca dada por um administrador; não é profissão, então um médico também pode ser ocultista
+    ocultista = models.BooleanField(default=False)
+
+    @property
+    def pode_grimorio(self):
+        """Administradores e ocultistas abrem o Grimório do Ritualista."""
+        return self.tipo == 'ADM' or self.ocultista
 
     @property
     def classes_tipo(self):
@@ -533,3 +540,36 @@ class ConfigLingua(models.Model):
 
     def __str__(self):
         return f'IA da Língua Antiga ({self.provedor})'
+
+
+# ---------------------------------------------------------------- Grimório do Ritualista (administradores e ocultistas)
+class RitualProprio(models.Model):
+    """Um ritual escrito por quem usa o Grimório. A frase de cada camada segue a notação do próprio livro."""
+    id = models.CharField(primary_key=True, max_length=32, default=_id_nota, editable=False)
+    usuario = models.ForeignKey('Usuario', on_delete=models.CASCADE, related_name='rituais')
+    nome = models.CharField(max_length=120)
+    circulo = models.PositiveSmallIntegerField(default=1)
+    marca = models.CharField(max_length=300, blank=True)
+    camadas = models.JSONField(default=list, blank=True)    # [{"nome": "...", "frase": "@ Kyn Fay ..."}]
+    leitura = models.JSONField(default=list, blank=True)    # uma linha por item de "Como o Mundo lê"
+    nota = models.TextField(blank=True)
+    erro = models.TextField(blank=True)
+    compartilhado = models.BooleanField(default=False)      # os outros ocultistas podem ler e copiar
+    criado = models.DateTimeField(auto_now_add=True)
+    alterado = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "Ritual do Grimório"
+        verbose_name_plural = "Rituais do Grimório"
+        ordering = ['-alterado']
+
+    def __str__(self):
+        return self.nome
+
+    def como_dict(self, eu=None):
+        fmt = '%Y-%m-%dT%H:%M:%S'
+        return {'id': self.id, 'nome': self.nome, 'circulo': self.circulo, 'marca': self.marca,
+                'camadas': list(self.camadas or []), 'leitura': list(self.leitura or []),
+                'nota': self.nota, 'erro': self.erro, 'compartilhado': self.compartilhado,
+                'autor': self.usuario.nickname, 'meu': eu is not None and self.usuario_id == eu.pk,
+                'criado': self.criado.strftime(fmt), 'alterado': self.alterado.strftime(fmt)}

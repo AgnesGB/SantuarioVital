@@ -69,3 +69,13 @@ class NotaLinguaAdmin(admin.ModelAdmin):
 class ConfigLinguaAdmin(admin.ModelAdmin):
     list_display = ('provedor', 'modelo', 'usar_documento')
     exclude = ('chave',)
+
+
+from .models import RitualProprio  # noqa: E402
+
+
+@admin.register(RitualProprio)
+class RitualProprioAdmin(admin.ModelAdmin):
+    list_display = ('nome', 'usuario', 'circulo', 'compartilhado', 'alterado')
+    list_filter = ('circulo', 'compartilhado')
+    search_fields = ('nome', 'nota')

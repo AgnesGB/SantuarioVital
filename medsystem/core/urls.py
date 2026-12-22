@@ -16,7 +16,7 @@ from .views import (
     RemedioListView, RemedioDetailView, RemedioCreateView, RemedioUpdateView, RemedioDeleteView, alterar_tipo_usuario,
     UsuarioUpdateView, UsuarioDeleteView
 )
-from . import views_acervo, views_lingua
+from . import views_acervo, views_grimorio, views_lingua
 from django.contrib.auth import views as auth_views
 from django.conf import settings
 from django.conf.urls.static import static
@@ -138,5 +138,12 @@ urlpatterns = [
     path('lingua-antiga/api/config', views_lingua.api_config, name='lingua-api-config'),
     path('lingua-antiga/api/notas', views_lingua.api_notas, name='lingua-api-notas'),
     path('lingua-antiga/api/notas/<str:id_nota>', views_lingua.api_nota, name='lingua-api-nota'),
+
+    # Grimório do Ritualista (administradores e ocultistas)
+    path('grimorio/', views_grimorio.pagina, name='grimorio-pagina'),
+    path('grimorio/app/<str:nome>', views_grimorio.arquivo, name='grimorio-arquivo'),
+    path('grimorio/api/rituais', views_grimorio.api_rituais, name='grimorio-api-rituais'),
+    path('grimorio/api/rituais/<str:id_ritual>', views_grimorio.api_ritual, name='grimorio-api-ritual'),
+    path('usuario/<int:usuario_id>/ocultista/', views_grimorio.alternar_ocultista, name='alternar-ocultista'),
 
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

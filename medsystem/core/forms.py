@@ -279,8 +279,9 @@ class UsuarioAdminForm(forms.ModelForm):
 
     class Meta:
         model = Usuario
-        fields = ['username', 'nickname', 'tipo', 'cidade', 'is_active']
+        fields = ['username', 'nickname', 'tipo', 'cidade', 'ocultista', 'is_active']
         labels = {'username': 'Nome de usuário (login)', 'nickname': 'Apelido', 'tipo': 'Profissão',
+                  'ocultista': 'Ocultista (pode abrir o Grimório do Ritualista)',
                   'is_active': 'Conta ativa (desmarque para bloquear o login sem apagar nada)'}
         widgets = {
             'username': forms.TextInput(attrs={'class': 'input'}),

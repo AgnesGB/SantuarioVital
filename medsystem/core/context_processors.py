@@ -4,5 +4,6 @@ def medico_context(request):
     return {
         'is_medico': is_medico,
         'is_admin': is_admin,
-        'is_medico_or_admin': is_medico or is_admin
+        'is_medico_or_admin': is_medico or is_admin,
+        'pode_grimorio': request.user.is_authenticated and request.user.pode_grimorio,
     }

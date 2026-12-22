@@ -1,0 +1,1146 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Grimório do Ritualista</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Alegreya:ital,wght@0,400;0,600;1,400&family=Alegreya+Sans+SC:wght@500;700&display=swap">
+<style>
+/* Layout: um livro de uma coluna; cada ritual é uma página com a sequência desenhada como trilha de runas que se divide e se junta. */
+:root{
+  --bg:#e7e9ec; --page:#f5f6f4; --ink:#1c2230; --muted:#596173; --line:#c6ccd5;
+  --essence:#1d6f96; --essence-soft:#d6e9f2; --warn:#8f5f12; --seal:#7a2626; --seal-soft:#f0dede;
+  --c-cmd:#1d6f96; --c-sen:#2f7a5c; --c-ele:#a0611a; --c-con:#6a4c9c; --c-ess:#127f8c; --c-mun:#9a2f2f; --c-pon:#596173; --c-div:#8a6a12;
+  --f-display:"IM Fell English SC", "IM Fell English", Georgia, serif;
+  --f-hand:"IM Fell English", Georgia, serif;
+  --f-body:"Alegreya", Georgia, "Times New Roman", serif;
+  --f-label:"Alegreya Sans SC", "Gill Sans", "Trebuchet MS", sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0e131d; --page:#141a26; --ink:#e3e6ed; --muted:#9aa2b4; --line:#2a3345;
+  --essence:#62c3ea; --essence-soft:#14303e; --warn:#d8a54c; --seal:#d97a7a; --seal-soft:#2e1a1d;
+  --c-cmd:#62c3ea; --c-sen:#6fcf9f; --c-ele:#e0a14f; --c-con:#b49cf0; --c-ess:#55d6e0; --c-mun:#e07f7f; --c-pon:#9aa2b4; --c-div:#e6c25c;
+  color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --bg:#0e131d; --page:#141a26; --ink:#e3e6ed; --muted:#9aa2b4; --line:#2a3345;
+  --essence:#62c3ea; --essence-soft:#14303e; --warn:#d8a54c; --seal:#d97a7a; --seal-soft:#2e1a1d;
+  --c-cmd:#62c3ea; --c-sen:#6fcf9f; --c-ele:#e0a14f; --c-con:#b49cf0; --c-ess:#55d6e0; --c-mun:#e07f7f; --c-pon:#9aa2b4; --c-div:#e6c25c;
+  color-scheme:dark; }
+
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1.06rem;line-height:1.55}
+.book{max-width:860px;margin:0 auto;padding-inline:16px;padding-block:28px 64px}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:var(--essence)}
+:focus-visible{outline:2px solid var(--essence);outline-offset:2px}
+
+/* capa */
+.cover{padding-block:28px 22px;border-bottom:1px solid var(--line);display:grid;gap:10px}
+.cover .eyebrow{font-family:var(--f-label);letter-spacing:.12em;font-size:.82rem;color:var(--muted)}
+.cover h1{font-size:clamp(2.1rem,6vw,3.3rem);line-height:1.05}
+.cover .sub{font-family:var(--f-hand);font-style:italic;font-size:1.15rem;color:var(--muted);max-width:60ch}
+.scrape{display:inline-block;background:repeating-linear-gradient(90deg,var(--line) 0 3px,transparent 3px 5px);color:transparent;border-radius:2px;user-select:none}
+
+/* navegação */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.navrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#chapNav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+#chapNav .pill{white-space:nowrap}
+.navrow .lbl{font-family:var(--f-label);font-size:.78rem;letter-spacing:.08em;color:var(--muted);margin-right:4px}
+.pill{font-family:var(--f-label);font-size:.86rem;letter-spacing:.03em;border:1px solid var(--line);background:var(--page);color:var(--ink);border-radius:999px;padding:3px 11px;cursor:pointer;text-decoration:none;line-height:1.5}
+.pill[aria-pressed="true"]{background:var(--ink);color:var(--page);border-color:var(--ink)}
+.pill:hover{border-color:var(--essence)}
+
+/* capítulos */
+.chapter{scroll-margin-top:110px;padding-block:34px 6px;display:grid;gap:14px}
+.chapter > header{display:grid;gap:6px}
+.chapter .num{font-family:var(--f-label);letter-spacing:.14em;font-size:.8rem;color:var(--essence)}
+.chapter h2{font-size:clamp(1.6rem,4vw,2.1rem)}
+.chapter .intro{max-width:65ch;color:var(--muted)}
+
+/* leis */
+.laws{display:grid;gap:10px;counter-reset:law;padding:0;margin:0;list-style:none}
+.laws li{display:grid;grid-template-columns:2.2rem 1fr;gap:10px;align-items:baseline}
+.laws li::before{counter-increment:law;content:counter(law,upper-roman);font-family:var(--f-display);color:var(--essence);font-size:1.05rem;text-align:right}
+.laws b{font-weight:600}
+
+/* legenda */
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-family:var(--f-label);font-size:.85rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:2px;display:inline-block}
+
+/* ritual */
+.rite{background:var(--page);border:1px solid var(--line);border-radius:6px;padding:18px 18px 16px;display:grid;gap:12px}
+.rite[hidden]{display:none}
+.rite-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;align-items:baseline}
+.rite h3{font-size:1.45rem;line-height:1.15}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-family:var(--f-label);font-size:.85rem;color:var(--muted);letter-spacing:.04em}
+.circ{color:var(--essence)}
+.circ b{font-family:var(--f-display);font-weight:400;font-size:1rem}
+.mark-how{font-size:.95rem;color:var(--muted)}
+.mark-how b{font-family:var(--f-label);font-weight:500;letter-spacing:.06em;color:var(--ink)}
+
+/* trilha de runas */
+.trail-wrap{overflow-x:auto;padding-bottom:2px}
+.layer{display:grid;gap:6px}
+.layer + .layer{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.layer-name{font-family:var(--f-label);font-size:.8rem;letter-spacing:.1em;color:var(--muted)}
+.seq{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px}
+.arrow{color:var(--muted);font-family:var(--f-display);padding-inline:1px;user-select:none}
+.chip{display:inline-grid;justify-items:center;line-height:1.05;border:1px solid var(--line);border-top:3px solid var(--cat,var(--c-pon));background:var(--bg);border-radius:4px;padding:4px 8px 5px;min-width:3.2rem;cursor:help}
+.chip .r{font-family:var(--f-display);font-size:1.08rem}
+.chip .m{font-family:var(--f-label);font-size:.68rem;letter-spacing:.05em;color:var(--muted)}
+.chip.cmd{--cat:var(--c-cmd)} .chip.sen{--cat:var(--c-sen)} .chip.ele{--cat:var(--c-ele)} .chip.con{--cat:var(--c-con)} .chip.ess{--cat:var(--c-ess)} .chip.mun{--cat:var(--c-mun)} .chip.pon{--cat:var(--c-pon)}
+.chip.mun{background:var(--seal-soft)}
+.chip.dv{--cat:var(--c-div)}
+.chip.dv .r{font-family:var(--f-hand);font-style:italic}
+.grp.div{border-color:var(--c-div)}
+.vt{width:100%;border-collapse:collapse;font-size:.97rem}
+.vt th{font-family:var(--f-label);font-weight:500;letter-spacing:.08em;font-size:.76rem;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.vt td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.vt td:first-child{white-space:nowrap}
+.chip.word{border-style:dashed;border-top-style:solid;--cat:var(--warn)}
+.chip.word .r{font-family:var(--f-hand);font-style:italic;font-size:.98rem}
+.open{display:inline-grid;gap:3px;border:1px dashed var(--line);border-radius:6px;padding:4px 6px 6px;vertical-align:middle}
+.open .glabel{font-family:var(--f-label);font-size:.66rem;letter-spacing:.08em;line-height:1;color:var(--muted);text-transform:uppercase}
+.open.div .glabel{color:var(--c-div)}
+.open .gchips{display:flex;flex-wrap:wrap;gap:4px}
+.open.mod{border-color:var(--c-cmd);max-width:100%}
+.chip.mchip{--cat:var(--c-cmd);border-style:dashed;border-top-style:solid}
+.chip.mchip .r{font-family:var(--f-hand);font-style:italic;font-size:.98rem}
+.open.mod > .seq{gap:4px}
+.open.mod .fork{margin-block:0}
+.open .chip{padding:2px 6px 3px;min-width:0}
+.open .chip .r{font-size:.95rem}
+
+/* bifurcação */
+.fork{display:grid;gap:6px;border-left:2px solid var(--essence);padding:6px 0 6px 10px;margin-block:2px;flex-basis:100%}
+.gate{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.gate .q{font-family:var(--f-label);font-size:.78rem;letter-spacing:.08em;color:var(--essence)}
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lane{border:1px solid var(--line);border-radius:5px;padding:8px 8px 9px;display:grid;gap:6px;align-content:start;min-width:0;background:var(--page)}
+.lane-label{font-family:var(--f-label);font-size:.74rem;letter-spacing:.08em;color:var(--muted);display:flex;align-items:center;gap:6px}
+.lane.yes .lane-label{color:var(--essence)}
+.fork.dhe{border-left-color:var(--c-con)}
+.fork.dhe .gate .q{color:var(--c-con)}
+.rejoin{font-family:var(--f-label);font-size:.74rem;letter-spacing:.08em;color:var(--muted)}
+@media (max-width:560px){ .lanes{grid-template-columns:1fr} }
+
+/* textos do ritual */
+.reading{display:grid;gap:4px}
+.reading .lbl, .note .lbl, .err .lbl{font-family:var(--f-label);font-size:.76rem;letter-spacing:.1em;color:var(--muted)}
+.reading ol{margin:0;padding-left:1.3rem;display:grid;gap:2px}
+.note{font-family:var(--f-hand);font-style:italic;font-size:1.08rem;border-left:2px solid var(--warn);padding-left:12px;display:grid;gap:2px}
+.note .lbl{font-style:normal}
+.err{font-size:.96rem;display:grid;gap:2px;color:var(--ink)}
+.err .lbl{color:var(--seal)}
+
+/* páginas seladas */
+.sealed .rite{background:var(--seal-soft);border-color:var(--seal)}
+.sealed .rite h3{color:var(--seal)}
+.sealed .seq{filter:saturate(.6)}
+.sub-h{font-size:1.25rem;margin-top:6px}
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.pair{display:flex;align-items:center;gap:6px;background:var(--page);border:1px solid var(--line);border-radius:5px;padding:6px 8px}
+.torn{border:1px dashed var(--seal);border-radius:6px;padding:22px 18px;text-align:center;font-family:var(--f-hand);font-style:italic;color:var(--muted);background:repeating-linear-gradient(-45deg,transparent 0 10px,var(--seal-soft) 10px 11px)}
+.empty{font-family:var(--f-hand);font-style:italic;color:var(--muted)}
+footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+@media (prefers-reduced-motion: no-preference){ .chip{transition:transform .12s} .chip:hover{transform:translateY(-1px)} }
+</style>
+
+<main class="book">
+  <header class="cover">
+    <div class="eyebrow">LIVRO DE TRABALHO · CÓPIA DE APRENDIZ</div>
+    <h1>Grimório do Ritualista</h1>
+    <p class="sub">Sequências rúnicas, das tarefas da casa aos grandes selos. Escrito por um mestre cujo nome foi raspado da capa: <span class="scrape" aria-label="nome raspado">xxxxxxxxxxxx</span>.</p>
+  </header>
+
+  <nav class="nav" aria-label="Capítulos e filtros">
+    <div class="navrow" id="chapNav"><span class="lbl">CAPÍTULOS</span></div>
+    <div class="navrow" id="circNav"><span class="lbl">CÍRCULO</span></div>
+  </nav>
+
+  <section class="chapter" id="leis">
+    <header>
+      <div class="num">CAPÍTULO I</div>
+      <h2>Antes do primeiro traço</h2>
+      <p class="intro">Um ritual é uma frase dita ao Mundo. Ele não lê a sua intenção, só o que está escrito, e escreve de volta na realidade exatamente isso. Decore estas leis antes de virar a página.</p>
+    </header>
+    <ol class="laws">
+      <li><span><b>O Mundo lê o que está escrito.</b> Não o que você quis dizer, nem o que seria mais sensato.</span></li>
+      <li><span><b>Comando, objeto, modificadores.</b> O verbo age sobre o que vem logo depois dele. Amplificar aumenta o que veio antes.</span></li>
+      <li><span><b>Sem Tha, o alvo é você.</b> Tha aponta e encerra o comando. Para agir numa área, a área inteira precisa estar marcada no chão, com a sua mão.</span></li>
+      <li><span><b>Todo ritual abre com Aven Kor Fayel.</b> Criar, Defender, Essência Viva: a abertura protege quem conjura e baixa o custo. Neste livro ela aparece como um bloco tracejado.</span></li>
+      <li><span><b>Curto é seguro.</b> Uma frase longa sem pausas o Mundo não entende. Coisa grande se faz em camadas: rituais curtos ancorados nas mesmas marcas.</span></li>
+      <li><span><b>Ke abre um gatilho, Ro dá o senão.</b> Ro sempre vem depois de um Ke. Se você quer os dois efeitos ao mesmo tempo, use Dhe, e saiba que Dhe divide o poder ao meio.</span></li>
+      <li><span><b>As runas do Mundo vêm por último</b>, e só quando não há outro jeito. Aeon, Vallor, Eryth, Aeryth, Valleon e Eryval cobram mais do que parecem.</span></li>
+      <li><span><b>Quem paga é você</b>, a menos que a frase diga de onde vem a essência. Kyn Fay puxa a essência livre ao redor; perto de um veio, ela sobra.</span></li>
+    </ol>
+    <div class="legend" aria-label="Legenda das cores">
+      <span><i style="background:var(--c-cmd)"></i>Comando</span>
+      <span><i style="background:var(--c-sen)"></i>Sentido e Ser</span>
+      <span><i style="background:var(--c-ele)"></i>Elemento</span>
+      <span><i style="background:var(--c-con)"></i>Conceito</span>
+      <span><i style="background:var(--c-ess)"></i>Essência</span>
+      <span><i style="background:var(--c-mun)"></i>Mundo</span>
+      <span><i style="background:var(--c-pon)"></i>Pontuação</span>
+      <span><i style="background:var(--warn)"></i>Palavra dita</span>
+      <span><i style="background:var(--c-div)"></i>Propósito divino</span>
+    </div>
+    <p class="empty">Passe o dedo ou o cursor sobre qualquer runa para ler o seu sentido.</p>
+  </section>
+
+  <div id="chapters"></div>
+
+  <footer>
+    Notação: <b>›</b> segue em frente · <b>Ke ( … / Ro … )</b> gatilho com senão · <b>Dhe</b> dois efeitos ao mesmo tempo · <b>módulo</b> peça pronta logo depois da abertura · <b>viés</b> elemento ou propósito, depois da abertura e antes do primeiro comando · camadas são rituais separados, ancorados nas mesmas marcas. Regras de leitura conforme o Sistema Rúnico e a Língua Antiga de Ellonius.
+  </footer>
+</main>
+
+<script>
+const RUNES = {
+  Sael:["Abençoar","cmd"],Morth:["Amaldiçoar","cmd"],Skar:["Atacar","cmd"],Kor:["Defender","cmd"],Lys:["Libertar","cmd"],Syl:["Selar","cmd"],
+  Rov:["Suprimir","cmd"],Vor:["Amplificar","cmd"],Syth:["Consumir","cmd"],Thys:["Nutrir","cmd"],Aven:["Criar","cmd"],Krath:["Destruir","cmd"],
+  Ner:["Corromper","cmd"],Sen:["Renovar","cmd"],Myr:["Modificar","cmd"],Rym:["Preservar","cmd"],Kyn:["Reunir","cmd"],Tyr:["Isolar","cmd"],
+  Nod:["Vincular","cmd"],Don:["Rejeitar","cmd"],Mael:["Controlar","cmd"],Lem:["Ceder","cmd"],Rin:["Confundir","cmd"],Nir:["Esclarecer","cmd"],
+  Sek:["Cortar","cmd"],Kes:["Unir","cmd"],Ilen:["Revelar","cmd"],Vaes:["Ocultar","cmd"],Esk:["Acelerar","cmd"],Ske:["Retardar","cmd"],
+  Als:["Adaptar","cmd"],Slae:["Absorver","cmd"],Oth:["Pacto","cmd"],Ronae:["Romper","cmd"],
+  Ost:["Corpo","sen"],Yth:["Mente","sen"],Aen:["Voz","sen"],Ur:["Audição","sen"],Ath:["Movimento","sen"],Uth:["Tato","sen"],Il:["Visão","sen"],Eryn:["Memória","sen"],
+  Akra:["Fogo","ele"],Zeik:["Raio","ele"],Syrae:["Natureza","ele"],Nyl:["Água","ele"],Ytr:["Gelo","ele"],
+  Iria:["Luz","con"],Aesh:["Sangue","con"],Zhae:["Vazio","con"],Orun:["Evocação","con"],
+  Fay:["Essência Livre","ess"],Fayel:["Essência Viva","ess"],Faydh:["Essência Morta","ess"],
+  Aeon:["Tempo","mun"],Vallor:["Realidade","mun"],Eryth:["Ruína","mun"],Aeryth:["Erosão","mun"],Valleon:["Destino","mun"],Eryval:["Possibilidade","mun"],
+  Tha:["Marcação","pon"],Ke:["Condição","pon"],Ro:["Divisão","pon"],Dhe:["Separação","pon"]
+};
+
+const CHAPTERS = [
+  {id:"casa", t:"Rituais da casa", i:"O primeiro ano de um aprendiz é feito disto. Frases curtas, uma marca, nenhuma runa do Mundo. Se você errar aqui, perde um jantar, não uma mão."},
+  {id:"cozinha", t:"Cozinha", i:"Metade da magia do mundo é feita perto de um fogão. Nada aqui salva reinos; tudo aqui salva um jantar. São os primeiros rituais que eu ensino, porque erro de cozinha só queima a mão."},
+  {id:"limpeza", t:"Roupa, banho e limpeza", i:"Lavar, secar, remendar, varrer. O Mundo é literal, e em nenhum lugar isso aparece tanto quanto numa pilha de roupa suja. Marque pouco e marque certo."},
+  {id:"campo", t:"Jardim, campo e bichos", i:"A Natureza gosta de Criar e de Defender; os rituais de campo saem baratos. O difícil é lembrar que planta, bicho e erva daninha são todos Syrae (Natureza) para o Mundo."},
+  {id:"estrada", t:"Estrada e viagem", i:"Na estrada não há cozinha, nem tina, nem cama. Há chuva, rio, frio e lobo. Estes rituais cabem numa página e numa noite mal dormida."},
+  {id:"oficina", t:"Oficina e reparos", i:"Consertar é devolver ao padrão anterior, juntar o que se separou ou soltar o que emperrou. Quase tudo aqui é Sen, Kes ou Lys, e quase todo erro é marcar a peça errada."},
+  {id:"lugares", t:"Guarda de lugares", i:"Proteger um lugar é marcar o chão e decidir o que acontece com quem o cruza. Toda guarda é burra: ela não sabe quem é amigo. Quem precisa passar, você tira da frase."},
+  {id:"essencia", t:"Guarda da essência", i:"Corpo, mente e alma são alvos diferentes. Kor protege exatamente o que foi nomeado, e mais nada. Atuar na Essência Viva é renovar, abençoar, proteger. Alterá-la é outra coisa, e cobra."},
+  {id:"defesa", t:"Defesa", i:"Rituais curtos o bastante para dizer com uma flecha no ar. Treine até a abertura sair sozinha da boca."},
+  {id:"ataque", t:"Ataque", i:"Skar declara a intenção; o que vem depois é a arma. Um ataque mal marcado acerta o chão, o aliado ou você."},
+  {id:"sigilos", t:"Sigilos por ritual", ritesTitle:"Sigilos traduzidos", i:"Um sigilo é uma magia de círculo: rápida, curta, escrita nas dezoito casas. Todo sigilo pode ser dito como ritual. Fica mais lento, pede a abertura, mas não tem limite de casas e deixa você trocar uma peça no meio. Use quando não houver círculo à mão, ou quando o sigilo pronto não servir.",
+    guideTitle:"Do círculo para a frase", guide:[
+      ["A casa principal vira o primeiro comando.","O que está na casa 3 do círculo abre a frase, logo depois da abertura."],
+      ["O miolo vira o meio da frase.","As runas das seis casas do miolo entram na ordem em que fazem sentido de ler."],
+      ["As marcações do anel viram Tha.","Uma Tha para cada marca. Linha, cone e área continuam sendo marcas no chão."],
+      ["A casa do Mundo vai para o fim.","Se o sigilo tinha Aeon ou Vallor na casa 13, a frase termina com ela."]
+    ],
+    tables:[{title:"Condições numa frase só", head:["Frase","Condição","Observação"], rows:[
+      ["Rov Ath Tha","lento","o alvo age depois"],
+      ["Rov Il Tha","cego","dura pouco sem Aeon (Tempo)"],
+      ["Rov Ur Tha","surdo","bom contra quem conjura em voz alta"],
+      ["Syl Aen Tha","silenciado","sem voz, sem ritual falado"],
+      ["Syl Ath Tha","paralisado","Lys (Libertar) desfaz"],
+      ["Syl Fayel Tha","dormindo","nunca em você mesmo"],
+      ["Nod Ath Tha","preso","o movimento fica amarrado ao chão marcado"],
+      ["Rin Tha","amedrontado","desprevenido, abalado"],
+      ["Rin Ath Tha","confuso","age, mas não para onde quer"],
+      ["Rov Rin Tha","atordoado","perde a vez"],
+      ["Ner Tha","sem cura","feridas não fecham; Sen (Renovar) desfaz se for cedo"],
+      ["Rov Fayel Tha","debilitado","a alma enfraquece; cobra de quem conjura"]]}]},
+  {id:"grandes", t:"Grandes rituais", i:"Aqui as frases se dividem, se juntam e se empilham em camadas. Leia cada uma inteira antes de traçar a primeira runa, e tenha alguém por perto com Lys e Nir prontos."},
+  {id:"vies", t:"Enviesar um ritual", i:"Um ritual pode ser inclinado antes de começar. A runa vem depois da abertura e antes do primeiro comando, e empresta a sua natureza a tudo o que vem a seguir. Existem dois jeitos de inclinar: chamando um elemento ou invocando um propósito dos deuses.",
+    guideTitle:"Como funciona", guide:[
+      ["Viés de elemento:","Kyn Fay, o elemento, Syth Fay, o elemento. Você reúne essência, consome-a no elemento e o ritual seguinte nasce carregado dessa essência. Fogo deixa tudo mais destrutivo; Gelo, mais estável; Água, mais adaptável."],
+      ["Viés de propósito:","escreva a palavra do propósito de um deus antes do ritual. O ritual passa a usar um pouco da essência divina daquele propósito, e ganha o foco dele. Saber puxa para a informação; Ocultismo puxa para o segredo."],
+      ["O viés combina ou atrapalha.","Fogo antes de uma cura queima a ferida antes de fechá-la. Um propósito que não combina com o ritual não some: ele puxa o ritual para o lado dele."],
+      ["Um de cada, no máximo.","Um elemento e um propósito na mesma frase ainda funcionam. Dois propósitos brigam, e o Mundo escolhe qual ouvir."],
+      ["O viés custa.","O de elemento gasta essência duas vezes antes do ritual começar. O de propósito é essência emprestada de um deus; ele não pede de volta, mas percebe."]
+    ],
+    tables:[
+      {title:"Viés de elemento", head:["Chamada","O ritual fica","Combina com"], rows:[
+        ["%Akra","mais destrutivo: desfaz a forma, consome, se espalha","Skar, Krath, Syth, Vor"],
+        ["%Zeik","mais rápido: conduz, salta entre alvos, chega antes","Kes, Nod, Esk"],
+        ["%Syrae","mais resistente: cresce, protege, segura","Kor, Aven"],
+        ["%Nyl","mais adaptável: flui, contorna, alimenta","Als, Lys, Thys"],
+        ["%Ytr","mais estável: estagna, conserva, dura","Syl, Rov, Rym"],
+        ["%Iria","mais revelador: mostra e devolve ao padrão","Ilen, Sen, Sael"],
+        ["%Aesh","mais carnal: prende-se ao corpo","rituais sobre Ost"],
+        ["%Zhae","mais neutro: estabiliza, apaga o excesso","Tyr, Rov, frases instáveis"],
+        ["%Orun","mais sólido: vira matéria, constrói","Aven, Myr"]]},
+      {title:"Viés de propósito", head:["Propósito","O ritual ganha","Combina com"], rows:[
+        ["$Saber","foco em informação: o que aconteceu, quem, quando","Ilen, Ilen Eryn"],
+        ["$Ocultismo","foco no segredo: revela o que foi escondido, esconde melhor o que você esconde","Ilen, Vaes, guardas de lugar"],
+        ["$Protecao","guardas mais firmes","Kor, Rym"],
+        ["$Vida","curas mais profundas","Sen, Thys"],
+        ["$Caca","o rastro não se perde","Nod, Ilen Eryn"],
+        ["$Verdade","desfaz ilusões e confusões","Nir, Ilen"],
+        ["$Ilusao","enganos mais convincentes","Vaes, Rin"],
+        ["$Misericordia","derruba sem matar","Skar"],
+        ["$Equilibrio","Dhe divide o poder com menos perda","rituais com Dhe"],
+        ["$Estrategia","gatilhos mais precisos: o Ke erra menos","rituais com Ke"],
+        ["$Sombra","esconde melhor no escuro","Vaes, à noite"],
+        ["$Destruicao","golpes que não deixam o que reconstruir","Krath"]]}
+    ]},
+  {id:"circulo", t:"O Círculo Completo", i:"Sete anéis de rituais sobre as mesmas oito marcas, e uma nona marca longe dali: a isca. Juntos, protegem a essência e o corpo de quem mora dentro, escondem o lugar, devolvem ataques mágicos, seguram ataques físicos e esperam por quem tentar quebrá-los. Trace na ordem. Leva sete noites, uma por anel.",
+    guideTitle:"Antes de começar", guide:[
+      ["Escolha um veio grosso.","Sete anéis bebem muito. Sem veio, quem paga é você, e você não passa do terceiro anel."],
+      ["Ponha a isca longe.","Uma marca a um dia de caminhada, num lugar que você não se importa de perder. É para lá que vão os olhares e os ataques."],
+      ["Tire-se das frases.","Comece cada noite com Tyr em você mesmo, como no Sino de visita, ou o círculo também te empurra, te confunde e te esconde de você."],
+      ["Leia o capítulo {contra} como inimigo.","Cada contra-feitiço daquele capítulo tem aqui um gatilho esperando por ele."]
+    ]},
+  {id:"contra", t:"Contra-feitiços e quebra de rituais", i:"Todo ritual foi escrito por alguém, e tudo o que foi escrito pode ser rasurado. O Mundo lê a frase do outro ritualista com a mesma literalidade com que lê a sua: é aí que ela quebra.",
+    guide:[
+      ["Leia antes de quebrar.","Ilen Fay mostra por onde a essência entra; Ilen Eryn mostra o que foi dito ali. Metade dos rituais que matam quem os desfaz foram feitos para isso."],
+      ["O oposto desfaz o que está ativo,","não o que já se firmou. Corrupção de um lugar, dívida cármica e doença não caem com o oposto: pedem ritual de medicina."],
+      ["Toda camada se apoia em marcas.","Tire a marca e a camada inteira cai, a menos que outra camada a esteja preservando."],
+      ["Desfaça de fora para dentro.","A camada que protege as outras sai primeiro. Quem destrói a marca antes de cortar o Rym vê a tinta voltar."],
+      ["Gatilho não pensa.","Um Ke Uth não distingue ladrão de pedra. Dispare-o de longe, ou dê a ele o que ele espera."],
+      ["Descubra o que o ritual escuta.","Se ele se refaz ao ouvir uma runa, não diga essa runa. Quase sempre existe outro verbo que faz o mesmo trabalho."],
+      ["Ritual que bebe do mundo morre de sede.","Isole a essência que o alimenta. Ritual pago com a alma de quem traçou não tem onde cortar: esse cai quando o dono cair."],
+      ["Runas do Mundo não se quebram.","Espera-se o Tempo passar, ou rasura-se a marca que o segura. Nunca escreva Aeon contra Aeon."]
+    ],
+    pairs:[["Syl","Lys"],["Lys","Syl"],["Ner","Sen"],["Morth","Sael"],["Nod","Don"],["Rin","Nir"],["Vaes","Ilen"],["Tyr","Kyn"],["Rym","Myr"],["Ske","Esk"],["Esk","Ske"],["Rov","Vor"],["Mael","Lem"],["Kes","Sek"],["Aven","Krath"],["Syth","Thys"],["Slae","Als"],["Oth","Ronae"]]},
+  {id:"tinta", t:"Guarda de rituais", i:"Um ritual traçado fica no chão, e o que fica no chão qualquer um pode mexer. Estes rituais não protegem você nem a sua casa: protegem outros rituais. São traçados por cima das marcas que você já fez, como verniz sobre pintura.",
+    guideTitle:"Antes de guardar um ritual", guide:[
+      ["Termine primeiro, guarde depois.","A guarda conserva o que encontrar, inclusive o seu erro. Leia o ritual inteiro em voz baixa antes de fechar a tinta."],
+      ["A guarda é outro ritual.","Ela tem marcas, bebe essência e pode ser quebrada como qualquer outro. Guardar a guarda é possível; guardar para sempre, não."],
+      ["Cada guarda ouve uma coisa só.","Um Ke Sek não ouve Krath. Quem escreve uma guarda está adivinhando o verbo do inimigo."],
+      ["Tire-se da frase.","Diga Tyr em você antes, ou a guarda vai tratar a sua mão como a de um ladrão. Meia dúzia de mestres já ficou do lado de fora do próprio ritual."],
+      ["Três boas valem mais que dez.","Cada camada divide a essência da fonte. Um ritual com dez guardas passa fome sozinho, e poupa o trabalho do inimigo."]
+    ]},
+  {id:"duelo", t:"Duelo de tinta", i:"O capítulo {contra} ensina a quebrar rituais. Este ensina a quebrar o que foi posto ali para impedir você, e a responder a quem fez isso. Toda guarda do capítulo {tinta} tem aqui a sua queda, e toda queda tem um preço.",
+    guideTitle:"Como se quebra uma guarda", guide:[
+      ["Descubra o que ela ouve.","Ouvir a tinta vem antes de qualquer outra frase deste capítulo. Quem começa pelo Krath perde a mão, a tinta ou a surpresa."],
+      ["Diga o verbo que ninguém escreveu.","A guarda espera Cortar, Destruir, Modificar. Quase nunca espera Unir, Libertar ou Retardar."],
+      ["Tire a guarda, não o ritual.","Se o ritual de baixo é bom, ele pode ser seu. Se é ruim, pode voltar para quem o fez."],
+      ["O outro também lê este livro.","Trabalhe depressa. Entre a guarda cair e o dono perceber há poucas respirações, e em algumas guardas não há nenhuma."],
+      ["Saiba a hora de ir embora.","Um ritual que você não consegue quebrar ainda pode ser cercado, evitado ou esperado. Tinta seca; ritualista envelhece."]
+    ],
+    ritesTitle:"Quebras e contra-ataques",
+    tables:[{title:"Guarda, queda e resposta", head:["A guarda diz","Cai com","O dono esperto responde com"], rows:[
+      ["Rym Faydh Tha","Soltar a tinta, ou A tinta sem chão","Tinta que lembra, por cima"],
+      ["Ke Myr ( Sen Faydh Tha )","Ferrugem","Guarda das guardas, que ouve Ner"],
+      ["Syl Faydh Tha","A senha esquecida (capítulo {contra}), ou Lys","uma senha nova a cada lua"],
+      ["Ke Uth Ost ( Don Tha )","Mão emprestada","Sino do autor, que sente até a pena"],
+      ["Nod Uth Tha","Soltar o fio","Ke Don, se ele lembrar de escrever"],
+      ["Ke Uth Ost ( Rym Eryn Tha )","Mão emprestada; depois do toque, Calar a testemunha","ler a memória todo dia"],
+      ["Ke Ilen ( Rin Yth Tha )","Rasgar a mentira","mais de uma frase falsa"],
+      ["Ke Tyr Fay ( Kyn Fay Tha )","Secar as duas fontes","pagar com a própria alma"],
+      ["Nod Faydh Tha Tha","Duas marcas, um golpe","uma terceira marca, longe"],
+      ["Ke Sek ( Skar Zeik Tha )","Tapar os ouvidos, ou não se ajoelhar onde ele quer","mudar o lugar do castigo"],
+      ["Ke Mael ( Don Tha )","Trocar de dono, que não diz Mael","Sino do autor"],
+      ["Ke Sek Rym ( Syth Akra Faydh Tha )","Salvar do fogo","nada: ele já aceitou perder"]]}]},
+  {id:"modulos", t:"Módulos de abertura", i:"Peças prontas que entram no começo de qualquer ritual, logo depois da abertura. As guardas do capítulo {tinta} são traçadas depois, por cima do ritual pronto; um módulo protege desde o primeiro traço. Cada um faz uma coisa só, e todos foram cortados até a menor frase que ainda funciona.",
+    guideTitle:"Como encaixar um módulo", guide:[
+      ["Onde entra:","abertura › módulos › viés › ritual. O viés continua grudado no primeiro comando do ritual. Se você puser o viés antes dos módulos, ele inclina os módulos também, e às vezes é isso mesmo que você quer."],
+      ["A marca é a mesma.","O Tha de um módulo aponta para as marcas do ritual. A única exceção é a Névoa, que pede um anel um passo para fora."],
+      ["Tirar-se vem primeiro.","Se o módulo reage a alguém, e você ainda não se tirou da frase, ele reage a você enquanto você termina de traçar."],
+      ["Até três.","Curto é seguro. Com quatro módulos e um ritual de seis runas, o Mundo para de entender antes de chegar ao ritual, e você protegeu com cuidado uma frase que não faz nada."],
+      ["Nada de Rym nem Aeon aqui.","Preservar no começo preserva a tinta pela metade, antes de o ritual existir. Isso é trabalho de guarda, depois."],
+      ["Todo mundo leu este livro.","Os nove módulos estão nesta página, e o seu inimigo sabe ler. O módulo que ele não espera é o que você mesmo inventou."]
+    ],
+    ritesTitle:"Os nove módulos, e quatro rituais que os usam",
+    tables:[{title:"Kits prontos", head:["Juntos","Servem para","Cuidado com"], rows:[
+      ["&Tirarse &Veu &Nevoa","esconder o ritual e confundir quem o achar","quem lê de longe e mantém distância: a Névoa só alcança o anel"],
+      ["&Tirarse &Esquecido &FioCego","não deixar rastro até você","o Esquecido também apaga a sua memória do lugar"],
+      ["&Tirarse &Dono &Raiz","rituais grandes, que valem a pena roubar","os dois quebram com Tapar os ouvidos"],
+      ["&Tirarse &Sino &Reserva","rituais longe de casa, que precisam durar","o Sino leva os outros direto à sua porta"],
+      ["&Veu &Esquecido","o mais barato: ninguém vê, ninguém lembra","sem Tirar-se, porque nenhum dos dois reage a ninguém"]]}]},
+  {id:"ausente", t:"Estudo: o Ausente", i:"Existe outro ritualista. Ninguém o viu, ninguém sabe onde mora, e mesmo assim ele marca lugares a semanas de distância, vê o que acontece neles e escreve para quem está lá. Estas páginas são o meu estudo de como ele faz isso. Nada aqui foi ensinado por ele; tudo foi reconstruído pelo que ele deixou para trás.",
+    noteLabel:"ANOTAÇÃO DO ESTUDO", errLabel:"O QUE AINDA NÃO SEI", guideTitle:"O que sei dele",
+    guide:[
+      ["Ele marca sem estar lá.","As marcas aparecem em lugares onde ninguém o viu. Sempre perto de alguma coisa que veio de fora: uma pedra, um selo de carta, uma pena."],
+      ["Ele vê de longe.","Sabe o que acontece nos lugares marcados no mesmo dia em que acontece."],
+      ["Ele escreve de volta.","Mensagens curtas, em lousas que não estavam ali na véspera."],
+      ["Os lugares não lembram dele.","Ilen Eryn nos lugares marcados mostra tudo, menos ele e quem trabalha para ele."],
+      ["Os fios não levam a lugar nenhum.","Ilen Fay mostra os vínculos chegando, mas eles param no ar, cortados por dentro."],
+      ["Chamo-o de Ausente.","Não sei o nome dele. Ele sabe o meu."]
+    ]},
+  {id:"selados", t:"Páginas seladas", i:"Copio estas sequências para que você as reconheça, não para que as use. Se encontrar uma delas traçada num chão, saia do círculo e não olhe para trás.", sealed:true}
+];
+
+// Notação das sequências: runas separadas por espaço; @ = abertura (Aven Kor Fayel);
+// Ke gatilho ( então / senão ) ; < A / B > = Dhe (os dois, poder dividido); ‹texto› = palavra dita.
+const RITES = [
+  // II · casa
+  {c:"casa", n:"Chama da lareira", circ:1, mark:"a lenha, não a lareira", layers:[["@ Kyn Fay Aven Akra Tha"]],
+    read:["Reúne a essência livre ao redor.","Faz existir fogo no ponto marcado, exatamente fogo, nem brasa nem fumaça."],
+    note:"Marquei a lareira uma vez. O Mundo acendeu a pedra, e a pedra ardeu a noite inteira sem esquentar a sopa.",
+    err:"Esquecer o Tha. Aven Akra sem marca faz o fogo nascer na sua mão."},
+  {c:"casa", n:"Luz de leitura", circ:1, mark:"um ponto no ar acima do livro", layers:[["@ Aven Iria Tha"]],
+    read:["Faz existir luz no ponto marcado."],
+    note:"Não ponha Aeon numa vela. Quando a luz apagar, diga de novo. Aprendiz que gasta Tempo para ler à noite não chega a mestre."},
+  {c:"casa", n:"Despensa que não apodrece", circ:1, mark:"o cesto inteiro, pelas quatro quinas", layers:[["@ Rym Orun Tha"]],
+    read:["Mantém a matéria marcada como está, contra qualquer mudança."],
+    note:"Preservar guarda o que está lá, inclusive o mofo. Limpe antes de marcar.",
+    err:"Marcar a comida e não o cesto: o pão fica perfeito, o cesto apodrece ao redor dele."},
+  {c:"casa", n:"Tranca de baú", circ:1, mark:"a fechadura", layers:[["@ Syl Faydh Tha"]],
+    read:["Tranca a essência morta do objeto marcado, sem destruí-lo.","Fica trancado até alguém dizer Lys Faydh sobre ele."],
+    note:"Lys abre qualquer selo, o seu e o dos outros. Num baú alheio, ele solta também o que o dono guardou de propósito: veneno, aranha, outro selo."},
+  {c:"casa", n:"Sino de visita", circ:1, mark:"a maçaneta da porta", layers:[["@ Tyr"],["Ke Uth ( Aen Vor Tha )"]],
+    layerNames:["Camada I · tirar-se da frase","Camada II · o sino"],
+    read:["Isola você: a sua própria magia não te afeta.","Quando a maçaneta for tocada, emite som, amplificado, no ponto marcado."],
+    note:"Sem a primeira camada o sino toca toda vez que eu saio para buscar água. O Tyr não cobre quem está com você; cobre só você."},
+  {c:"casa", n:"Achar o perdido", circ:1, mark:"o cômodo onde a coisa sumiu", layers:[["@ Ilen Eryn Tha"]],
+    read:["Revela a memória do lugar marcado: um eco do que aconteceu ali."],
+    note:"O lugar lembra do que quiser, não do que você precisa. Pergunte em cômodos pequenos."},
+  {c:"casa", n:"Água do poço", circ:2, mark:"a borda do balde, não do poço", layers:[["@ < Syth Akra Ner Tha / Sen Iria Nyl Tha >"]],
+    read:["Ao mesmo tempo, com metade do poder cada:","o fogo consome a corrupção na água marcada;","a luz devolve a água ao seu padrão."],
+    note:"Ner aqui é nome, não ordem: vem sempre depois de outro comando. Abra a frase com Ner e você envenena o balde. Não existe runa de purificar; purificar é sempre isto, queimar o podre e renovar o resto."},
+  {c:"casa", n:"Sono sem sonhos", circ:2, mark:"a testa de quem vai dormir", layers:[["@ Nir Yth Tha Syl Fayel Tha Aeon"]],
+    read:["Devolve a clareza à mente marcada.","Sela a Essência Viva: a pessoa adormece.","Tempo: o sono dura vários turnos, quanto o Mundo achar justo."],
+    note:"Nunca em você mesmo. Deixe alguém ao lado com Lys Fayel pronto para acordar quem não acordar sozinho.",
+    err:"Inverter a ordem. Syl Fayel antes de Nir Yth sela a alma com o pânico dentro."},
+
+  {c:"casa", n:"Despertador", circ:1, mark:"nenhuma: é em você", layers:[["@ Ke Il Iria ( Aen Vor )"]],
+    read:["Quando a luz for vista, emite som em você, ampliado."],
+    note:"O som nasce dentro da sua cabeça, porque não há Tha. Por isso acorda. Por isso também ninguém mais acorda junto."},
+  {c:"casa", n:"Lamparina que não apaga", circ:2, mark:"o pavio", layers:[["@ Aven Iria Tha Rym Tha"]],
+    read:["Faz existir luz no pavio marcado.","Preserva o pavio como está: aceso."],
+    note:"Para apagar, diga Myr (Modificar) no pavio. Ou espere alguém derrubar a lamparina, que aí a marca vai junto."},
+
+  // cozinha
+  {c:"cozinha", n:"Criar água", circ:1, mark:"o fundo da panela", layers:[["@ Kyn Fay Aven Nyl Tha"]],
+    read:["Reúne a essência livre ao redor.","Faz existir água no ponto marcado."],
+    note:"Água criada não tem gosto de nada: nem de pedra, nem de rio. Ponha uma pitada de sal ou ela parece água de sonho.",
+    err:"Esquecer o Tha. A água nasce em você. Em cima de você, se tiver sorte."},
+  {c:"cozinha", n:"Água quente", circ:1, mark:"a chaleira", layers:[["@ Kes Akra Nyl Tha"]],
+    read:["Une fogo à água marcada."],
+    note:"Fogo unido à água não vira chama, vira calor. É o primeiro ritual que todo aprendiz acerta e o primeiro chá que ele queima a língua."},
+  {c:"cozinha", n:"Sopa morna", circ:1, mark:"a panela", layers:[["@ Kes Rov Akra Tha"]],
+    read:["Une à panela marcada um fogo reduzido."],
+    note:"Rov antes de Akra é fogo pequeno. Rov depois de Tha seria a panela pequena. Já vi acontecer."},
+  {c:"cozinha", n:"Forno lento", circ:2, mark:"a pedra do forno", layers:[["@ Kyn Fay Kes Akra Ske Tha"]],
+    read:["Reúne essência.","Une ao forno um fogo que acontece devagar."],
+    note:"Ske retarda o fogo, e pão gosta de fogo devagar. Carne também. Paciência não."},
+  {c:"cozinha", n:"Bebida gelada", circ:1, mark:"a caneca", layers:[["@ Kes Ytr Tha"]],
+    read:["Une gelo à caneca marcada."],
+    note:"Marque a caneca, não a mão que segura a caneca."},
+  {c:"cozinha", n:"Fazer gelo", circ:1, mark:"a tigela com água", layers:[["@ Myr Nyl Ytr Tha"]],
+    read:["Modifica a água marcada: ela vira gelo."],
+    note:"Myr muda a natureza do que vem depois para o que vem depois disso. Água, depois gelo. Ordem invertida e o gelo vira água."},
+  {c:"cozinha", n:"Descascar", circ:1, mark:"uma linha fina em volta da casca", layers:[["@ Sek Orun Tha"]],
+    read:["Corta em dois a matéria marcada."],
+    note:"Marque só a casca. Marquei a batata inteira na primeira vez e ganhei purê."},
+  {c:"cozinha", n:"Picar legumes", circ:1, mark:"uma marca para cada corte", layers:[["@ Sek Orun Tha Tha Tha Tha"]],
+    read:["Corta a matéria em cada ponto marcado."],
+    note:"Quatro marcas, quatro cortes, cinco pedaços. Conte antes, porque o Mundo não arredonda."},
+  {c:"cozinha", n:"Moer grãos", circ:1, mark:"o pilão", layers:[["@ Krath Orun Tha"]],
+    read:["Desfaz de uma vez a forma da matéria marcada: vira pó."],
+    note:"Vira farinha, e a farinha voa. Feche a janela. Marque os grãos e não o pilão, a menos que queira pó de pilão."},
+  {c:"cozinha", n:"Massa que cresce", circ:2, mark:"a tigela da massa", layers:[["@ Esk Syrae Tha"]],
+    read:["Acelera a natureza marcada: o fermento trabalha mais rápido."],
+    note:"O fermento é vivo, por isso é Syrae. Esk acelera tudo o que já estava acontecendo: se a massa já estava azeda, azeda mais rápido."},
+  {c:"cozinha", n:"Tempero que entra", circ:1, mark:"a carne e o tempero", layers:[["@ Kes Orun Tha Tha"]],
+    read:["Une as duas matérias marcadas."],
+    note:"Uma noite de marinada em um instante. Não marque o sal grosso inteiro, ou a carne vira pedra de sal."},
+  {c:"cozinha", n:"Leite que não azeda", circ:1, mark:"o jarro", layers:[["@ %Ytr Rym Nyl Tha"]],
+    read:["Com o viés do gelo, o ritual fica estável.","Preserva o líquido marcado como está."],
+    note:"O primeiro viés que ensino. O gelo deixa o Rym mais firme; o leite dura a semana."},
+  {c:"cozinha", n:"Louça limpa", circ:1, mark:"a pilha de pratos", layers:[["@ Aven Nyl Tha Lys Tha"]],
+    read:["Faz existir água sobre a louça marcada.","Liberta tudo o que está preso nela."],
+    note:"Lys solta tudo o que está preso, inclusive a asa da xícara colada. Prefira louça de uma peça só."},
+  {c:"cozinha", n:"Louça seca", circ:1, mark:"a pilha de pratos", layers:[["@ Rov Nyl Tha"]],
+    read:["Suprime a água do que está marcado."],
+    note:"Seca em um instante. Seca também o pano de prato, a pia e as suas mãos. Passe um creme depois."},
+  {c:"cozinha", n:"Bom dia na chaleira", circ:2, mark:"a chaleira", layers:[["@ Ke Ur ‹Sael yn› ( Kes Akra Nyl Tha )"]],
+    read:["Quando ouvir “Sael yn” (bom dia), une fogo à água da chaleira."],
+    note:"Diga bom dia à casa e o chá esquenta. Não diga bom dia às visitas antes do almoço, ou a chaleira ferve vazia."},
+  {c:"cozinha", n:"Mesa de festa", circ:3, mark:"o forno, as jarras e a mesa", layers:[["@ Kyn Fay Vor Tha"],["< Kes Akra Ske Tha / Kes Ytr Tha >"],["Ke Uth ( Rov Akra Tha )"]],
+    layerNames:["Camada I · juntar essência para a noite toda","Camada II · forno lento e jarras geladas","Camada III · servir"],
+    read:["Reúne muita essência livre.","Ao mesmo tempo: fogo lento no forno e gelo nas jarras.","Quando a travessa for tocada para servir, reduz o fogo nela."],
+    note:"Três camadas para uma festa de aldeia. O fogo vai na carne, o gelo vai no vinho. Trocar as marcas ensina humildade a muita gente ao mesmo tempo."},
+
+  // limpeza
+  {c:"limpeza", n:"Lavar roupa", circ:1, mark:"a trouxa de roupa", layers:[["@ Aven Nyl Tha Lys Tha"]],
+    read:["Faz existir água na roupa marcada.","Liberta tudo o que está preso nela."],
+    note:"Lys solta a sujeira e também a costura velha. Roupa remendada se lava à mão."},
+  {c:"limpeza", n:"Secar roupa", circ:1, mark:"o varal", layers:[["@ Esk Rov Nyl Tha"]],
+    read:["Faz acontecer mais rápido a perda de água do que está marcado."],
+    note:"Esk acelera o que vem depois. Sem ele, a roupa seca do mesmo jeito, só que no tempo do sol."},
+  {c:"limpeza", n:"Passar roupa", circ:2, mark:"a camisa estendida", layers:[["@ Kes Rov Akra Tha Myr Orun Tha"]],
+    read:["Une à camisa um fogo reduzido.","Modifica a forma do pano."],
+    note:"Escrevi só Myr Orun (Modificar Evocação) e deixei o Mundo escolher a forma. Ficou lisa. Ficou também quadrada. Estenda a camisa como quer que ela fique antes de marcar."},
+  {c:"limpeza", n:"Tirar mancha", circ:1, mark:"só a mancha", layers:[["@ Lys Tha"]],
+    read:["Liberta o que está preso no ponto marcado."],
+    note:"Uma marca pequena, do tamanho da mancha. Marca grande solta a cor do pano junto."},
+  {c:"limpeza", n:"Remendar", circ:1, mark:"as duas bordas do rasgo", layers:[["@ Kes Faydh Tha Tha"]],
+    read:["Une as duas partes marcadas."],
+    note:"Kes junta o que estava separado. Se marcar a camisa inteira, ela gruda na calça."},
+  {c:"limpeza", n:"Banho quente", circ:1, mark:"a tina", layers:[["@ Aven Nyl Tha Kes Akra Tha"]],
+    read:["Faz existir água na tina.","Une fogo a ela."],
+    note:"O luxo mais barato deste livro. Experimente a água com o cotovelo antes de entrar."},
+  {c:"limpeza", n:"Banho que não esfria", circ:2, mark:"a tina", layers:[["@ Aven Nyl Tha Kes Akra Tha Rym Tha"]],
+    read:["Faz existir água e une fogo a ela.","Preserva a tina como está: quente."],
+    note:"Rym guarda tudo como está, inclusive a sujeira que você deixou na água. Troque a água antes do segundo banho."},
+  {c:"limpeza", n:"Varrer", circ:1, mark:"um canto da sala", layers:[["@ Kyn Orun Rov Tha"]],
+    read:["Reúne no canto marcado a matéria pequena."],
+    note:"Sem o Rov, Kyn Orun (Reunir Evocação) puxa toda matéria solta: poeira, migalha, cadeira, gato. O Rov escolhe o pequeno."},
+  {c:"limpeza", n:"Lustrar a prata", circ:1, mark:"a peça", layers:[["@ Sen Iria Faydh Tha"]],
+    read:["Renova o objeto marcado, seguindo o padrão da luz: ele volta a brilhar."],
+    note:"Sen devolve ao padrão anterior. Ferrugem de um mês sai. Ferrugem de cem anos já faz parte da estátua; para ela, Sen não serve."},
+  {c:"limpeza", n:"Cheiro que sai", circ:1, mark:"o queijo, o sapato ou o cachorro", layers:[["@ Rov Aen Tha"]],
+    read:["Suprime o que o marcado emite."],
+    note:"Aen é emitir. O mestre jura que serve para cheiro. O aprendiz jura que o queijo só ficou calado."},
+  {c:"limpeza", n:"Despensa sem rato", circ:2, mark:"a fresta por onde eles entram", layers:[["@ Tyr"],["Ke Uth ( Don Tha )"]],
+    layerNames:["Camada I · tirar-se da frase","Camada II · a fresta"],
+    read:["Isola você da sua própria magia.","Quando a fresta for tocada, rejeita para longe o que estiver nela."],
+    note:"A mesma Soleira guardada do capítulo {lugares}, do tamanho de um rato. O rato voa uns dois passos e decide morar no vizinho."},
+  {c:"limpeza", n:"Faxina de primavera", circ:3, mark:"os quatro cantos da casa, por dentro", layers:[["@ Kyn Fay Tha"],["< Kyn Orun Rov Tha / Lys Tha >"],["Rov Nyl Tha"],["Sen Iria Faydh Tha"]],
+    layerNames:["Camada I · essência","Camada II · varrer e soltar","Camada III · secar","Camada IV · brilhar"],
+    read:["Reúne essência no centro da casa.","Ao mesmo tempo, reúne a sujeira pequena num canto e solta o que está grudado.","Seca tudo.","Renova cada objeto ao seu padrão."],
+    note:"Uma vez por ano, com tudo o que é vivo do lado de fora: plantas, gato, avó. O Sen da última camada renova tudo o que está marcado, e ninguém quer a avó voltando ao padrão anterior."},
+
+  // campo
+  {c:"campo", n:"Regar", circ:1, mark:"as pontas de cada canteiro", layers:[["@ Aven Nyl Vor Tha"]],
+    read:["Faz existir água nos canteiros marcados, ampliada."],
+    note:"Vor depois de Nyl aumenta a água, não o canteiro. Regue de manhã, como se fosse chuva."},
+  {c:"campo", n:"Garoa", circ:2, mark:"as quatro quinas da horta", layers:[["@ Kyn Fay Aven Rov Nyl Tha"]],
+    read:["Reúne essência.","Faz existir água pouca, espalhada sobre a área marcada."],
+    note:"Rov antes de Nyl faz água miúda. As mudas novas preferem assim."},
+  {c:"campo", n:"Fazer brotar", circ:1, mark:"a semente", layers:[["@ Esk Syrae Tha"]],
+    read:["Acelera a natureza da semente marcada."],
+    note:"Ela brota em uma hora. Também precisa de uma semana de água em uma hora; tenha o regador por perto."},
+  {c:"campo", n:"Campo de flores", circ:2, mark:"o campo inteiro, uma marca por passo", layers:[["@ Kyn Fay Aven Syrae Vor Tha"]],
+    read:["Reúne essência.","Faz existir natureza, ampliada, em cada ponto marcado: o campo floresce."],
+    note:"O ritual mais inútil e mais bonito deste livro. Minha mestra dizia que um campo de flores já salvou mais gente do que muito selo. Demorei anos para entender."},
+  {c:"campo", n:"Tirar erva daninha", circ:1, mark:"só as daninhas, uma a uma", layers:[["@ Rov Syrae Tha"]],
+    read:["Suprime a natureza de cada planta marcada."],
+    note:"Para o Mundo, erva daninha e alface são a mesma coisa. Quem escolhe é a sua marca."},
+  {c:"campo", n:"Espantalho", circ:2, mark:"a cabeça do espantalho", layers:[["@ Tyr"],["Ke Il ( Aen Vor Tha )"]],
+    layerNames:["Camada I · tirar-se da frase","Camada II · o grito"],
+    read:["Isola você da sua própria magia.","Quando o espantalho vir algo, ele emite um som alto."],
+    note:"Espanta os corvos. Espanta também o vizinho, a vaca e o padeiro. Ponha longe da estrada."},
+  {c:"campo", n:"Acalmar o bicho", circ:1, mark:"a testa do animal", layers:[["@ Nir Yth Tha"]],
+    read:["Devolve a clareza à mente do animal marcado."],
+    note:"Vaca calma dá mais leite, cavalo calmo derruba menos. Não use em touro durante a feira: ele fica calmo e decidido."},
+  {c:"campo", n:"Colmeia mansa", circ:1, mark:"a entrada da colmeia", layers:[["@ Rin Tha"]],
+    read:["Tira a clareza do que está marcado: as abelhas ficam desatentas."],
+    note:"Elas não picam porque esqueceram por que estavam bravas. Colha o mel rápido; confusão passa."},
+  {c:"campo", n:"Achar a cabra", circ:2, mark:"a porteira do curral", layers:[["@ $Caca Ilen Eryn Tha"]],
+    read:["Empresta o propósito da Caça.","Revela a memória do lugar, com foco no rastro: por onde saiu, para onde foi."],
+    note:"Sem a Caça, a porteira lembra de tudo, inclusive da cabra entrando. Com ela, lembra do caminho."},
+  {c:"campo", n:"Fruta que não passa", circ:1, mark:"o cesto da colheita", layers:[["@ Rym Syrae Tha"]],
+    read:["Preserva a natureza marcada como está."],
+    note:"Colha madura. Fruta verde preservada fica verde para sempre."},
+  {c:"campo", n:"Noite de geada", circ:2, mark:"as quinas do canteiro", layers:[["@ < Kor Syrae Tha / Kes Rov Akra Tha >"]],
+    read:["Ao mesmo tempo: protege as plantas marcadas","e une a elas um calor pequeno."],
+    note:"Metade do poder para cada lado. Numa geada forte, a metade do calor não basta; use dois rituais em vez de um Dhe."},
+  {c:"campo", n:"Estação boa", circ:3, mark:"as estacas do campo, sobre o veio", layers:[["@ Kyn Fay Tha"],["$Vida < Esk Syrae Tha / Kor Syrae Tha >"],["Ke Uth Ytr ( Kes Rov Akra Tha )"]],
+    layerNames:["Camada I · a fonte","Camada II · crescer e resistir","Camada III · quando gear"],
+    read:["Reúne essência no veio.","Com o propósito da Vida, ao mesmo tempo acelera e protege tudo o que cresce no campo.","Quando o gelo tocar o campo, une um calor pequeno a ele."],
+    note:"Uma estação inteira em três camadas. Faça no começo da primavera e refaça a terceira quando o primeiro frio chegar."},
+
+  // estrada
+  {c:"estrada", n:"Fogueira na chuva", circ:1, mark:"a lenha", layers:[["@ Aven Akra Tha Kor Akra Tha"]],
+    read:["Faz existir fogo na lenha.","Protege o fogo marcado."],
+    note:"Kor protege exatamente o que foi nomeado. O fogo fica seco; você não."},
+  {c:"estrada", n:"Achar água", circ:1, mark:"quatro pedras no chão à sua volta", layers:[["@ Ilen Nyl Tha"]],
+    read:["Revela a água dentro da área marcada."],
+    note:"Sem Tha, Ilen Nyl (Revelar Água) mostra a água que está em você. É muita. Não ajuda."},
+  {c:"estrada", n:"Luz que segue", circ:1, mark:"um ponto acima do ombro", layers:[["@ Aven Iria Tha Nod Ost"]],
+    read:["Faz existir luz no ponto marcado.","Vincula a luz ao seu corpo: ela vai aonde você vai."],
+    note:"O que acontece com um chega ao outro. Se alguém apagar a luz com Rov, você também fica sem enxergar por um instante."},
+  {c:"estrada", n:"Botas que não molham", circ:1, mark:"as duas botas", layers:[["@ Ke Uth Nyl ( Don Tha )"]],
+    read:["Quando água tocar as botas, rejeita a água para longe."],
+    note:"Cada poça explode para os lados quando você pisa. Não ande assim ao lado de quem você gosta."},
+  {c:"estrada", n:"Mochila leve", circ:1, mark:"a mochila", layers:[["@ Rov Orun Tha"]],
+    read:["Suprime a matéria marcada até quase nada."],
+    note:"Rov reduz tudo, não só o peso.",
+    err:"A mochila ficou leve. O pão dentro dela também ficou, e a fome não."},
+  {c:"estrada", n:"Dormir quente", circ:1, mark:"nenhuma: é em você", layers:[["@ Kes Rov Akra Ost"]],
+    read:["Une ao seu corpo um fogo reduzido."],
+    note:"Sem Tha, o calor é seu. Com Tha num companheiro, ele dorme quente e você não; use quando ele tiver feito o jantar."},
+  {c:"estrada", n:"Pés ligeiros", circ:2, mark:"nenhuma: é em você", layers:[["@ Esk Ath"]],
+    read:["Faz o seu movimento acontecer mais rápido."],
+    note:"Chega mais cedo e cansa igual. O Esk não paga a sua canseira, só adianta."},
+  {c:"estrada", n:"Ponte de gelo", circ:2, mark:"as duas margens", layers:[["@ Kyn Fay Myr Nyl Ytr Tha Tha"]],
+    read:["Reúne essência.","Modifica a água entre as duas marcas: ela vira gelo."],
+    note:"Atravesse rápido. Rio não gosta de ficar parado, e a correnteza continua por baixo."},
+  {c:"estrada", n:"Abrigo de raízes", circ:2, mark:"um círculo no chão, do tamanho de quem vai dormir", layers:[["@ Kyn Fay Aven Syrae Vor Tha Kor Syrae Tha"]],
+    read:["Reúne essência.","Faz crescer natureza ampliada ao longo das marcas.","Protege essa natureza."],
+    note:"As raízes fecham por cima como um telhado. Deixe uma marca sem traçar, ou o abrigo não tem porta."},
+  {c:"estrada", n:"Fio para casa", circ:2, mark:"a soleira de casa, antes de partir", layers:[["@ Nod Ost Tha"]],
+    read:["Vincula o seu corpo à soleira marcada."],
+    note:"Na estrada, você sente para que lado ela está. Nod liga nos dois sentidos: se a casa pegar fogo, você sente também."},
+  {c:"estrada", n:"Acampamento vigiado", circ:3, mark:"quatro estacas ao redor do acampamento", layers:[["@ Tyr"],["Ke Uth Ost ( < Aen Vor Tha / Rin Tha > )"],["Kor Akra Tha"]],
+    layerNames:["Camada I · tirar-se da frase","Camada II · quem cruza a linha","Camada III · o fogo não apaga"],
+    read:["Isola você da sua própria magia.","Quando um corpo cruzar as estacas: ao mesmo tempo, grita e confunde quem cruzou.","Protege a fogueira."],
+    note:"O Tyr só tira você. Seus companheiros que forem buscar lenha à noite vão acordar o acampamento inteiro, confusos. Avise antes."},
+
+  // oficina
+  {c:"oficina", n:"Colar a caneca", circ:1, mark:"cada caco", layers:[["@ Kes Faydh Tha Tha Tha"]],
+    read:["Une as partes marcadas."],
+    note:"Junte os cacos na posição certa antes. Kes une como estão, e já tomei chá numa caneca com a asa por dentro."},
+  {c:"oficina", n:"Faca afiada", circ:1, mark:"o fio da lâmina", layers:[["@ Nod Sek Tha"]],
+    read:["Vincula o corte ao que está marcado."],
+    note:"A faca passa a carregar Sek (Cortar). Corta melhor. Corta também a bainha, a mesa e a sua mão; guarde com cuidado."},
+  {c:"oficina", n:"Desamassar a panela", circ:1, mark:"o amassado", layers:[["@ Sen Faydh Tha"]],
+    read:["Renova o objeto marcado ao padrão anterior."],
+    note:"Só funciona se o amassado for recente. Panela amassada há anos já acha que nasceu assim."},
+  {c:"oficina", n:"Dobradiça muda", circ:1, mark:"a dobradiça", layers:[["@ Rov Aen Tha"]],
+    read:["Suprime o som que a dobradiça emite."],
+    note:"Útil para sair de casa de madrugada. Seus pais também sabem este."},
+  {c:"oficina", n:"Pote emperrado", circ:1, mark:"a tampa", layers:[["@ Lys Faydh Tha"]],
+    read:["Liberta o que está preso no objeto marcado."],
+    note:"A tampa sai. O que estava dentro também sai, e com força. Abra virado para longe."},
+  {c:"oficina", n:"Tingir pano", circ:1, mark:"o pano e o pigmento", layers:[["@ Kes Orun Tha Tha"]],
+    read:["Une o pigmento ao pano."],
+    note:"Use tinta de verdade e deixe o Kes fazer ela pegar.",
+    err:"Escrevi Myr Orun Aesh (Modificar Evocação Sangue) querendo vermelho. O Mundo entendeu sangue."},
+  {c:"oficina", n:"Têmpera", circ:2, mark:"a lâmina em brasa", layers:[["@ Kes Ytr Nyl Tha"]],
+    read:["Une à lâmina marcada água gelada."],
+    note:"O choque do frio endurece o aço. Faça longe da forja, ou ela também esfria."},
+  {c:"oficina", n:"Forja com pouco carvão", circ:2, mark:"o carvão", layers:[["@ %Akra Kes Akra Vor Tha"]],
+    read:["Com o viés do fogo, o ritual fica destrutivo.","Une fogo ampliado ao carvão marcado."],
+    note:"Um punhado de carvão vira uma tarde de forja. O viés de fogo também come a pinça, se ela ficar dentro."},
+  {c:"oficina", n:"Martelo certeiro", circ:1, mark:"a cabeça do prego", layers:[["@ Nod Ath Tha"]],
+    read:["Vincula o movimento ao ponto marcado."],
+    note:"O martelo vai para o prego mesmo que você erre. Se o prego estiver no seu dedo, o martelo também vai."},
+  {c:"oficina", n:"Vassoura de longe", circ:3, mark:"a vassoura", layers:[["@ Kyn Fay Tha"],["Nod Ath Faydh Tha"]],
+    layerNames:["Camada I · essência","Camada II · o vínculo"],
+    read:["Reúne essência.","Vincula o seu movimento ao objeto marcado: o que você faz chega a ele."],
+    note:"A vassoura não varre sozinha: é você varrendo de longe, com o gesto no ar. Coçar a cabeça com uma vassoura vinculada derrubou a minha estante."},
+
+  // lugares
+  {c:"lugares", n:"Soleira guardada", circ:2, mark:"as quatro quinas da soleira", layers:[["@ Tyr"],["Ke Uth ( Don Tha )"],["Rym Tha Aeon"]],
+    layerNames:["Camada I · tirar-se da frase","Camada II · a guarda","Camada III · a tinta que não sai"],
+    read:["Isola você da sua própria magia.","Quando a soleira for tocada, rejeita para longe o que estiver sobre ela.","Preserva as marcas como estão, por tempo."],
+    note:"Aliados também voam. Uma guarda não sabe quem é amigo. Se raparem uma marca, a guarda cai; por isso a terceira camada guarda as próprias marcas."},
+  {c:"lugares", n:"Porta de senha", circ:2, mark:"a fechadura", layers:[["@ Ke Ur ‹palavra› ( Lys Faydh Tha / Syl Faydh Tha )"]],
+    read:["Se ouvir a palavra, liberta a fechadura.","Senão, sela a fechadura."],
+    note:"Escolha uma palavra que ninguém diz por acaso. Meu primeiro aprendiz escolheu 'ya'. Passamos o inverno conversando com a porta."},
+  {c:"lugares", n:"Véu sobre a casa", circ:3, mark:"os quatro cantos da casa, por fora", layers:[["@ < Vaes Faydh Tha / Rov Aen Tha >"]],
+    read:["Ao mesmo tempo: esconde a casa marcada dos sentidos","e abafa todo som que sai dela."],
+    note:"Vaes esconde dos olhos, não da essência. Quem disser Ilen Fay vê a sua casa brilhando, e o próprio véu brilha mais que a casa."},
+  {c:"lugares", n:"Cerca dos campos", circ:3, mark:"uma estaca em cada canto do campo", layers:[["@ Ke Il Ner ( Syth Akra Ner Tha / Rym Syrae Tha )"],["Rym Tha Aeon"]],
+    layerNames:["Camada I · a cerca","Camada II · durar a estação"],
+    read:["Se houver corrupção à vista no campo, o fogo a consome.","Senão, preserva as plantas como estão.","Mantém as estacas marcadas pelo tempo."],
+    note:"O fogo daqui come só o que está podre. Mas o Mundo decide o que é podre olhando para a planta, não para a colheita. Já perdi um campo de cogumelos assim."},
+  {c:"lugares", n:"Santuário de cura", circ:3, mark:"um círculo no chão, sobre um veio do mundo", layers:[["@ Kyn Fay Tha"],["Ke Uth ( Sen Iria Ost Tha )"],["Rym Tha Aeon"]],
+    layerNames:["Camada I · a fonte","Camada II · a cura","Camada III · durar"],
+    read:["Reúne a essência livre no ponto marcado: o veio.","Quando alguém tocar o círculo, renova o corpo dele seguindo o padrão da luz.","Preserva o círculo pelo tempo."],
+    note:"Sem um veio debaixo, quem paga cada cura é quem traçou o círculo. Construí o primeiro na minha cozinha e passei um mês de cama.",
+    err:"Usar Sen em feridas velhas. Renovar só funciona antes de o dano se firmar na essência."},
+
+  // IV · essência
+  {c:"essencia", n:"Véu da alma", circ:1, mark:"nenhuma: é em você", layers:[["@ Kor Fayel"]],
+    read:["Protege a sua Essência Viva."],
+    note:"Protege a alma e só a alma. O corpo fica exposto. Para cobrir os dois, use Dhe, e lembre que Dhe divide o poder: dois meios escudos são dois escudos finos."},
+  {c:"essencia", n:"Corpo e alma", circ:2, mark:"o aliado", layers:[["@ < Kor Ost Tha / Kor Fayel Tha >"]],
+    read:["Ao mesmo tempo, com metade do poder cada: protege o corpo e a alma do marcado."],
+    note:"Use antes de entrar num lugar corrompido. Lá dentro, o Ner procura a parte que você esqueceu de nomear."},
+  {c:"essencia", n:"Mente ancorada", circ:2, mark:"nenhuma: é em você", layers:[["@ Kor Yth Ke Rin ( Nir Yth / Rym Yth )"]],
+    read:["Protege a sua mente.","Se a confusão chegar, devolve a clareza.","Senão, mantém a mente como está."],
+    note:"O Rym do senão segura também o seu humor. Fiquei três dias de mau humor porque ancorei a mente numa manhã ruim."},
+  {c:"essencia", n:"Corrente de vida", circ:2, mark:"o ferido", layers:[["@ Kyn Fay Thys Fayel Tha"]],
+    read:["Reúne a essência livre ao redor.","Dá essência à alma do ferido marcado."],
+    note:"Tire o Kyn Fay e a essência sai de você. Já vi mestre salvar um aprendiz assim e não acordar no dia seguinte.",
+    err:"Usar Lys Fayel num ferido para 'soltar a dor'. Lys solta tudo: a essência dele começa a vazar."},
+  {c:"essencia", n:"Purificação da essência", circ:4, mark:"o peito do corrompido", layers:[["@ Kyn Fay Ilen Fayel Tha Ke Il Ner ( < Syth Akra Ner Tha / Sen Iria Fayel Tha > / Sen Iria Fayel Tha ) Rym Fayel Tha"]],
+    read:["Reúne essência e revela a alma do marcado.","Se houver corrupção à vista: ao mesmo tempo, o fogo consome a corrupção e a luz renova a alma.","Senão: só renova a alma.","Os dois caminhos se juntam: preserva a alma como ficou."],
+    note:"O fogo vai no Ner, nunca na Fayel. Escreva Syth Akra Fayel e você queima a alma que veio salvar. Corrupção antiga, firmada na essência, não sai com isto: pede ritual de medicina.",
+    err:"Pular o Ilen Fayel. Sem revelar, o Ke Il não vê nada e o ritual sempre vai pelo senão."},
+
+  // V · defesa
+  {c:"defesa", n:"Muralha de raízes", circ:2, mark:"uma linha no chão à sua frente", layers:[["@ Kor Syrae Vor Tha"]],
+    read:["Protege com natureza o ponto marcado, ampliada."],
+    note:"Natureza tem afinidade com Defender; sai barata. Fogo do outro lado come a muralha em dois turnos."},
+  {c:"defesa", n:"Tempo roubado", circ:2, mark:"o inimigo", layers:[["@ < Ske Ath Tha / Esk Ath >"]],
+    read:["Ao mesmo tempo: o movimento do marcado fica lento","e o seu movimento acelera."],
+    note:"O Esk vai sem marca de propósito: é em você. Acelerar também acelera o veneno que você já carrega."},
+  {c:"defesa", n:"Espelho", circ:3, mark:"o inimigo, antes de ele conjurar", layers:[["@ Kor Fayel Ke Uth Fay ( Als Tha )"]],
+    read:["Protege a sua alma.","Quando essência tocar você, reescreve a frase que chegou e a aponta para o marcado."],
+    note:"Als devolve para quem estiver marcado. Se ninguém estiver, a frase volta para você mesmo, agora escrita do jeito que o Mundo entendeu."},
+  {c:"defesa", n:"Cálice", circ:3, mark:"primeiro nada; depois, o inimigo", layers:[["@ Ke Uth Fay ( Slae )"],["Lys Tha"]],
+    layerNames:["Camada I · guardar","Camada II · no turno seguinte, devolver"],
+    read:["Quando essência tocar você, guarda em você a magia recebida.","Liberta o que estava guardado sobre o marcado."],
+    note:"Slae guarda tudo o que a magia carrega, inclusive a maldição pendurada nela. Não segure por muito tempo."},
+
+  // VI · ataque
+  {c:"ataque", n:"Lança de fogo", circ:1, mark:"o alvo", layers:[["@ Skar Akra Vor Tha"]],
+    read:["Ataca com fogo o marcado. O fogo fica maior."],
+    note:"Vor depois de Akra aumenta o fogo. Vor depois de Tha aumenta a área marcada. Aprenda a diferença antes de usar dentro de casa."},
+  {c:"ataque", n:"Brasa que persiste", circ:2, mark:"o alvo", layers:[["@ Skar Akra Syth Tha Aeryth"]],
+    read:["Ataca com fogo e o consome no marcado: ele fica queimando.","Erosão: a queimadura enfraquece a cada turno."],
+    note:"Aeryth é runa do Mundo, mas aqui ela trabalha a seu favor: deixa o fogo morrer sozinho em vez de pegar no campo."},
+  {c:"ataque", n:"Corrente de três", circ:2, mark:"três alvos, uma marca para cada", layers:[["@ Skar Zeik Kes Kes Tha Tha Tha"]],
+    read:["Ataca com raio.","Cada Kes une um salto: o raio passa do primeiro ao segundo, e do segundo ao terceiro."],
+    note:"Nunca em alvos molhados ao lado de aliados. O raio escolhe o caminho, não você."},
+  {c:"ataque", n:"Armadilha de dois destinos", circ:2, mark:"a tampa do baú", layers:[["@ Vaes Faydh Tha Ke Uth ( Krath Tha / Rym Tha )"]],
+    read:["Esconde dos sentidos o objeto marcado.","Se for tocado, destrói a forma do que estiver ali.","Senão, preserva tudo como está."],
+    note:"Lembre de onde pôs. Uma armadilha escondida esconde-se de você também."},
+  {c:"ataque", n:"Prisão de gelo", circ:3, mark:"o alvo", layers:[["@ Syl Ytr Ath Tha Aeon"]],
+    read:["Sela com gelo o movimento do marcado.","Tempo: a paralisia dura vários turnos."],
+    note:"Sem Aeon, a prisão dura um instante e já é o bastante para fugir. Use Tempo só quando precisar mesmo."},
+  {c:"ataque", n:"Cegar e cortar", circ:2, mark:"o alvo", layers:[["@ < Rov Il Tha / Skar Sek Tha >"]],
+    read:["Ao mesmo tempo: suprime a visão do marcado","e ataca cortando, atravessando a proteção dele."],
+    note:"Sek abre a guarda; é a runa do ritualista que encontra um escudo no caminho."},
+
+// sigilos
+  {c:"sigilos", n:"Bola de fogo", circ:2, mark:"o alvo", layers:[["@ Skar Aven Akra Tha Ke Uth ( Krath Akra Syth Tha )"]],
+    read:["Ataca: cria um projétil de fogo e o manda ao marcado.","Quando ele tocar algo, explode, e o fogo continua queimando."],
+    note:"É o sigilo mais pedido de qualquer escola. No círculo cabe numa mão; em ritual leva o tempo de uma respiração a mais."},
+  {c:"sigilos", n:"Cura", circ:1, mark:"o ferido", layers:[["@ Kyn Fay Sen Fayel Tha"]],
+    read:["Reúne essência.","Renova a Essência Viva do marcado ao padrão anterior."],
+    note:"Funciona antes de o dano se firmar. Ferida de ontem fecha; cicatriz de ano passado é parte de quem a carrega."},
+  {c:"sigilos", n:"Escudo", circ:1, mark:"nenhuma: é em você", layers:[["@ Kor Orun"]],
+    read:["Protege você com matéria: um construto entre você e o golpe."],
+    note:"Para proteger outro, marque o outro. Para proteger dois, use Dhe e aceite dois escudos finos."},
+  {c:"sigilos", n:"Lança de gelo", circ:2, mark:"o alvo", layers:[["@ Skar Aven Ytr Orun Tha"]],
+    read:["Ataca: cria gelo sólido e o manda ao marcado."],
+    note:"Orun faz o gelo ser sólido. Sem ele, chega ao alvo como neve."},
+  {c:"sigilos", n:"Agulhas de sangue", circ:2, mark:"um, dois ou três alvos", layers:[["@ Skar Aven Aesh Tha Tha Tha"]],
+    read:["Ataca: cria agulhas de sangue, uma para cada marca."],
+    note:"O sangue vem de algum lugar. Sem dizer de onde, vem de você."},
+  {c:"sigilos", n:"Empurrão", circ:1, mark:"o alvo", layers:[["@ Don Tha"]],
+    read:["Rejeita o marcado para longe."],
+    note:"Sem Tha, quem é arremessado é você. Às vezes é exatamente o que você precisa."},
+  {c:"sigilos", n:"Puxão", circ:1, mark:"o alvo, e um ponto ao seu lado", layers:[["@ Kyn Tha Tha"]],
+    read:["Puxa o primeiro marcado para o segundo ponto."],
+    note:"Serve para alcançar a panela no alto da prateleira. Também serve para alcançar o ladrão no alto do muro."},
+  {c:"sigilos", n:"Pena", circ:2, mark:"nenhuma: é em você", layers:[["@ Don Rov Ost"]],
+    read:["Rejeita o seu corpo, com pouca força: você flutua devagar."],
+    note:"É o sigilo de quem cai de um telhado. Diga antes do chão."},
+  {c:"sigilos", n:"Passo curto", circ:3, mark:"um ponto que você vê", layers:[["@ Kes Ath Tha Vallor"]],
+    read:["Une o seu movimento ao ponto marcado.","Realidade: o Mundo refaz o lugar onde você está."],
+    note:"A Passagem do capítulo {grandes} sem as camadas. Até onde os olhos alcançam, o Mundo não precisa imaginar o destino. Além disso, precisa."},
+  {c:"sigilos", n:"Espírito de raízes", circ:3, mark:"o chão onde ele vai brotar", layers:[["@ Kyn Fay Aven Orun Syrae Faydh Tha Nod Ost"]],
+    read:["Reúne essência.","Cria um construto de matéria, natureza e essência morta no ponto marcado.","Vincula o construto ao seu corpo."],
+    note:"A receita de toda invocação: Criar, Evocação, Essência Morta, Vincular. Troque Syrae (Natureza) por outro elemento e muda a criatura. Só uma de cada vez."},
+
+  // grandes
+  {c:"grandes", n:"Passagem", circ:4, mark:"o chão do destino, tocado antes com a própria mão", layers:[["@ Kyn Fay Vor"],["< Kor Ost / Kor Fayel >"],["Kes Ath Tha Vallor"]],
+    layerNames:["Camada I · juntar essência","Camada II · proteger corpo e alma","Camada III · a travessia"],
+    read:["Reúne muita essência livre.","Protege o seu corpo e a sua alma, metade do poder para cada.","Une o seu movimento ao ponto marcado. Realidade: o Mundo refaz o lugar onde você está."],
+    note:"Passagem para um lugar que você nunca tocou é pedir ao Mundo que imagine o destino. Ele imagina."},
+  {c:"grandes", n:"Juramento testemunhado", circ:4, mark:"as duas partes do acordo", layers:[["@ Oth Fayel Tha Tha Ke Ronae ( Morth Fayel Tha / Sael Fayel Tha ) Aeon"]],
+    read:["Faz um pacto pago com a alma das duas partes marcadas.","Se o pacto for rompido, amaldiçoa a alma de quem rompeu.","Senão, abençoa as duas almas.","Tempo: vale por vários turnos, ou anos."],
+    note:"Pacto não é promessa, é dívida com data. O Mundo sempre cobra, e cobra também de quem só testemunhou."},
+  {c:"grandes", n:"Guardião de pedra", circ:4, mark:"o lugar onde ele vai ficar de pé", layers:[["@ Kyn Fay Aven Orun Faydh Tha Nod Ost"],["Ke Il ( Skar Orun Tha / Rym Tha )"]],
+    layerNames:["Camada I · erguer","Camada II · a vigília"],
+    read:["Reúne essência e cria um construto de matéria e essência morta no ponto marcado.","Vincula o construto ao seu corpo.","Quando ele vir algo, ataca com matéria. Senão, fica parado como está."],
+    note:"O Ke Il dispara com tudo o que ele vê, inclusive você. E o Nod liga nos dois sentidos: quando quebrarem o guardião, quem sente é o seu corpo. Para desfazer, Don sobre ele."},
+  {c:"grandes", n:"Grande Selo", circ:5, mark:"um círculo completo ao redor do selado, oito marcas", layers:[["@ Tyr Tha"],["< Syl Fayel Tha / Syl Ath Tha >"],["Ke Lys ( Syl Fayel Tha )"],["Rym Tha Aeon"]],
+    layerNames:["Camada I · isolar","Camada II · selar alma e movimento","Camada III · o selo que se refaz","Camada IV · durar"],
+    read:["Isola o selado: nada do que acontece lá dentro afeta o mundo, nem o contrário.","Sela ao mesmo tempo a alma e o movimento dele.","Se alguém disser Lys, sela a alma de novo.","Preserva as marcas pelo tempo."],
+    note:"Quatro rituais curtos sobre as mesmas oito marcas. Numa frase só, desse tamanho, o Mundo para de entender no meio e faz só a metade. Ninguém quer metade de um selo.",
+    err:"Esquecer que Tyr isola nos dois sentidos. Não dá para curar, alimentar ou interrogar o que está selado sem desfazer a primeira camada."},
+
+  // VIII · viés
+  {c:"vies", n:"Lança de fogo enviesada", circ:2, mark:"o alvo", layers:[["@ %Akra Skar Akra Vor Tha"]],
+    read:["Reúne essência e a consome em fogo, duas vezes: o ritual seguinte nasce destrutivo.","Ataca com fogo o marcado, ampliado."],
+    note:"A mesma lança do capítulo {ataque}, mas o fogo agora não para no alvo: desfaz o que estiver encostado nele. Não use perto de casa de madeira."},
+  {c:"vies", n:"Memória do Saber", circ:2, mark:"o cômodo", layers:[["@ $Saber Ilen Eryn Tha"]],
+    read:["Empresta o propósito do Saber.","Revela a memória do lugar, com foco em informação: quem esteve, o que foi dito, em que ordem."],
+    note:"Sem o propósito, o lugar lembra do que quiser. Com o Saber, ele lembra do que é útil saber. Ainda não lembra do que você quer."},
+  {c:"vies", n:"Segredos do lugar", circ:3, mark:"o cômodo", layers:[["@ $Ocultismo Ilen Eryn Tha"]],
+    read:["Empresta o propósito do Ocultismo.","Revela a memória do lugar, mas só o que alguém quis esconder."],
+    note:"O mesmo ritual de cima com outro propósito, e o resultado é outro. Saber mostra o que aconteceu; Ocultismo mostra o que alguém se esforçou para que não se soubesse.",
+    err:"Usar no próprio quarto. Todo mundo esconde alguma coisa, inclusive de si."},
+  {c:"vies", n:"Véu do ocultista", circ:3, mark:"os quatro cantos da casa, por fora", layers:[["@ $Ocultismo < Vaes Faydh Tha / Rov Aen Tha >"]],
+    read:["Empresta o propósito do Ocultismo.","Ao mesmo tempo: esconde a casa e abafa o som que sai dela, com a força de quem guarda segredos."],
+    note:"O Véu sobre a casa do capítulo {lugares}, inclinado. Com o Ocultismo, até quem diz Ilen Fay precisa procurar antes de ver."},
+  {c:"vies", n:"Golpe misericordioso", circ:2, mark:"o alvo", layers:[["@ $Misericordia Skar Ost Tha"]],
+    read:["Empresta o propósito da Misericórdia.","Ataca o corpo do marcado, mas o derruba sem matar."],
+    note:"Serve para prender ladrão. Não serve para guerra: a Misericórdia decide sozinha até onde vai o golpe."},
+  {c:"vies", n:"Guarda de gelo", circ:2, mark:"a porta", layers:[["@ %Ytr $Protecao Syl Faydh Tha"]],
+    read:["Reúne essência e a consome em gelo: o que vem a seguir fica estável.","Empresta o propósito da Proteção.","Sela a porta marcada."],
+    note:"Um elemento e um propósito na mesma frase. O gelo faz o selo durar; a Proteção faz ele resistir. Lys ainda abre, mas precisa ser dito com mais força."},
+
+  // IX · círculo completo
+  {c:"circulo", n:"Anel I · A fonte", circ:3, mark:"o veio, no centro do círculo", layers:[["@ Kyn Fay Vor Tha"]],
+    read:["Reúne muita essência livre no veio marcado. É dele que os outros seis anéis bebem."],
+    note:"Se este anel cair, os outros caem de fome em poucos turnos. Por isso o Anel VI protege a fonte antes de proteger as marcas."},
+  {c:"circulo", n:"Anel II · Não ser achado", circ:4, mark:"as oito marcas; a isca, longe", layers:[["@ $Ocultismo < Vaes Faydh Tha / Rov Eryn Tha >"],["Ke Ilen ( Als Tha )"],["Ke Nod ( Don Tha )"]],
+    layerNames:["Camada I · esconder e esquecer","Camada II · olhares vão para a isca","Camada III · rastros são empurrados"],
+    read:["Com o Ocultismo, esconde o lugar dos sentidos e suprime a memória dele: Ilen Eryn não encontra nada.","Quando alguém revelar o lugar, a frase é reescrita e apontada para a isca.","Quando alguém tentar vincular algo ao lugar para rastreá-lo, o vínculo é rejeitado."],
+    note:"Copiei a ideia do Rov Eryn do estudo do capítulo {ausente}. É a melhor coisa que aprendi com alguém que nunca vi."},
+  {c:"circulo", n:"Anel III · Contra magia", circ:4, mark:"as oito marcas; a isca", layers:[["@ $Protecao Ke Uth Fay ( Als Tha / < Kor Fayel Tha / Kor Yth Tha > )"]],
+    read:["Com a Proteção: se essência tocar o círculo, a frase que chegou é reescrita e enviada à isca.","Senão, o tempo todo: protege alma e mente de quem está dentro, metade do poder para cada."],
+    note:"O senão é o estado normal do anel. O então só acontece quando alguém ataca."},
+  {c:"circulo", n:"Anel IV · Contra corpo", circ:3, mark:"as oito marcas", layers:[["@ %Syrae Kor Orun Vor Tha"],["Ke Uth Ost ( < Ske Ath Tha / Rin Yth Tha > )"]],
+    layerNames:["Camada I · a muralha","Camada II · quem a toca"],
+    read:["Com a natureza, ergue uma muralha de matéria ao longo das marcas, ampliada.","Quando um corpo tocar a muralha: ao mesmo tempo fica lento e confuso."],
+    note:"A muralha não precisa ser alta. Precisa ser chata de atravessar, e lenta e confusa é muito chato."},
+  {c:"circulo", n:"Anel V · Quem mora dentro", circ:3, mark:"o chão de dentro do círculo", layers:[["@ < Kor Ost Tha / Kor Fayel Tha >"],["Ke Il Ner ( < Syth Akra Ner Tha / Sen Iria Fayel Tha > )"]],
+    layerNames:["Camada I · corpo e alma","Camada II · a purificação que se dispara sozinha"],
+    read:["Protege corpo e alma de quem está dentro.","Se a corrupção aparecer em alguém lá dentro: ao mesmo tempo consome a corrupção e renova a alma."],
+    note:"A Purificação do capítulo {essencia}, posta num gatilho. Funciona só para corrupção recente; a antiga continua pedindo medicina."},
+  {c:"circulo", n:"Anel VI · Contra quem quebra", circ:4, mark:"as oito marcas e o veio", layers:[["@ $Estrategia Ke Tyr ( Kyn Fay Tha )"],["Ke Sek ( Syl Faydh Tha )"],["Ke Krath ( Aven Faydh Tha )"]],
+    layerNames:["Camada I · se isolarem a fonte","Camada II · se cortarem uma marca","Camada III · se destruírem uma marca"],
+    read:["Com a Estratégia: se alguém disser Tyr aqui, reúne a essência no veio de novo.","Se alguém disser Sek, sela as marcas.","Se alguém disser Krath, cria a marca de novo."],
+    note:"Matar de fome, Rasurar a marca, Desfazer uma guarda: cada um usa um verbo, e cada verbo tem aqui um gatilho. Quem ler o meu capítulo {contra} para me atacar vai precisar de um verbo que eu não escrevi."},
+  {c:"circulo", n:"Anel VII · Durar", circ:4, mark:"as oito marcas", layers:[["@ %Ytr Rym Tha Aeon"]],
+    read:["Com o gelo, preserva as marcas como estão.","Tempo: o círculo dura estações."],
+    note:"O último anel e o único com runa do Mundo. Se um dia precisar desfazer o círculo, comece por ele, e não diga Sek, Tyr nem Krath: o Anel VI ainda está ouvindo."},
+
+  // guarda de rituais
+  {c:"tinta", n:"Tinta que não muda", circ:1, mark:"cada marca do ritual, depois de seca", layers:[["@ Rym Faydh Tha"]],
+    read:["Preserva o objeto marcado, a tinta, como está: não borra, não apaga, não aceita emenda."],
+    note:"O primeiro verniz de todo ritualista. A partir daqui nem você corrige o traço. Já preservei uma marca torta e convivi com ela por dois anos.",
+    err:"Pôr Aeon logo no primeiro dia. Espere uma semana. Se o ritual ainda fizer o que você queria, aí sim diga a Tinta de gelo."},
+  {c:"tinta", n:"Tinta de gelo", circ:3, mark:"cada marca do ritual", layers:[["@ %Ytr Rym Faydh Tha Aeon"]],
+    read:["Com o viés do gelo, o ritual fica estável.","Preserva a tinta marcada como está.","Tempo: dura estações, não dias."],
+    note:"A Tinta que não muda para quem vai viajar. Aeon cobra no traço e cobra de novo se você quiser desfazer."},
+  {c:"tinta", n:"Tinta que lembra", circ:2, mark:"cada marca do ritual", layers:[["@ Ke Myr ( Sen Faydh Tha )"],["Ke Krath ( Aven Faydh Tha )"]],
+    layerNames:["Camada I · se alguém emendar","Camada II · se alguém destruir"],
+    read:["Se alguém modificar a tinta, renova a marca ao padrão anterior.","Se alguém destruir a marca, cria a marca de novo."],
+    note:"A primeira deixa mexer e desfaz depois. É a mais divertida de assistir: o outro emenda, sorri, vira as costas, e o traço volta para o lugar.",
+    err:"Demorar a pôr. Sen devolve ao padrão anterior; se a marca já estava errada quando você a guardou, é para o erro que ela volta."},
+  {c:"tinta", n:"Tinta de senha", circ:2, mark:"cada marca do ritual", layers:[["@ Ke Ur ‹palavra› ( Lys Faydh Tha / Syl Faydh Tha )"]],
+    read:["Se ouvir a palavra, liberta a tinta: ela aceita emenda.","Senão, a tinta fica selada."],
+    note:"Para rituais em que você ainda pretende trabalhar. É a única guarda que deixa o autor corrigir sem quebrar nada. Não escolha a mesma palavra da porta de casa."},
+  {c:"tinta", n:"Tinta que empurra", circ:2, mark:"cada marca do ritual", layers:[["@ Tyr"],["Ke Uth Ost ( Don Tha )"]],
+    layerNames:["Camada I · tirar-se da frase","Camada II · a mão alheia"],
+    read:["Isola você da sua própria magia.","Quando um corpo tocar a tinta, rejeita para longe quem tocou."],
+    note:"Empurra a mão, e a mão leva o resto. Escrevi Ost para não disparar com folha seca e chuva. Também não dispara com vara comprida, e isso eu só percebi depois."},
+  {c:"tinta", n:"Sino do autor", circ:2, mark:"cada marca do ritual", layers:[["@ Nod Uth Tha"]],
+    read:["Vincula o seu tato à tinta marcada: o que toca nela, você sente na pele."],
+    note:"Não impede ninguém. Só acorda você. Nod liga nos dois sentidos: quem queima a tinta queima os seus dedos, e quem é esperto toca nela a noite inteira só para você não dormir."},
+  {c:"tinta", n:"Tinta testemunha", circ:2, mark:"o chão em volta das marcas", layers:[["@ Ke Uth Ost ( Rym Eryn Tha )"]],
+    read:["Quando um corpo tocar o chão marcado, preserva a memória do lugar naquele instante."],
+    note:"Quem é cuidadoso apaga a memória do lugar ao sair. Esta guarda a cena antes. Depois é só dizer Ilen Eryn e ver a cara dele."},
+  {c:"tinta", n:"A frase falsa", circ:3, mark:"as marcas verdadeiras; depois, um segundo ritual ao lado, que não faz nada", layers:[["@ $Ocultismo Vaes Faydh Tha"],["Aven Orun Tha"],["Ke Ilen ( Rin Yth Tha )"]],
+    layerNames:["Camada I · esconder a tinta de verdade","Camada II · traçar a de mentira","Camada III · quem revelar se perde"],
+    read:["Com o Ocultismo, esconde dos sentidos a tinta verdadeira.","Cria matéria nas marcas falsas: um ritual bonito, sem comando nenhum.","Quando alguém disser Ilen ali, confunde a mente de quem está no ponto marcado."],
+    note:"O ladrão passa a noite quebrando um desenho. Capriche na mentira: ritual falso malfeito é um convite para procurar o verdadeiro."},
+  {c:"tinta", n:"A segunda fonte", circ:3, mark:"o veio do ritual, e outro veio longe da vista", layers:[["@ Ke Tyr Fay ( Kyn Fay Tha )"]],
+    read:["Se alguém isolar a essência que alimenta o ritual, reúne essência a partir do segundo veio."],
+    note:"Contra quem tenta Matar de fome. O segundo veio só trabalha quando o primeiro seca, então quase ninguém o encontra lendo a frase com pressa."},
+  {c:"tinta", n:"Marcas irmãs", circ:3, mark:"a marca do ritual, e uma cópia dela num lugar seguro", layers:[["@ Nod Faydh Tha Tha"],["Ke Krath ( Aven Faydh Tha )"]],
+    layerNames:["Camada I · vincular as duas","Camada II · uma refaz a outra"],
+    read:["Vincula a marca à sua cópia.","Se uma for destruída, ela é criada de novo segundo a outra."],
+    note:"Guardo as cópias na sola das botas. Aprendi o truque com as pedras do capítulo {ausente}, e ele provavelmente riria do meu jeito.",
+    err:"Pôr a cópia no mesmo quarto. Quem acha uma acha as duas."},
+  {c:"tinta", n:"Castigo do rasurador", circ:3, mark:"não a tinta: o chão onde alguém teria de se ajoelhar para alcançá-la", layers:[["@ Tyr"],["Ke Sek ( Skar Zeik Tha )"]],
+    layerNames:["Camada I · tirar-se da frase","Camada II · o castigo"],
+    read:["Isola você da sua própria magia.","Se alguém disser Sek ali, ataca com raio o chão marcado."],
+    note:"O efeito cai onde está a marca, não em quem falou. Por isso você marca o lugar do joelho. Para acertar os que atacam de pé, seria preciso saber onde estariam de pé.",
+    err:"Marcar a própria tinta. O raio acerta o ritual e você faz o serviço do inimigo."},
+  {c:"tinta", n:"O dono da frase", circ:3, mark:"cada marca do ritual", layers:[["@ $Protecao Ke Mael ( Don Tha )"],["Ke Als ( Rym Faydh Tha )"]],
+    layerNames:["Camada I · se tentarem tomar","Camada II · se tentarem reescrever"],
+    read:["Com a Proteção: se alguém disser Mael para tomar o ritual, rejeita o comando.","Se alguém disser Als para apontar a frase a outro alvo, preserva a frase como está."],
+    note:"Um ritual quebrado é um prejuízo. Um ritual roubado é um prejuízo que trabalha para outra pessoa."},
+  {c:"tinta", n:"Queimar antes de entregar", circ:3, mark:"cada marca do ritual", layers:[["@ Ke Sek Rym ( Syth Akra Faydh Tha )"]],
+    read:["Se alguém cortar a preservação que segura a tinta, o fogo consome as marcas."],
+    note:"A guarda de quem prefere perder a dividir. Uso só em rituais que ninguém deveria copiar. O fogo não sabe a diferença entre o ladrão e o seu aprendiz curioso."},
+  {c:"tinta", n:"Guarda das guardas", circ:5, mark:"as marcas do ritual e as marcas de todas as guardas", layers:[["@ Tyr"],["Ke Myr ( Sen Faydh Tha )"],["Ke Ner ( < Syth Akra Ner Tha / Sen Iria Faydh Tha > )"],["Ke Rov ( Nir Ur Tha )"],["Ke Sek ( Syl Faydh Tha )"],["Ke Krath ( Aven Faydh Tha )"],["%Ytr Rym Faydh Tha Aeon"]],
+    layerNames:["Camada I · tirar-se da frase","Camada II · se emendarem","Camada III · se enferrujarem","Camada IV · se taparem os ouvidos dela","Camada V · se cortarem","Camada VI · se destruírem","Camada VII · durar"],
+    read:["Isola você da sua própria magia.","Se modificarem a tinta, ela volta ao padrão anterior.","Se a corromperem, o fogo consome a corrupção e a luz renova a tinta, ao mesmo tempo.","Se tentarem ensurdecer a guarda, devolve a clareza à audição dela.","Se cortarem, sela a tinta.","Se destruírem, cria a tinta de novo.","Com o gelo, preserva tudo. Tempo: dura estações."],
+    note:"Sete rituais curtos, um por noite, sobre um veio grosso. Ouve cinco verbos. A Língua tem mais de trinta. Durmo bem com isto, mas não durmo muito.",
+    err:"Traçar a Camada VII antes das outras. A tinta das guardas novas fica de fora da preservação, e é por ela que o inimigo entra."},
+
+  // duelo de tinta
+  {c:"duelo", n:"Ouvir a tinta", circ:2, mark:"o ritual alheio, de fora do círculo", layers:[["@ $Estrategia Ilen Ur Tha"]],
+    read:["Com a Estratégia, revela a audição do ritual marcado: quais runas ele está esperando ouvir."],
+    note:"Olhar de ritualista mostra o que foi escrito. Este mostra o que está à escuta. Se ele ouvir Ilen, você saberá, porque vai estar confuso; leve alguém com Nir pronto."},
+  {c:"duelo", n:"Soltar a tinta", circ:2, mark:"cada marca preservada", layers:[["@ Ilen Faydh Tha Myr Rym Tha"]],
+    read:["Revela a tinta marcada.","Modifica a preservação que a segura: a tinta volta a aceitar emenda."],
+    note:"O oposto de Rym é Myr, e aqui se diz Myr sobre o Rym, não sobre a tinta. Contra a Tinta de gelo, Aeon continua segurando: ou espera a estação virar, ou usa outra porta."},
+  {c:"duelo", n:"A tinta sem chão", circ:3, mark:"as marcas do ritual", layers:[["@ Lys Faydh Tha"]],
+    read:["Liberta a tinta do que a prende: ela se solta do chão."],
+    note:"A minha favorita. A guarda preserva a tinta, e a tinta continua perfeita: inteira, nítida, boiando a um palmo da pedra. Só não está mais marcando lugar nenhum. O Mundo não viu mal algum.",
+    err:"Soprar para ver o que acontece. A tinta pousa em outro lugar, e o ritual volta a funcionar ali."},
+  {c:"duelo", n:"Ferrugem", circ:3, mark:"uma marca só, a mais escondida", layers:[["@ Ner Faydh Tha Aeryth"]],
+    read:["Corrompe a tinta marcada: ela apodrece e não aceita renovação.","Erosão: a marca enfraquece aos poucos, sem barulho."],
+    note:"Contra a Tinta que lembra. Sen não fecha o que Ner abriu. Leva dias, e o dono só nota quando o ritual falha. A corrupção fica no chão depois; se a casa for sua, não vale a pena."},
+  {c:"duelo", n:"Tapar os ouvidos", circ:3, mark:"o centro do ritual alheio", layers:[["@ Rov Ur Tha"]],
+    read:["Suprime a audição do ritual marcado: os gatilhos que esperam ouvir uma runa não ouvem."],
+    note:"Suprimir não é trancar. Dura poucas respirações, o bastante para uma frase curta. Não faz nada contra gatilho de toque ou de visão: a tinta surda ainda tem pele e olhos."},
+  {c:"duelo", n:"Mão emprestada", circ:2, mark:"uma pena, um graveto ou uma faca", layers:[["@ Nod Ath Faydh Tha"]],
+    read:["Vincula o seu movimento ao objeto marcado: a pena risca, você só mexe a mão no ar."],
+    note:"É a Vassoura de longe com outra intenção. As guardas que esperam um corpo não reparam numa pena. O Sino do autor repara: ele sente tudo o que encosta."},
+  {c:"duelo", n:"Soltar o fio", circ:2, mark:"a tinta vinculada", layers:[["@ Ske Uth Tha Don Nod Tha"]],
+    read:["Retarda o tato da tinta: o que ela sente demora a chegar ao dono.","Rejeita o vínculo: o fio se desfaz antes de o aviso chegar."],
+    note:"Contra o Sino do autor. O dono sente o toque quando já não há nada para sentir. Se ele estiver acordado e atento, vai notar o silêncio; tinta vinculada nunca é muda de verdade."},
+  {c:"duelo", n:"Calar a testemunha", circ:3, mark:"o chão onde você pisou", layers:[["@ Myr Rym Tha Rov Eryn Tha"]],
+    read:["Modifica a preservação que guarda a cena.","Suprime a memória do lugar."],
+    note:"A ordem importa. Suprimir uma memória preservada não faz nada, e você sai de lá certo de que apagou o próprio rosto."},
+  {c:"duelo", n:"Rasgar a mentira", circ:3, mark:"o lugar inteiro, não o ritual que você vê", layers:[["@ Ke Rin ( Nir Yth )"],["$Verdade Ilen Faydh Tha"]],
+    layerNames:["Camada I · em você, antes de olhar","Camada II · o que está escondido"],
+    read:["Se a confusão chegar, devolve a clareza à sua mente.","Com a Verdade, revela toda tinta do lugar marcado, inclusive a que não quer ser vista."],
+    note:"Contra a Frase falsa. Um sinal de que você está diante de uma: o ritual é bonito demais. Ninguém trabalha com a mão tão firme às três da manhã."},
+  {c:"duelo", n:"Secar as duas fontes", circ:4, mark:"os dois veios", layers:[["@ Ilen Fay Tha Tha"],["Rov Fay Tha Tha"]],
+    layerNames:["Camada I · achar a segunda","Camada II · secar as duas"],
+    read:["Revela a essência que corre nos dois veios.","Suprime a essência nos dois ao mesmo tempo."],
+    note:"A Segunda fonte espera ouvir Tyr. Aqui ninguém diz Tyr: a essência não é isolada, só fica fraca demais. Rov passa logo; tenha a próxima frase pronta. E a horta do vizinho bebe do mesmo veio."},
+  {c:"duelo", n:"Duas marcas, um golpe", circ:3, mark:"a marca e a irmã dela", layers:[["@ $Caca Ilen Nod Tha"],["Kes Faydh Tha Tha"],["Lys Faydh Tha"]],
+    layerNames:["Camada I · achar a irmã","Camada II · fazer das duas uma","Camada III · soltar do chão"],
+    read:["Com a Caça, revela o vínculo e para onde ele vai.","Une as duas marcas numa só.","Liberta do chão a marca que sobrou."],
+    note:"Se uma refaz a outra, deixe de haver outra. É preciso ter as duas ao alcance da mão, e o nome disso costuma ser roubo de botas."},
+  {c:"duelo", n:"Salvar do fogo", circ:3, mark:"as marcas do ritual", layers:[["@ < Kes Ytr Faydh Tha / Rov Akra Tha >"],["Myr Rym Tha"]],
+    layerNames:["Camada I · gelar a tinta","Camada II · só então soltar"],
+    read:["Ao mesmo tempo: une gelo à tinta e suprime o fogo no lugar.","Modifica a preservação, sem dizer Sek."],
+    note:"Contra Queimar antes de entregar. A segunda camada já evita o gatilho; a primeira é para o caso de o dono ter escrito outro que você não ouviu. Copie o ritual antes de comemorar."},
+  {c:"duelo", n:"Seguir a tinta", circ:3, mark:"uma marca que tenha vínculo com o dono", layers:[["@ $Caca Ilen Nod Tha"]],
+    read:["Com a Caça, revela o vínculo entre a tinta e quem a traçou: a direção e, com sorte, o lugar."],
+    note:"Toda guarda que avisa o autor aponta para o autor. Quem põe um Sino está dizendo onde dorme. Contra o Ausente não funciona: os fios dele param no ar."},
+  {c:"duelo", n:"Trocar de dono", circ:4, mark:"cada marca do ritual alheio", layers:[["@ Don Nod Tha"],["Nod Ost Tha"],["Rym Faydh Tha"]],
+    layerNames:["Camada I · soltar do dono antigo","Camada II · prender a você","Camada III · fechar a porta"],
+    read:["Rejeita o vínculo que liga o ritual a quem o traçou.","Vincula o ritual ao seu corpo.","Preserva a tinta, agora sua."],
+    note:"O ritual continua fazendo o mesmo que fazia, só que para você. Leia-o inteiro antes. Eu já tomei com muito orgulho um ritual que cobrava uma dívida, e a dívida veio junto.",
+    err:"Pular a primeira camada. Com dois donos, o Mundo escolhe a quem obedecer, e nunca explica por quê."},
+  {c:"duelo", n:"Camada de parasita", circ:4, mark:"uma marca sua, encostada na tinta do outro", layers:[["@ Kes Faydh Tha Tha"],["$Ocultismo Vaes Faydh Tha"],["Ke Uth Ost ( Rin Yth Tha )"]],
+    layerNames:["Camada I · colar a sua marca na dele","Camada II · esconder a emenda","Camada III · o que você quiser pôr"],
+    read:["Une a sua marca à marca do outro: para o Mundo, viraram uma só.","Com o Ocultismo, esconde a emenda.","Quando um corpo tocar a tinta, confunde quem tocou. O primeiro a tocar costuma ser o dono, conferindo o trabalho."],
+    note:"Aqui a guarda dele trabalha para você: se ele preserva a tinta, preserva também a sua. Troque a terceira camada pelo que precisar, mas mantenha curta. Parasita gordo é parasita visto."},
+  {c:"duelo", n:"Devolver ao autor", circ:4, mark:"o ritual, e o fio que sai dele", layers:[["@ Kor Fayel"],["$Caca Ilen Nod Tha"],["Als Tha"]],
+    layerNames:["Camada I · proteger a sua alma","Camada II · achar o autor","Camada III · virar a frase"],
+    read:["Protege a sua Essência Viva.","Com a Caça, revela o vínculo que leva ao dono.","Reescreve a frase do ritual e a aponta para a outra ponta do fio."],
+    note:"O contra-ataque clássico. Precisa de um ritual que faça mal a alguém e de um fio que leve ao dono. Se ele escreveu O dono da frase, ela ouve Als e nada se move: solte essa guarda antes.",
+    err:"Virar um ritual sem fio nenhum. A frase procura um alvo, e o único por perto é você."},
+  {c:"duelo", n:"Cerco à Guarda das guardas", circ:5, mark:"todas as marcas, as do ritual e as das guardas", layers:[["@ $Estrategia Ilen Ur Tha"],["Kes Faydh Tha Tha Tha Tha"],["Ske Sen Tha"],["Lys Faydh Tha"]],
+    layerNames:["Camada I · ouvir o que ela espera","Camada II · fazer de muitas marcas uma","Camada III · deixar lenta a volta","Camada IV · tirar o chão"],
+    read:["Com a Estratégia, revela quais verbos a guarda ouve.","Une todas as marcas numa só.","Retarda a renovação: se algo se refizer, será tarde.","Liberta a tinta do chão: ritual e guardas sobem juntos, intactos e inúteis."],
+    note:"Ela ouve Myr, Ner, Rov, Sek e Krath. Nenhum deles é dito aqui. Não se vence essa guarda com força, e sim com educação: pede-se licença à tinta, e ela sai.",
+    err:"Fazer isto sozinho. São quatro frases sem erro diante do trabalho de sete noites. Se o dono acrescentou um Ke Lys, a última frase fecha tudo na sua cara."},
+
+  // módulos de abertura
+  {c:"modulos", n:"Tirar-se", circ:1, mark:"nenhuma: é em você", layers:[["Tyr"]],
+    read:["Isola você da sua própria magia: o que vem depois na frase não te alcança."],
+    note:"O módulo que todos os outros pedem. Não protege o ritual de ninguém; protege você do ritual. Nos capítulos anteriores ele aparece como primeira camada. Aqui ele vai no começo da frase e faz o mesmo trabalho."},
+  {c:"modulos", n:"Véu", circ:1, mark:"as marcas do ritual", layers:[["Vaes Faydh Tha"]],
+    read:["Esconde dos sentidos a tinta marcada."],
+    note:"Quem passa não vê nada. Quem diz Ilen Fay vê o ritual brilhando, e o véu brilha mais que ele. Funciona contra curiosos, não contra ritualistas.",
+    err:"Esconder de si mesmo. Anote onde traçou, porque o Véu não abre exceção para o autor."},
+  {c:"modulos", n:"Névoa", circ:2, mark:"um anel no chão, um passo para fora das marcas do ritual", layers:[["Ke Ilen ( Rin Yth Tha )"]],
+    read:["Quando alguém disser Ilen para ler o ritual, tira a clareza de quem estiver sobre o anel marcado."],
+    note:"Ninguém lê um ritual pisando dentro dele; lê da beira. A Névoa marca justamente a beira. Quem tenta ler vê as runas andarem, perde a ordem, esquece o que já leu e começa de novo. Faça par com o Véu: quem desfaz o Véu é quem cai na Névoa.",
+    err:"Marcar as runas do ritual em vez do anel. Você confunde a própria tinta, e o ritual passa a fazer outra coisa."},
+  {c:"modulos", n:"Esquecido", circ:2, mark:"as marcas do ritual", layers:[["Rov Eryn Tha"]],
+    read:["Suprime a memória do lugar marcado: Ilen Eryn não mostra quem traçou, nem o que foi dito."],
+    note:"O que eu aprendi com o Ausente, reduzido a três runas. O ritual continua visível; só não tem passado.",
+    err:"Contar com ele para lembrar a senha da sua própria porta. O lugar esquece para todo mundo."},
+  {c:"modulos", n:"Fio cego", circ:3, mark:"nenhuma: vale para os vínculos do ritual", layers:[["Tyr Nod"]],
+    read:["Isola os vínculos do ritual: eles funcionam, mas não podem ser seguidos até você."],
+    note:"Contra Seguir a tinta e Devolver ao autor. Quem tentar virar o seu ritual contra você acha um fio que para no ar. Só faz sentido em ritual que tem Nod; nos outros, é essência jogada fora."},
+  {c:"modulos", n:"Selo do dono", circ:3, mark:"as marcas do ritual", layers:[["Ke Mael ( Don Tha )"]],
+    read:["Se alguém disser Mael para tomar o ritual, rejeita o comando."],
+    note:"O Dono da frase do capítulo {tinta} cortado pela metade. Aqui ele só ouve Mael; ladrão que conhece Trocar de dono passa por ele. Por isso o kit dos rituais grandes leva também a Raiz presa."},
+  {c:"modulos", n:"Raiz presa", circ:2, mark:"as marcas do ritual", layers:[["Ke Lys ( Syl Faydh Tha )"]],
+    read:["Se alguém disser Lys sobre a tinta, sela a tinta onde está."],
+    note:"Contra A tinta sem chão e contra todo Lys curioso. Sela também a sua mão se você mesmo disser Lys ali; não ponha este módulo num ritual que você pretende soltar depois."},
+  {c:"modulos", n:"Sino", circ:2, mark:"as marcas do ritual", layers:[["Nod Uth Tha"]],
+    read:["Vincula o seu tato à tinta: o que toca nela, você sente."],
+    note:"O mais barato para quem vai viajar. Também é o mais fácil de seguir: junte com o Fio cego, ou quem tocar a tinta acha a sua casa."},
+  {c:"modulos", n:"Fonte reserva", circ:3, mark:"um segundo veio, longe das marcas", layers:[["Ke Tyr Fay ( Kyn Fay Tha )"]],
+    read:["Se alguém isolar a essência que alimenta o ritual, reúne essência a partir do veio marcado."],
+    note:"Diga Tirar-se antes deste, e não depois: o Tyr do Tirar-se dito depois dispararia a reserva, e o segundo veio começaria a trabalhar no primeiro dia.",
+    err:"Usar o mesmo veio. A reserva busca essência onde já não tem."},
+
+  {c:"modulos", n:"Chama da lareira, com Véu", circ:1, mark:"a lenha", layers:[["@ &Veu Kyn Fay Aven Akra Tha"]],
+    read:["Esconde a lenha marcada.","Reúne essência e faz existir fogo nela."],
+    note:"O primeiro ritual do livro com o módulo mais simples. Serve para acampamento: o fogo esquenta, e quem passa longe não vê a fogueira. A fumaça continua subindo, e o Véu não sabe disso."},
+  {c:"modulos", n:"Soleira guardada, com kit de esconder", circ:3, mark:"as quatro quinas da soleira, e um anel do lado de fora", layers:[["@ &Tirarse &Veu &Nevoa"],["Ke Uth ( Don Tha )"],["Rym Tha Aeon"]],
+    layerNames:["Camada I · módulos","Camada II · a guarda","Camada III · a tinta que não sai"],
+    read:["Tira você da frase, esconde as marcas e confunde quem tentar lê-las da beira.","Quando a soleira for tocada, rejeita o que estiver sobre ela.","Preserva tudo pelo tempo."],
+    note:"A Soleira do capítulo {lugares} com três módulos. Repare que o Tirar-se saiu da camada própria e virou módulo: a frase fica igual e ganha uma camada a menos. O Rym continua por último, como guarda."},
+  {c:"modulos", n:"Lousas gêmeas, sem rastro", circ:3, mark:"duas lousas iguais", layers:[["@ &Esquecido &FioCego Nod Faydh Tha Tha"],["Myr Faydh Tha"]],
+    layerNames:["Camada I · vincular, já sem rastro","Camada II · escrever"],
+    read:["Os lugares das lousas esquecem quem as pôs; o vínculo entre elas não pode ser seguido.","O que se escreve numa aparece na outra."],
+    note:"O que o Ausente faz em três camadas, aqui com dois módulos e uma camada a menos. Não sei se ele faria assim. Sei que funcionou na minha cozinha."},
+  {c:"modulos", n:"Grande Selo, à prova de roubo", circ:5, mark:"as oito marcas do selo, e um veio de reserva", layers:[["@ &Tirarse &Dono &Reserva Tyr Tha"],["< Syl Fayel Tha / Syl Ath Tha >"],["Ke Lys ( Syl Fayel Tha )"],["Rym Tha Aeon"]],
+    layerNames:["Camada I · módulos e isolar","Camada II · selar alma e movimento","Camada III · o selo que se refaz","Camada IV · durar"],
+    read:["Tira você da frase, recusa quem tentar tomar o selo e guarda uma reserva de essência.","Isola o selado.","Sela alma e movimento.","Se alguém disser Lys, sela de novo.","Preserva as marcas."],
+    note:"O Grande Selo do capítulo {grandes} com três módulos. O Selo do dono é o que mais importa: um selo tomado continua selando, só que agora quem decide quando abrir é outra pessoa.",
+    err:"Pôr a Raiz presa aqui também. O selo já ouve Lys na terceira camada; quatro módulos fariam a primeira frase longa demais para o Mundo."},
+
+  // XI · o Ausente
+  {c:"ausente", n:"A semente de marca", circ:3, mark:"duas pedras iguais: uma fica com ele, a outra é levada ao lugar", layers:[["@ Nod Faydh Tha Tha"],["Myr Faydh Tha"]],
+    layerNames:["Camada I · no lugar, uma vez, por outra mão","Camada II · de longe, quando quiser"],
+    read:["Vincula as duas pedras: o que acontece com uma chega à outra.","Ele risca a marca na pedra que guarda. A mesma marca aparece na pedra que está lá."],
+    note:"Ele nunca esteve nos lugares que marcou. Alguém levou a pedra por ele: um mercador, uma carta, um pássaro. Encontrei três dessas pedras. Duas estavam rachadas.",
+    err:"Por que rachadas? Ver a nota do Olho emprestado."},
+  {c:"ausente", n:"Olho emprestado", circ:3, mark:"a pedra-semente", layers:[["@ Nod Il Tha Ke Il Fay ( Don Tha )"]],
+    read:["Vincula a visão dele à pedra marcada: o que está diante dela chega aos olhos dele.","Se alguém olhar a pedra com a visão de essência, a pedra é rejeitada e o vínculo se desfaz."],
+    note:"Don desfaz vínculos e também empurra. Quando alguém o procura, a pedra salta para longe e racha, e o fio some antes de ser seguido. Por isso só encontro pedras rachadas, longe de onde deviam estar.",
+    err:"Não sei como ele escolhe o que ver. Il vê o presente; ele parece ver também o que eu fiz no dia anterior."},
+  {c:"ausente", n:"Lousas gêmeas", circ:2, mark:"duas lousas iguais", layers:[["@ Nod Faydh Tha Tha"],["$Ocultismo < Vaes Faydh Tha / Rov Eryn Tha >"],["Myr Faydh Tha"]],
+    layerNames:["Camada I · vincular as lousas","Camada II · esconder a lousa e o que ela lembra","Camada III · escrever"],
+    read:["Vincula as duas lousas.","Esconde a lousa de lá e faz o lugar esquecer que ela existe.","O que ele escreve na sua lousa aparece na outra. A resposta faz o caminho de volta."],
+    note:"Recebi uma mensagem dele assim. Apareceu numa lousa que eu não sabia ter. Dizia apenas: pare de procurar.",
+    err:"Não sei se a escrita passa pelo Mundo ou por baixo dele. Ilen Fay não mostrou fio nenhum entre as lousas."},
+  {c:"ausente", n:"Sem rastro", circ:4, mark:"cada lugar por onde passa", layers:[["@ Rov Eryn Tha"],["Tyr Nod"],["Ke Ilen ( Als Tha )"]],
+    layerNames:["Camada I · os lugares esquecem","Camada II · os fios não levam de volta","Camada III · quem o procura acha a isca"],
+    read:["Suprime a memória do lugar: Ilen Eryn não encontra nada, nem quem passou depois dele.","Isola os vínculos dele: funcionam, mas não podem ser seguidos até ele.","Quando alguém revelar o rastro, a frase é reescrita e mandada para uma isca."],
+    note:"Tyr Nod é a peça que me faltava. Ele não esconde a si mesmo, esconde os fios. O vínculo continua ligando as duas pontas, mas só por dentro."},
+  {c:"ausente", n:"O quase isolamento", circ:5, mark:"nenhuma: é nele", layers:[["@ < Tyr Ost / Tyr Fayel >"],["Kyn Nod"]],
+    layerNames:["Camada I · isolar corpo e alma","Camada II · trazer os fios de volta"],
+    read:["Isola corpo e alma do resto do mundo: nada o afeta, e ele não afeta nada.","Reúne de volta os vínculos: a única coisa que continua ligando ele ao mundo."],
+    note:"Tyr isola nos dois sentidos. Isolado por inteiro, ele não poderia agir. A minha reconstrução: isola tudo e depois devolve só os fios. Tudo o que ele faz, faz pelas pedras e pelas lousas.",
+    err:"Tentei. Isolei os fios junto e passei três dias sem conseguir abrir a mão. Não sei a ordem certa. Talvez ele saiba alguma runa que eu não sei."},
+  {c:"ausente", n:"Marcar pelo veio (tentativa)", circ:5, mark:"um veio perto de você", layers:[["@ Ilen Fay Tha Kes Fay Tha"]],
+    read:["Revela o veio marcado.","Une a essência dele à essência de outro ponto do mesmo veio."],
+    note:"Minha hipótese: ele não precisa de pedras para os lugares mais longe; marca pelos veios do mundo, que ligam tudo.",
+    err:"O Kes uniu o veio daqui ao de lá, e a essência dos dois lugares começou a correr de um para o outro. Secou o poço da vila. Não repita."},
+
+  // X · contra
+  {c:"contra", n:"Olhar de ritualista", circ:2, mark:"o centro do ritual alheio, de fora do círculo", layers:[["@ Ilen Fay Tha Ilen Eryn Tha"]],
+    read:["Revela a essência que corre no ritual marcado: por onde entra e onde se ancora.","Revela a memória do lugar: o eco de quem traçou e do que foi dito."],
+    note:"Nunca quebre o que não leu. Leia de fora do círculo; algumas guardas disparam com Ke Il, e ler também é olhar.",
+    err:"Ler com Il em vez de Ilen. Il vê o presente; um ritual escondido com Vaes continua escondido."},
+  {c:"contra", n:"Disparar de longe", circ:1, mark:"primeiro um ponto ao seu lado; depois, a armadilha", layers:[["@ Aven Orun Tha Don Tha"]],
+    read:["Cria uma pedra no primeiro ponto marcado.","Rejeita o marcado para longe, na direção da armadilha."],
+    note:"A armadilha com Ke Uth não distingue um ladrão de uma pedra. Fique fora do alcance do Krath dela."},
+  {c:"contra", n:"A senha esquecida", circ:2, mark:"a porta", layers:[["@ Ilen Eryn Tha"]],
+    read:["Revela a memória da porta: o eco da última palavra que a abriu."],
+    note:"O eco é baixo; encoste o ouvido. Depois diga a palavra você mesmo. Uma Porta de senha só abre para quem fala, não para quem lembra."},
+  {c:"contra", n:"Rasurar a marca", circ:2, mark:"a marca do outro ritualista", layers:[["@ Ilen Faydh Tha Ke Il Rym ( Sek Faydh Tha / Krath Faydh Tha )"]],
+    read:["Revela a marca.","Se ela estiver preservada, corta: Sek atravessa a proteção.","Senão, destrói a marca."],
+    note:"Toda camada se apoia nas marcas. Tire uma e a camada inteira cai. É o contra-feitiço mais barato deste livro e o que mais aprendiz esquece."},
+  {c:"contra", n:"Matar de fome", circ:3, mark:"o ponto onde a essência entra no ritual, quase sempre um veio", layers:[["@ Ilen Fay Tha Ke Il Fay ( Tyr Fay Tha )"]],
+    read:["Revela a essência no ponto marcado.","Se houver essência correndo para o ritual, isola essa essência do resto."],
+    note:"Ritual que bebe do veio morre de sede em poucos turnos. Ritual pago com a alma de quem traçou não tem onde cortar."},
+  {c:"contra", n:"Vazio no caminho", circ:3, mark:"um ponto à sua frente", layers:[["@ Ke Il Fay ( Aven Zhae Tha )"]],
+    read:["Quando você vir essência vindo, cria ausência no ponto marcado.","A frase que chega entra no vazio e é neutralizada."],
+    note:"Zhae não escolhe. Se o seu escudo estiver no mesmo ponto, o vazio come o escudo também.",
+    err:"Marcar o ponto em você. O vazio neutraliza a magia que te mantém de pé."},
+  {c:"contra", n:"Desfazer uma guarda de lugar", circ:3, mark:"cada uma das marcas da guarda", layers:[["@ Ilen Fay Tha"],["Sek Rym Tha"],["Krath Faydh Tha Tha Tha Tha"]],
+    layerNames:["Camada I · ler","Camada II · a camada de fora primeiro","Camada III · as quatro marcas"],
+    read:["Revela a guarda e suas camadas.","Corta a preservação que segura as marcas.","Destrói a matéria das quatro marcas: a guarda cai."],
+    note:"Feito para a Soleira guardada do capítulo {lugares}. Desfaça na ordem inversa da que foi traçada. Rym com Aeon segura a tinta; corte o Rym e o Tempo fica segurando nada."},
+  {c:"contra", n:"Romper um juramento", circ:4, mark:"a marca do pacto, no seu próprio corpo", layers:[["@ Ronae Oth Tha"]],
+    read:["Quebra o pacto marcado.","O Mundo cobra em dívida cármica."],
+    note:"O Juramento testemunhado tem um Ke Ronae dentro: romper dispara a maldição sobre quem rompeu. Não existe Ronae sem preço. Pague de olhos abertos.",
+    err:"Tentar Lys num pacto. Pacto não é selo; o Mundo nem escuta."},
+  {c:"contra", n:"Abrir o Grande Selo", circ:5, mark:"as oito marcas do selo", layers:[["@ Ilen Fay Tha"],["Sek Rym Tha"],["Sek Syl Tha"],["Kyn Tha"]],
+    layerNames:["Camada I · ler","Camada II · cortar o que dura","Camada III · cortar os selos, sem dizer Lys","Camada IV · devolver o isolado ao mundo"],
+    read:["Revela o selo e suas quatro camadas.","Corta a preservação das marcas.","Corta os selos de alma e de movimento.","Reúne o que estava isolado com o resto do mundo: o oposto de Tyr."],
+    note:"O selo escuta Lys e se refaz quando ouve. Então ninguém diz Lys: corta-se o selo com Sek e devolve-se o isolado com Kyn. O Mundo lê o que está escrito, e aqui isso trabalha a seu favor.",
+    err:"Abrir sem saber o que está dentro. Sek e Kyn não perguntam se aquilo devia sair."},
+
+  // XII · selados
+  {c:"selados", n:"Selar o Tempo", circ:5, mark:"—", layers:[["Syl Aeon"]],
+    read:["Sela o próprio tempo."],
+    note:"Duas runas. A frase mais curta deste livro e a única que eu nunca vi terminar."},
+  {c:"selados", n:"Reescrever a alma", circ:5, mark:"—", layers:[["Myr Fayel Tha Vallor"]],
+    read:["Modifica a Essência Viva do marcado, e a Realidade aceita a mudança."],
+    note:"Ninguém que escreveu isto continuou sendo quem era. A dívida cármica fica com quem traçou, não com quem foi mudado."},
+  {c:"selados", n:"Maldição dos Deuses", circ:5, mark:"—", layers:[["Syth Fayel Morth Aesh Tyr Fayel Krath Ost Nod Aesh Rov Fayel Vallor Nod Ost"]],
+    read:["Consome a alma, amaldiçoa o sangue, isola a alma, destrói o corpo, vincula o sangue, suprime a alma; a Realidade aceita; vincula o corpo.","O corpo passa a atacar a si mesmo."],
+    note:"Copiado de fragmentos. Foi isto que tornou os deuses mortais. Não traduzi o resto da página."}
+];
+
+const PURPOSES = {
+  Saber:{name:"Saber",w:["Iria"]}, Ocultismo:{name:"Ocultismo",w:["Daen","Vaesae"]}, Protecao:{name:"Proteção",w:["Kor"]}, Vida:{name:"Vida",w:["Eden"]},
+  Caca:{name:"Caça",w:["Nod"]}, Verdade:{name:"Verdade",w:["Ilen"]}, Ilusao:{name:"Ilusão",w:["Dyil"]}, Misericordia:{name:"Misericórdia",w:["Nykrath"]},
+  Equilibrio:{name:"Equilíbrio",w:["Sadhyn"]}, Estrategia:{name:"Estratégia",w:["Il","Aeonys"]}, Sombra:{name:"Sombra",w:["Nyiria"]}, Destruicao:{name:"Destruição",w:["Krath"]}
+};
+const MODULES = {
+  Tirarse:{name:"Tirar-se",s:"Tyr"}, Veu:{name:"Véu",s:"Vaes Faydh Tha"}, Nevoa:{name:"Névoa",s:"Ke Ilen ( Rin Yth Tha )"},
+  Esquecido:{name:"Esquecido",s:"Rov Eryn Tha"}, FioCego:{name:"Fio cego",s:"Tyr Nod"}, Dono:{name:"Selo do dono",s:"Ke Mael ( Don Tha )"},
+  Raiz:{name:"Raiz presa",s:"Ke Lys ( Syl Faydh Tha )"}, Sino:{name:"Sino",s:"Nod Uth Tha"}, Reserva:{name:"Fonte reserva",s:"Ke Tyr Fay ( Kyn Fay Tha )"}
+};
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function tokenize(str){ return str.match(/‹[^›]*›|[()<>\/]|[^\s()<>\/]+/g)||[]; }
+function parse(str){
+  const t=tokenize(str); let i=0;
+  const seq=(stops)=>{ const out=[]; while(i<t.length && !stops.includes(t[i])){
+      const k=t[i];
+      if(k==="Ke"){ i++; const trig=[]; while(i<t.length && t[i]!=="(") trig.push(t[i++]); i++; out.push({ke:trig, lanes:lanes(")")}); }
+      else if(k==="<"){ i++; out.push({dhe:lanes(">")}); }
+      else { out.push(k); i++; }
+    } return out; };
+  const lanes=(close)=>{ const L=[seq(["/",close])]; while(t[i]==="/"){ i++; L.push(seq(["/",close])); } i++; return L; };
+  return seq([]);
+}
+function chip(tok){
+  if(tok.startsWith("‹")) return `<span class="chip word" title="Palavra dita em voz alta"><span class="r">${esc(tok.slice(1,-1))}</span><span class="m">dita</span></span>`;
+  const R=RUNES[tok]; if(!R) return `<span class="chip pon"><span class="r">${esc(tok)}</span><span class="m">?</span></span>`;
+  return `<span class="chip ${R[1]}" title="${esc(tok)}: ${esc(R[0])}" tabindex="0"><span class="r">${esc(tok)}</span><span class="m">${esc(R[0].toLowerCase())}</span></span>`;
+}
+const ARROW = `<span class="arrow" aria-hidden="true">›</span>`;
+function renderSeq(nodes,compact){
+  const parts=[];
+  nodes.forEach(n=>{
+    if(typeof n==="string" && n[0]==="%"){ const e=n.slice(1); parts.push(`<span class="open grp" title="Viés de elemento"><span class="glabel">viés: ${esc((RUNES[e]||[e])[0].toLowerCase())}</span><span class="gchips">${["Kyn","Fay",e,"Syth","Fay",e].map(chip).join("")}</span></span>`); return; }
+    if(typeof n==="string" && n[0]==="$"){ const P=PURPOSES[n.slice(1)]; parts.push(`<span class="open grp div" title="Viés de propósito divino"><span class="glabel">propósito: ${esc(P.name.toLowerCase())}</span><span class="gchips">${P.w.map(w=>`<span class="chip dv" title="Propósito divino: ${esc(P.name)}" tabindex="0"><span class="r">${esc(w)}</span><span class="m">${esc(P.name.toLowerCase())}</span></span>`).join("")}</span></span>`); return; }
+    if(typeof n==="string" && n[0]==="&"){ const D=MODULES[n.slice(1)]; if(compact){ parts.push(`<span class="chip mchip" title="Módulo ${esc(D.name)}: ${esc(D.s.replace(/[()]/g,""))}" tabindex="0"><span class="r">${esc(D.name)}</span><span class="m">módulo</span></span>`); return; } parts.push(`<span class="open grp mod" title="Módulo de abertura: ${esc(D.name)}"><span class="glabel">módulo: ${esc(D.name.toLowerCase())}</span><span class="seq">${renderSeq(parse(D.s))}</span></span>`); return; }
+    if(n==="@") parts.push(`<span class="open" title="Abertura: Criar, Defender, Essência Viva"><span class="glabel">abertura</span><span class="gchips">${chip("Aven")}${chip("Kor")}${chip("Fayel")}</span></span>`);
+    else if(typeof n==="string") parts.push(chip(n));
+    else if(n.ke){
+      const [yes,no]=n.lanes;
+      parts.push(`<div class="fork"><div class="gate">${chip("Ke")}<span class="q">QUANDO</span>${n.ke.map(chip).join(ARROW)}</div>
+        <div class="lanes"${no?"":' style="grid-template-columns:1fr"'}>
+          <div class="lane yes"><div class="lane-label">ENTÃO</div><div class="seq">${renderSeq(yes)}</div></div>
+          ${no?`<div class="lane no"><div class="lane-label">${chip("Ro")} SENÃO</div><div class="seq">${renderSeq(no)}</div></div>`:""}
+        </div></div>`);
+    } else if(n.dhe){
+      parts.push(`<div class="fork dhe"><div class="gate">${chip("Dhe")}<span class="q">OS DOIS AO MESMO TEMPO · PODER DIVIDIDO</span></div>
+        <div class="lanes">${n.dhe.map(l=>`<div class="lane"><div class="seq">${renderSeq(l)}</div></div>`).join("")}</div></div>`);
+    }
+  });
+  // setas só entre peças em linha; uma bifurcação ocupa a linha inteira
+  let html=""; parts.forEach((p,k)=>{ const isFork=p.startsWith("<div class=\"fork"); const prevFork=k>0&&parts[k-1].startsWith("<div class=\"fork");
+    if(k>0 && !isFork) html+= prevFork?`<span class="rejoin">SEGUE ›</span>`:ARROW; html+=p; });
+  return html;
+}
+const ROMAN=["","I","II","III","IV","V"];
+function renderRite(r){
+  const CH=CHAPTERS.find(c=>c.id===r.c)||{};
+  const layers=r.layers.map((L,k)=>`<div class="layer">${r.layers.length>1?`<div class="layer-name">${esc((r.layerNames||[])[k]||("Camada "+ROMAN[k+1]))}</div>`:""}<div class="seq">${renderSeq(parse(L[0]))}</div></div>`).join("");
+  return `<article class="rite" data-circ="${r.circ}" id="r-${r.n.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-")}">
+    <div class="rite-head"><h3>${esc(r.n)}</h3><div class="meta"><span class="circ">CÍRCULO <b>${ROMAN[r.circ]}</b></span>${r.layers.length>1?`<span>${r.layers.length} CAMADAS</span>`:""}</div></div>
+    ${r.mark?`<p class="mark-how"><b>MARQUE</b> ${esc(r.mark)}</p>`:""}
+    <div class="trail-wrap">${layers}</div>
+    <div class="reading"><span class="lbl">COMO O MUNDO LÊ</span><ol>${r.read.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>
+    ${r.note?`<div class="note"><span class="lbl">${CH.noteLabel||"NOTA DO MESTRE"}</span>${esc(r.note)}</div>`:""}
+    ${r.err?`<div class="err"><span class="lbl">${CH.errLabel||"ERRO DE APRENDIZ"}</span>${esc(r.err)}</div>`:""}
+  </article>`;
+}
+function render(){
+  document.getElementById("chapters").innerHTML = CHAPTERS.map(ch=>`
+    <section class="chapter${ch.sealed?" sealed":""}" id="${ch.id}">
+      <header><div class="num">CAPÍTULO ${ch.n}</div><h2>${esc(ch.t)}</h2><p class="intro">${esc(ch.i)}</p></header>
+      ${ch.guide?`<h3 class="sub-h">${esc(ch.guideTitle||"Guia de quebra")}</h3><ol class="laws">${ch.guide.map(([b,t])=>`<li><span><b>${esc(b)}</b> ${esc(t)}</span></li>`).join("")}</ol>`:""}
+      ${ch.pairs?`<h3 class="sub-h">O que desfaz o quê</h3><p class="intro">Para desfazer a runa da esquerda, diga a da direita sobre o mesmo alvo.</p><div class="pairs">${ch.pairs.map(([a,b])=>`<div class="pair">${chip(a)}<span class="arrow" aria-hidden="true">›</span>${chip(b)}</div>`).join("")}</div><h3 class="sub-h">Contra-feitiços</h3>`:""}
+      ${(ch.tables||[]).map(T=>`<h3 class="sub-h">${esc(T.title)}</h3><div class="trail-wrap"><table class="vt"><thead><tr>${T.head.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${T.rows.map(([tok,a,b])=>`<tr><td>${renderSeq(parse(tok),true)}</td><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}</tbody></table></div>`).join("")}
+      ${ch.tables?`<h3 class="sub-h">${esc(ch.ritesTitle||"Rituais enviesados")}</h3>`:""}
+      ${RITES.filter(r=>r.c===ch.id).map(renderRite).join("")}
+      ${ch.sealed?`<div class="torn">Quatro páginas foram arrancadas aqui. Na margem que sobrou, a letra do mestre: “as quatro que o Livro da Luz não nomeia”.</div>`:""}
+      <p class="empty" hidden>Nenhum ritual deste círculo neste capítulo.</p>
+    </section>`).join("");
+  const nav=document.getElementById("chapNav");
+  nav.insertAdjacentHTML("beforeend", `<a class="pill" href="#leis">I · Leis</a>`+CHAPTERS.map(c=>`<a class="pill" href="#${c.id}">${c.n} · ${esc(c.t)}</a>`).join(""));
+  const cn=document.getElementById("circNav");
+  cn.insertAdjacentHTML("beforeend", ["todos",1,2,3,4,5].map(v=>`<button class="pill" type="button" id="circ-${v}" data-c="${v}" aria-pressed="${v==="todos"}">${v==="todos"?"Todos":ROMAN[v]}</button>`).join(""));
+  cn.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>filter(b.dataset.c)));
+}
+function filter(c){
+  document.querySelectorAll("#circNav button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.c===String(c))));
+  document.querySelectorAll(".rite").forEach(a=>{ a.hidden = c!=="todos" && a.dataset.circ!==String(c); });
+  document.querySelectorAll("#chapters .chapter").forEach(s=>{ const any=[...s.querySelectorAll(".rite")].some(a=>!a.hidden); s.querySelector("p.empty").hidden=any; });
+  try{ localStorage.setItem("grim-circ", String(c)); }catch(e){}
+}
+
+// Toda runa citada no texto corrido ganha o sentido entre parênteses: "Ilen Eryn (Revelar Memória)".
+const PURP_WORDS = {}; Object.values(PURPOSES).forEach(P=>P.w.forEach(w=>{ if(!RUNES[w]) PURP_WORDS[w]=P.name; }));
+function meaningOf(w){ return RUNES[w] ? RUNES[w][0] : PURP_WORDS[w] || null; }
+function annot(text){
+  const parts=text.split(/(\s+)/); let out="", i=0;
+  while(i<parts.length){
+    const m=/^([A-Za-zÀ-ÿ]+)([^A-Za-zÀ-ÿ]*)$/.exec(parts[i]||"");
+    if(!m || !meaningOf(m[1])){ out+=parts[i]; i++; continue; }
+    const words=[m[1]]; let tail=m[2], j=i;
+    while(!tail && parts[j+1]===" " && parts[j+2]){ const n=/^([A-Za-zÀ-ÿ]+)([^A-Za-zÀ-ÿ]*)$/.exec(parts[j+2]); if(!n||!meaningOf(n[1])) break; words.push(n[1]); tail=n[2]; j+=2; }
+    const after=(parts[j+2]||"");
+    const already = tail.startsWith("(") || (!tail && after.startsWith("("));
+    out += words.join(" ") + (already ? "" : " ("+words.map(w=>w==="Ke"?"quando":meaningOf(w)).filter((x,k,arr)=>x!==arr[k-1]).join(" ")+")") + tail;
+    i=j+1;
+  }
+  return out;
+}
+function annotateDom(root){
+  const skip = el => el.closest(".chip, .open, .nav, h1, h2, h3, .legend, .vt td:first-child, .layer-name");
+  const w=document.createTreeWalker(root, NodeFilter.SHOW_TEXT); const nodes=[];
+  while(w.nextNode()){ const n=w.currentNode; if(n.nodeValue.trim() && !skip(n.parentElement)) nodes.push(n); }
+  nodes.forEach(n=>{ n.nodeValue=annot(n.nodeValue); });
+}
+// numeração dos capítulos e referências {id} no texto
+function toRoman(n){ const v=[[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]]; let r=""; v.forEach(([a,b])=>{ while(n>=a){ r+=b; n-=a; } }); return r; }
+CHAPTERS.forEach((c,k)=>{ c.n=toRoman(k+2); });
+const CAPN=Object.fromEntries(CHAPTERS.map(c=>[c.id,c.n]));
+const fixRefs=o=>{ if(typeof o==="string") return o.replace(/\{(\w+)\}/g,(m,id)=>CAPN[id]||m); if(Array.isArray(o)) return o.map(fixRefs); if(o&&typeof o==="object"){ for(const k in o) o[k]=fixRefs(o[k]); return o; } return o; };
+CHAPTERS.forEach(c=>{ ["i","guide","tables"].forEach(k=>{ if(c[k]) c[k]=fixRefs(c[k]); }); });
+RITES.forEach(r=>{ ["note","err","read","mark"].forEach(k=>{ if(r[k]) r[k]=fixRefs(r[k]); }); });
+render();
+annotateDom(document.querySelector(".book"));
+try{ const saved=localStorage.getItem("grim-circ"); if(saved && saved!=="todos") filter(saved); }catch(e){}
+</script>
+
+</body></html>

@@ -1,0 +1,62 @@
+/* Seção "Meus rituais" do Grimório. Usa as cores e fontes da própria página. */
+.gr .gr-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.gr-status{font-family:var(--f-label);font-size:.86rem;color:var(--essence)}
+.gr-status.gr-erro{color:var(--seal)}
+.pill.gr-forte{background:var(--ink);color:var(--page);border-color:var(--ink)}
+.pill.gr-forte:hover{opacity:.9}
+.pill.gr-perigo{color:var(--seal)}
+.pill.gr-perigo:hover{border-color:var(--seal)}
+.pill:disabled{opacity:.5;cursor:default}
+.gr-pill{border-color:var(--essence);color:var(--essence)}
+
+.gr-lista{display:grid;gap:14px}
+.gr-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:flex-end;border-top:1px dashed var(--line);padding-top:10px}
+.gr-acoes .pill{font-size:.8rem;padding:2px 10px}
+.gr-tag{font-family:var(--f-label);font-size:.78rem;letter-spacing:.06em;color:var(--muted);margin-right:auto}
+.gr-copiar{opacity:.75}
+.gr-copiar:hover{opacity:1}
+
+.gr-editor{background:var(--page);border:1px solid var(--essence);border-radius:8px;padding:18px;display:grid;gap:14px}
+.gr-ed-topo h3{font-size:1.4rem}
+.gr-linha{display:flex;flex-wrap:wrap;gap:12px}
+.gr-campo{display:grid;gap:4px;font-family:var(--f-label);font-size:.82rem;letter-spacing:.06em;color:var(--muted)}
+.gr-largo{flex:1 1 260px}
+.gr-dica{font-size:.74rem;letter-spacing:.02em;opacity:.8}
+.gr-in{font:inherit;font-family:var(--f-body);font-size:1rem;letter-spacing:0;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:6px 9px;width:100%;box-sizing:border-box}
+.gr-in:focus{outline:2px solid var(--essence);outline-offset:0;border-color:transparent}
+textarea.gr-in{resize:vertical;line-height:1.45}
+.gr-frase{font-family:ui-monospace,Consolas,monospace;font-size:.95rem}
+.gr-check{display:flex;gap:8px;align-items:center;font-size:.95rem}
+.gr-gnome{font-family:var(--f-label);font-size:.76rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.gr-titulo{margin-bottom:4px}
+.gr-ajuda{font-size:.88rem;color:var(--muted);margin-bottom:8px}
+
+.gr-frases{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:760px){ .gr-frases{grid-template-columns:1fr} }
+#grCamadas{display:grid;gap:10px;margin-bottom:8px}
+.gr-camada{border:1px solid var(--line);border-radius:6px;padding:8px;display:grid;gap:6px;background:var(--bg)}
+.gr-camada-topo{display:flex;gap:8px;align-items:center}
+.gr-camada-topo .gr-gnome{white-space:nowrap}
+.gr-camada-topo .gr-cnome{padding:3px 7px;font-size:.9rem}
+.gr-mini:empty{display:none}
+.gr-mini{padding:2px 0}
+.gr-avisos{list-style:none;margin:0;padding:0;display:grid;gap:2px;font-size:.86rem}
+.gr-avisos li::before{content:"• "}
+.gr-erro{color:var(--seal)}
+.gr-aviso{color:var(--warn)}
+.gr-info{color:var(--muted)}
+
+.gr-paleta{position:sticky;top:120px;max-height:calc(100vh - 140px);overflow:auto;border:1px solid var(--line);border-radius:6px;padding:8px;display:grid;gap:10px;background:var(--bg)}
+.gr-grupo{display:grid;gap:4px}
+.gr-runas{display:flex;flex-wrap:wrap;gap:4px}
+.gr-runas .chip{cursor:pointer;padding:2px 6px 3px;min-width:0;font:inherit}
+.gr-runas .chip .r{font-size:.95rem}
+.gr-runas .chip:hover{border-color:var(--essence)}
+.gr-est{font-size:.78rem;padding:2px 9px}
+.gr-selects{display:grid;gap:6px}
+.gr-selects label{display:grid;grid-template-columns:8.5rem 1fr;align-items:center;gap:6px;font-family:var(--f-label);font-size:.78rem;letter-spacing:.06em;color:var(--muted)}
+.gr-selects select{font:inherit;font-family:var(--f-body);color:var(--ink);background:var(--page);border:1px solid var(--line);border-radius:4px;padding:2px 4px}
+@media (max-width:760px){ .gr-paleta{position:static;max-height:none} }
+
+#grPrevia .rite{border-style:dashed}
+.gr-botoes{display:flex;gap:8px;justify-content:flex-end}

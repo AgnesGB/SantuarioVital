@@ -100,6 +100,7 @@ class UsuarioDeleteView(AdminRequiredMixin, DeleteView):
             ('mapa(s) de teorização', u.mapas.count()),
             ('comentário(s) em livros', u.comentarios_livro.count()),
             ('nota(s) da Língua Antiga', u.notas_lingua.count()),
+            ('ritual(is) do Grimório', u.rituais.count()),
         ] if total]
         return context
 
@@ -131,6 +132,10 @@ class UsuarioDeleteView(AdminRequiredMixin, DeleteView):
                 nota.usuario = novo_dono
                 nota.titulo = f'{nota.titulo} ({de})'[:200]
                 nota.save(update_fields=['usuario', 'titulo'])
+            for ritual in antigo.rituais.all():
+                ritual.usuario = novo_dono
+                ritual.nome = f'{ritual.nome} ({de})'[:120]
+                ritual.save(update_fields=['usuario', 'nome'])
             resposta = super().form_valid(form)
         messages.success(self.request, f'Usuário {antigo.nickname} excluído. O conteúdo dele agora é seu.')
         return resposta
