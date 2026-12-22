@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ base */
+@layer base {
+  html { font-size: 15.5px; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-bg font-sans text-ink antialiased; }
+  main h1, main h2, .font-display { font-family: Cinzel, ui-serif, Georgia, serif; letter-spacing: .01em; font-weight: 600; }
+  ::selection { background: rgb(var(--c-amber-500) / .3); }
+  :where(a, button, summary, [tabindex], label.btn):focus-visible { outline: 2px solid rgb(var(--c-amber-500)); outline-offset: 2px; border-radius: .5rem; }
+  /* campos sem classe própria já saem arrumados */
+  :where(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]):not([type=submit]):not([type=button]):not([type=hidden]), select, textarea) {
+    border-radius: .5rem; border: 1px solid rgb(var(--n-line-strong)); background-color: rgb(var(--n-surface)); color: rgb(var(--n-ink));
+  }
+  ::placeholder { color: rgb(var(--n-faint)); opacity: 1; }
+  [hidden] { display: none !important; }
+}
+
+/* ------------------------------------------------------------------ componentes (os mesmos nomes do rpgarchive) */
+@layer components {
+  .btn { @apply inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply bg-accent text-on-accent shadow-sm hover:bg-amber-400; }
+  .btn-ghost { @apply text-ink-2 hover:bg-surface-2 hover:text-ink; }
+  .btn-outline { @apply border border-line-strong text-ink-2 hover:bg-surface-2; }
+  .btn-danger { @apply border border-red-500/40 text-red-600 hover:bg-red-500/10; }
+  .btn-icon { @apply size-9 px-0; }
+  .btn-sm { @apply px-2.5 py-1.5 text-xs; }
+  .input { @apply w-full rounded-lg border border-line-strong bg-surface px-3 py-2 text-sm text-ink outline-none placeholder:text-faint focus:border-accent focus:ring-1 focus:ring-accent; }
+  .label { @apply mb-1 block text-sm font-medium text-ink-2; }
+  .panel { @apply rounded-2xl border border-line bg-surface; }
+  .section-title { @apply mb-2 text-[11px] font-semibold uppercase tracking-wider text-faint; }
+  .alert { @apply flex items-start gap-2 rounded-lg border px-3 py-2 text-sm; }
+  .alert-error { @apply border-red-500/40 bg-red-500/10 text-red-600; }
+  .alert-ok { @apply border-emerald-500/40 bg-emerald-500/10 text-emerald-600; }
+  .alert-warn { @apply border-amber-500/40 bg-amber-500/10 text-accent-ink; }
+  .alert-info { @apply border-line-strong bg-surface-2 text-ink-2; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full border border-line bg-surface-2 px-2 py-0.5 text-xs text-ink-2; }
+  .chip-accent { @apply border-amber-500/40 bg-amber-500/10 text-accent-ink; }
+
+  /* topo */
+  .topo { @apply sticky top-0 z-40 border-b border-line; background: rgb(var(--n-bg) / .92); backdrop-filter: blur(8px); }
+  .marca { font-family: Cinzel, ui-serif, Georgia, serif; color: rgb(var(--a-ink)); letter-spacing: .06em; }
+  .nav-link { @apply flex items-center gap-2 rounded-md px-2.5 py-1.5 text-sm text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink; }
+  .nav-link.ativo, .nav-link[aria-expanded="true"] { @apply bg-surface-2 font-medium text-ink; }
+  .nav-link i { color: rgb(var(--a-ink)); opacity: .8; font-size: .85em; }
+  .menu { @apply rounded-xl border border-line bg-surface p-1; box-shadow: 0 12px 28px -8px rgb(0 0 0 / .3); }
+  .menu a, .menu button { @apply block w-full rounded-lg px-3 py-2 text-left text-sm text-ink-2; }
+  .menu a:hover, .menu button:hover { @apply bg-surface-2 text-ink; }
+  .menu i { width: 1.25rem; color: rgb(var(--a-ink)); opacity: .85; }
+  .btn-tema { @apply inline-flex size-9 items-center justify-center rounded-lg text-ink-2 hover:bg-surface-2 hover:text-ink; }
+  .rodape { @apply border-t border-line text-muted; }
+  .avatar { @apply flex size-8 items-center justify-center rounded-full border border-amber-500/40 bg-amber-500/15 text-sm font-semibold text-accent-ink; }
+}
+
+html[data-theme="dark"] .so-claro, html[data-theme="light"] .so-escuro { display: none; }
+@media (max-width: 1279px) and (min-width: 768px) { .nav-centro .nav-link > span { display: none; } }
+
+/* ------------------------------------------------------------------ páginas antigas: mesma estrutura, tom mais calmo
+   (as telas foram escritas com cartões brancos de sombra forte, degradês e títulos enormes) */
+/* cartões: borda fina no lugar da sombra */
+.bg-white:where(.rounded, .rounded-md, .rounded-lg, .rounded-xl, .rounded-2xl) { border: 1px solid rgb(var(--n-line)); }
+html[data-theme="dark"] .bg-white { background-color: rgb(var(--n-surface) / var(--tw-bg-opacity, 1)); }
+html[data-theme="dark"] .hover\:bg-white:hover { background-color: rgb(var(--c-gray-100)); }
+html[data-theme="dark"] .bg-gray-700, html[data-theme="dark"] .bg-gray-800, html[data-theme="dark"] .bg-gray-900 { background-color: rgb(68 64 60 / var(--tw-bg-opacity, 1)); }
+html[data-theme="dark"] .from-white { --tw-gradient-from: rgb(var(--n-surface)) var(--tw-gradient-from-position); --tw-gradient-to: rgb(var(--n-surface) / 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+html[data-theme="dark"] .to-white { --tw-gradient-to: rgb(var(--n-surface)) var(--tw-gradient-to-position); }
+html[data-theme="dark"] :where(.shadow, .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl, .shadow-2xl) { --tw-shadow-color: rgb(0 0 0 / .4); }
+html[data-theme="dark"] img { opacity: .96; }
+/* degradês: uma cor só (a de partida); nada de arco-íris em botão e cabeçalho */
+[class*="bg-gradient-to-"] { background-image: linear-gradient(var(--tw-gradient-from, transparent), var(--tw-gradient-from, transparent)); }
+/* nada pula nem cresce ao passar o mouse; só a borda acende */
+[class*="hover:scale-"]:hover, [class*="hover:-translate-"]:hover { transform: none; }
+.card-hover { transition: border-color .15s, box-shadow .15s; }
+.card-hover:hover { border-color: rgb(var(--c-amber-500) / .6); }
+/* campos antigos com anel azul/colorido: o foco é sempre o dourado */
+:where(input, select, textarea):focus { outline: none; border-color: rgb(var(--c-amber-500)); box-shadow: 0 0 0 1px rgb(var(--c-amber-500)); --tw-ring-color: rgb(var(--c-amber-500)); }
+:where(input[type=checkbox], input[type=radio]) { accent-color: rgb(var(--c-amber-600)); }
+:where(input[type=checkbox], input[type=radio]):focus { box-shadow: none; }
+
+/* ------------------------------------------------------------------ celular */
+@media (max-width: 767px) {
+  html { font-size: 16px; }
+  .input, input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), select, textarea { font-size: 16px; }
+  .btn { min-height: 2.5rem; }
+  dialog[open] { max-width: calc(100vw - 1.5rem) !important; max-height: calc(100dvh - 2rem); }
+  body { overflow-x: clip; }
+}
+
+/* ------------------------------------------------------------------ início: cartões das áreas */
+.cartao-area { display: flex; align-items: flex-start; gap: .8rem; padding: .9rem 1rem; border-radius: .9rem;
+  border: 1px solid rgb(var(--n-line)); background: rgb(var(--n-surface)); transition: border-color .15s, background-color .15s; }
+.cartao-area:hover { border-color: rgb(var(--c-amber-500) / .6); background: rgb(var(--n-surface-2) / .5); }
+.cartao-area > i { flex: none; width: 2.1rem; height: 2.1rem; display: grid; place-items: center; border-radius: .6rem;
+  color: rgb(var(--a-ink)); background: rgb(var(--c-amber-500) / .12); font-size: .9rem; }
+.cartao-area h2 { font-size: 1rem; line-height: 1.3; color: rgb(var(--n-ink)); }
+.cartao-area p { font-size: .8rem; line-height: 1.25rem; color: rgb(var(--n-muted)); }
+
+/* ------------------------------------------------------------------ faixas coloridas das páginas antigas
+   Cabeçalhos de página e de seção eram blocos de cor cheia com letra branca. Viram uma faixa clara,
+   tingida com a mesma cor e um filete na borda: a cor continua dizendo que área é, sem gritar. */
+div[class*="bg-gradient-to-"]:is([class*="-500 "], [class*="-600 "], [class*="-700 "]):not(.rounded-full):not([class*=" h-"]):not([class^="h-"]) {
+  --faixa: var(--tw-gradient-from, rgb(var(--c-amber-500)));
+  background-image: none;
+  background-color: color-mix(in oklab, var(--faixa) 9%, rgb(var(--n-surface)));
+  box-shadow: inset 3px 0 0 color-mix(in oklab, var(--faixa) 75%, transparent);
+  border: 1px solid color-mix(in oklab, var(--faixa) 22%, rgb(var(--n-line)));
+  color: rgb(var(--n-ink));
+}
+div[class*="bg-gradient-to-"]:is([class*="-500 "], [class*="-600 "], [class*="-700 "]):not(.rounded-full):not([class*=" h-"]):not([class^="h-"])
+  :is(.text-white, [class*="text-"][class*="-50"], [class*="text-"][class*="-100"], [class*="text-"][class*="-200"]):not(a):not(button):not([class*="bg-"]) {
+  color: rgb(var(--n-ink));
+}
+div[class*="bg-gradient-to-"]:is([class*="-500 "], [class*="-600 "], [class*="-700 "]):not(.rounded-full):not([class*=" h-"]):not([class^="h-"])
+  :is(p, .text-sm, .text-xs):is(.text-white, [class*="text-"][class*="-100"], [class*="text-"][class*="-200"]):not(a):not(button) {
+  color: rgb(var(--n-muted));
+}
+div[class*="bg-gradient-to-"]:is([class*="-500 "], [class*="-600 "], [class*="-700 "]):not(.rounded-full) :is(svg, i):not(a *):not(button *) {
+  color: color-mix(in oklab, var(--faixa) 80%, rgb(var(--n-ink)));
+}
+/* faixas dentro de cartão (cabeçalho de seção) não precisam de borda própria */
+.overflow-hidden > div[class*="bg-gradient-to-"][class*="px-6"] { border-width: 0 0 1px 0; }
+/* botões de cor cheia: um tom mais calmo e sem sombra pesada */
+:is(a, button)[class*="bg-"][class*="-600"].text-white, :is(a, button)[class*="bg-"][class*="-500"].text-white,
+:is(a, button)[class*="bg-gradient-to-"].text-white { box-shadow: none; font-weight: 500; }
+/* dourado sempre com letra escura (branco em cima de âmbar não dá leitura) */
+:is(a, button):is([class*=" bg-amber-4"], [class*=" bg-amber-5"], [class^="bg-amber-5"], [class*="from-amber-5"], [class*=" bg-yellow-5"]).text-white { color: #1c1917; }

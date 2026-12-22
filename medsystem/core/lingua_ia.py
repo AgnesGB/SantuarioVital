@@ -6,10 +6,13 @@ em /lingua-antiga/api/ia, que cai aqui e fala com uma IA compatível com a API d
 (Gemini, Groq, OpenRouter...). A chave vem da Configuração salva no banco ou, se vazia,
 da variável de ambiente LINGUA_IA_CHAVE (settings.LINGUA_IA_CHAVE).
 """
+import ipaddress
 import json
 import re
+import socket
 import unicodedata
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -58,6 +61,29 @@ CONFIG_PADRAO = {
     "chave": "",
     "usar_documento": True,
 }
+
+
+def endereco(cfg: dict) -> str:
+    """Para onde o pedido vai. Provedor conhecido usa sempre o endereço oficial (a chave do servidor
+    nunca sai para um endereço digitado); em "outro" o endereço tem de ser https e público."""
+    oficial = (PROVEDORES.get(cfg.get("provedor")) or {}).get("url")
+    if oficial:
+        return oficial.rstrip("/")
+    url = (cfg.get("url") or "").strip().rstrip("/")
+    if getattr(settings, "DEBUG", False):
+        return url          # na sua máquina pode apontar para um modelo local
+    partes = urllib.parse.urlsplit(url)
+    if partes.scheme != "https" or not partes.hostname:
+        raise ErroIA("endereco", "O endereço do provedor precisa começar com https://.")
+    try:
+        ips = {info[4][0] for info in socket.getaddrinfo(partes.hostname, partes.port or 443)}
+    except OSError:
+        raise ErroIA("conexao", "Não achei esse endereço de provedor.")
+    for ip in ips:
+        alvo = ipaddress.ip_address(ip.split("%")[0])
+        if alvo.is_private or alvo.is_loopback or alvo.is_link_local or alvo.is_reserved or alvo.is_multicast:
+            raise ErroIA("endereco", "Esse endereço de provedor não é aceito.")
+    return url
 
 
 def chave_servidor() -> str:
@@ -228,10 +254,6 @@ def _post(url: str, corpo: dict, chave: str, timeout: int = 120) -> dict:
 
 
 def _erro_http(e: urllib.error.HTTPError) -> ErroIA:
-    try:
-        detalhe = e.read().decode("utf-8", "replace")[:400]
-    except Exception:
-        detalhe = ""
     if e.code in (401, 403):
         return ErroIA("chave", "A chave da API foi recusada. Confira a chave nas Configurações.")
     if e.code == 404:
@@ -240,7 +262,7 @@ def _erro_http(e: urllib.error.HTTPError) -> ErroIA:
         return ErroIA("grande", "O pedido ficou grande demais para o limite gratuito desse provedor. Tente um texto menor ou outro provedor.")
     if e.code == 429:
         return ErroIA("rate_limited", "Limite gratuito atingido por agora. Espere um pouco e tente de novo.")
-    return ErroIA("http", f"O provedor respondeu com erro {e.code}. {detalhe}")
+    return ErroIA("http", f"O provedor respondeu com erro {e.code}.")
 
 
 def extrair_json(texto: str):
@@ -265,7 +287,7 @@ def chamar_ia(prompt: str, cfg: dict | None = None, timeout: int = 120):
     if cfg.get("usar_documento", True):
         prompt = enriquecer_prompt(prompt)
 
-    url = cfg["url"].rstrip("/") + "/chat/completions"
+    url = endereco(cfg) + "/chat/completions"
     corpo = {
         "model": cfg["modelo"],
         "messages": [
@@ -307,7 +329,7 @@ def chamar_ia(prompt: str, cfg: dict | None = None, timeout: int = 120):
 
 
 def listar_modelos(cfg: dict) -> list[str]:
-    url = cfg["url"].rstrip("/") + "/models"
+    url = endereco(cfg) + "/models"
     req = urllib.request.Request(url, headers={"Authorization": f"Bearer {chave_de(cfg) or 'sem-chave'}"})
     try:
         with urllib.request.urlopen(req, timeout=20) as r:

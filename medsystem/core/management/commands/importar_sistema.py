@@ -48,8 +48,12 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument('--texto', help='Texto do PDF (pdftotext -enc UTF-8) para gerar o catálogo de novo.')
+        parser.add_argument('--se-vazio', action='store_true',
+                            help='Só carrega se o catálogo estiver vazio (é o que o servidor roda ao subir).')
 
-    def handle(self, *args, texto=None, **opts):
+    def handle(self, *args, texto=None, se_vazio=False, **opts):
+        if se_vazio and MagiaCatalogo.objects.exists():
+            return
         if texto:
             arq = Path(texto)
             if not arq.exists():

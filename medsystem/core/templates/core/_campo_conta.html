@@ -1,0 +1,7 @@
+{# Um campo das telas de conta: rótulo, campo com a classe .input, ajuda e erros. Uso: {% include 'core/_campo_conta.html' with campo=form.username %} #}
+<div>
+    <label class="label" for="{{ campo.id_for_label }}">{{ rotulo|default:campo.label }}</label>
+    {{ campo }}
+    {% if ajuda %}<p class="mt-1 text-xs text-muted">{{ ajuda }}</p>{% endif %}
+    {% for erro in campo.errors %}<p class="mt-1 text-xs text-red-600">{{ erro }}</p>{% endfor %}
+</div>

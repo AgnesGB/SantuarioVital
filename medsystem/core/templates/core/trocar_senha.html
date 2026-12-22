@@ -1,0 +1,17 @@
+{% extends 'core/base.html' %}
+{% block title %}Trocar senha{% endblock %}
+{% block content %}
+<div class="grid min-h-[70vh] place-items-center py-6">
+    <div class="panel w-full max-w-sm p-8">
+        <h1 class="text-2xl text-ink">Trocar senha</h1>
+        <p class="mb-6 mt-1 text-sm text-muted">Você continua conectado neste aparelho.</p>
+        <form method="post" class="space-y-4" novalidate>
+            {% csrf_token %}
+            {% include 'core/_campo_conta.html' with campo=form.old_password rotulo='Senha atual' %}
+            {% include 'core/_campo_conta.html' with campo=form.new_password1 rotulo='Senha nova' ajuda='Pelo menos 8 caracteres, sem ser só números.' %}
+            {% include 'core/_campo_conta.html' with campo=form.new_password2 rotulo='Repita a senha nova' %}
+            <button type="submit" class="btn btn-primary w-full">Salvar</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

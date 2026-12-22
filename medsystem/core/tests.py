@@ -324,12 +324,12 @@ class HomeTests(TestCase):
         self.client.force_login(comum)
         resp = self.client.get(reverse('home'))
         for url in ['acervo', 'mapa-list', 'besta-list', 'relatorio-list', 'doenca-list', 'anotacao-list']:
-            self.assertContains(resp, f'href="{reverse(url)}" class="inline-flex', msg_prefix=url)
-        self.assertNotContains(resp, 'Gerenciar Pacientes')
+            self.assertContains(resp, f'href="{reverse(url)}" class="cartao-area"', msg_prefix=url)
+        self.assertNotContains(resp, '<h2>Pacientes</h2>')
 
         medico = Usuario.objects.create_user(username='m', password='x', nickname='Med', tipo='MED')
         self.client.force_login(medico)
-        self.assertContains(self.client.get(reverse('home')), 'Gerenciar Pacientes')
+        self.assertContains(self.client.get(reverse('home')), '<h2>Pacientes</h2>')
 
 
 class OrdemAlfabeticaTests(TestCase):
@@ -592,3 +592,71 @@ class FichaTests(TestCase):
         # o leitor do PDF acha magia e habilidade num texto mínimo, e reclama de texto que não é o livro
         with self.assertRaises(ValueError):
             extrair('qualquer coisa')
+
+
+class SegurancaTests(TestCase):
+    def setUp(self):
+        from django.core.cache import cache
+        cache.clear()
+        self.adm = Usuario.objects.create_user(username='adm', password='Senha-Forte-1', nickname='Adm', tipo='ADM')
+        self.joao = Usuario.objects.create_user(username='joao', password='Senha-Forte-1', nickname='Joao', tipo='OUT')
+
+    def test_ninguem_troca_a_senha_dos_outros(self):
+        # a página antiga trocava a senha só com o nome de usuário
+        self.client.post(reverse('recuperar_senha'), {'username': 'adm', 'new_password': 'invadi'})
+        self.adm.refresh_from_db()
+        self.assertTrue(self.adm.check_password('Senha-Forte-1'))
+        # só administrador gera o link; o link troca a senha uma vez
+        gerar = reverse('link-senha', args=[self.joao.pk])
+        self.assertEqual(self.client.post(gerar).status_code, 302)
+        self.client.force_login(self.joao)
+        self.assertEqual(self.client.post(reverse('link-senha', args=[self.adm.pk])).status_code, 403)
+        self.client.force_login(self.adm)
+        link = self.client.post(gerar).context['link']
+        self.client.logout()
+        caminho = '/' + link.split('/', 3)[3]
+        r = self.client.get(caminho, follow=True)
+        self.assertEqual(r.status_code, 200)
+        r = self.client.post(r.redirect_chain[-1][0], {'new_password1': 'Outra-Senha-9', 'new_password2': 'Outra-Senha-9'})
+        self.assertRedirects(r, reverse('login'))
+        self.joao.refresh_from_db()
+        self.assertTrue(self.joao.check_password('Outra-Senha-9'))
+        self.assertNotContains(self.client.get(caminho, follow=True), 'Escolha a senha nova')     # link já usado
+
+    def test_login_trava_depois_de_muitos_erros(self):
+        from .views_conta import TENTATIVAS_LOGIN
+        for _ in range(TENTATIVAS_LOGIN):
+            self.client.post(reverse('login'), {'username': 'joao', 'password': 'errada'})
+        r = self.client.post(reverse('login'), {'username': 'joao', 'password': 'Senha-Forte-1'}, follow=True)
+        self.assertContains(r, 'Muitas tentativas')
+        self.assertNotIn('_auth_user_id', self.client.session)
+
+    def test_paginas_que_estavam_abertas(self):
+        for url in (reverse('bunker-list') if self._tem('bunker-list') else None, f'/media/fichas/x.pdf'):
+            if url:
+                self.assertEqual(self.client.get(url).status_code, 302, url)
+        self.assertNotIn('Joao', self.client.get(reverse('home')).content.decode())      # visitante não vê membros
+        self.client.force_login(self.joao)
+        self.assertEqual(self.client.get('/media/../manage.py').status_code, 404)
+        self.assertEqual(self.client.get('/media/nao-existe.png').status_code, 404)
+
+    def _tem(self, nome):
+        from django.urls import NoReverseMatch
+        try:
+            reverse(nome)
+            return True
+        except NoReverseMatch:
+            return False
+
+    def test_convite_e_arquivo_da_ficha(self):
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        dados = {'username': 'novo', 'nickname': 'Novo', 'password1': 'Senha-Forte-1', 'password2': 'Senha-Forte-1'}
+        with self.settings(CODIGO_CONVITE='abre-te'):
+            self.client.post(reverse('registrar'), dados)
+            self.assertFalse(Usuario.objects.filter(username='novo').exists())
+            self.client.post(reverse('registrar'), {**dados, 'convite': 'abre-te'})
+            self.assertTrue(Usuario.objects.filter(username='novo').exists())
+        self.client.force_login(self.joao)
+        base = {'nivel': '0', 'forca': '0', 'destreza': '0', 'constituicao': '0', 'inteligencia': '0', 'sabedoria': '0', 'carisma': '0'}
+        r = self.client.post(reverse('editar-ficha'), {**base, 'arquivo': SimpleUploadedFile('x.html', b'<script>1</script>')})
+        self.assertContains(r, 'PDF ou imagem')

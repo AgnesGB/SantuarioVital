@@ -1,0 +1,12 @@
+{
+  "name": "santuario-estilo",
+  "private": true,
+  "description": "Gera o CSS do site (medsystem/core/static/core/site.css). Só é preciso rodar ao mudar classes nos templates.",
+  "scripts": {
+    "css": "tailwindcss -c tailwind.config.cjs -i entrada.css -o ../medsystem/core/static/core/site.css --minify",
+    "css:vigia": "tailwindcss -c tailwind.config.cjs -i entrada.css -o ../medsystem/core/static/core/site.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

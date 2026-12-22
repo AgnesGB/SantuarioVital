@@ -9,3 +9,9 @@ staticfiles/
 # Cache do Python
 __pycache__/
 *.pyc
+
+# Uploads (ficam no servidor, não no git)
+medsystem/media/
+
+# Ferramentas do estilo
+node_modules/

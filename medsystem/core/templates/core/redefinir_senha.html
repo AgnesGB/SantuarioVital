@@ -1,0 +1,22 @@
+{% extends 'core/base.html' %}
+{% block title %}Senha nova{% endblock %}
+{% block content %}
+<div class="grid min-h-[70vh] place-items-center py-6">
+    <div class="panel w-full max-w-sm p-8">
+        {% if validlink %}
+        <h1 class="text-2xl text-ink">Escolha a senha nova</h1>
+        <p class="mb-6 mt-1 text-sm text-muted">Pelo menos 8 caracteres, sem ser só números.</p>
+        <form method="post" class="space-y-4" novalidate>
+            {% csrf_token %}
+            {% include 'core/_campo_conta.html' with campo=form.new_password1 rotulo='Senha nova' %}
+            {% include 'core/_campo_conta.html' with campo=form.new_password2 rotulo='Repita a senha' %}
+            <button type="submit" class="btn btn-primary w-full">Salvar senha</button>
+        </form>
+        {% else %}
+        <h1 class="text-2xl text-ink">Link vencido</h1>
+        <p class="mt-3 text-sm text-ink-2">Este link já foi usado ou passou de 1 dia. Peça outro a um administrador.</p>
+        <a href="{% url 'login' %}" class="btn btn-outline mt-6 w-full">Voltar para entrar</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

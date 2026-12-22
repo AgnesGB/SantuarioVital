@@ -10,6 +10,7 @@ As magias do catálogo são de todos; a que alguém escreve à mão fica só na 
 """
 import json
 import re
+from pathlib import Path
 
 from django import forms
 from django.contrib import messages
@@ -26,6 +27,7 @@ CAMPOS_MAGIA = ['nome', 'afinidade', 'circulo', 'custo', 'tipo', 'execucao', 'al
                 'descricao', 'aprimoramentos']
 CAMPOS_LONGOS = ('descricao', 'aprimoramentos')
 LIMITE_MAGIAS = 300
+ARQUIVOS_FICHA = {'.pdf', '.png', '.jpg', '.jpeg', '.webp'}
 ABAS_HABILIDADES = [('hab_atributo', 'Atributo', 'fa-dumbbell'), ('hab_classe', 'Classe', 'fa-shield-halved'),
                     ('hab_subclasse', 'Especialização', 'fa-star'), ('hab_raca', 'Raça', 'fa-dna'),
                     ('hab_origem', 'Origem', 'fa-map-location-dot'), ('habilidades', 'Outras', 'fa-ellipsis')]
@@ -88,6 +90,15 @@ class FichaForm(forms.ModelForm):
             self.fields[campo].widget.attrs.update({'min': -1, 'max': 6})
         if not self.is_bound:
             self.initial['lista_magias'] = json.dumps(self.instance.lista_magias or [], ensure_ascii=False)
+
+    def clean_arquivo(self):
+        arquivo = self.cleaned_data.get('arquivo')
+        if arquivo and hasattr(arquivo, 'size'):           # só confere arquivo novo
+            if Path(arquivo.name).suffix.lower() not in ARQUIVOS_FICHA:
+                raise forms.ValidationError('O arquivo da ficha precisa ser PDF ou imagem (png, jpg, webp).')
+            if arquivo.size > 10 * 1024 * 1024:
+                raise forms.ValidationError('O arquivo da ficha pode ter até 10 MB.')
+        return arquivo
 
     def clean_lista_magias(self):
         return limpar_magias(self.cleaned_data.get('lista_magias'))

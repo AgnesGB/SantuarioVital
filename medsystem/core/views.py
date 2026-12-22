@@ -4,29 +4,17 @@ from django.db import transaction
 from django.db.models import Q
 from django.http import JsonResponse
 from .models import Doenca, RelatorioExpedicao, Usuario, Besta, Cidade, Paciente, RegistroMedico, Diagnostico, AnotacaoPessoal, Raca, Ingrediente, Remedio, RemedioIngrediente
-from .forms import UsuarioCreationForm, DoencaForm, BestaForm, PacienteForm, RegistroMedicoForm, CidadeForm, DiagnosticoForm, AnotacaoPessoalForm, RacaForm, IngredienteForm, RemedioForm, RemedioIngredienteFormSet, UsuarioAdminForm
+from .forms import DoencaForm, BestaForm, PacienteForm, RegistroMedicoForm, CidadeForm, DiagnosticoForm, AnotacaoPessoalForm, RacaForm, IngredienteForm, RemedioForm, RemedioIngredienteFormSet, UsuarioAdminForm
 from django.contrib import messages
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.decorators import login_required
-from django.contrib.auth import login, update_session_auth_hash
+from django.contrib.auth import update_session_auth_hash
 from .mixins import MedicoRequiredMixin, AdminRequiredMixin
 from .imagens import ImagensMixin, salvar_imagens
 from django.views.decorators.http import require_POST
 from django.utils import timezone
 from datetime import datetime
-from django.contrib.auth import get_user_model
-
-def registrar(request):
-    if request.method == 'POST':
-        form = UsuarioCreationForm(request.POST)
-        if form.is_valid():
-            user = form.save()
-            login(request, user)
-            return redirect('home')
-    else:
-        form = UsuarioCreationForm()
-    return render(request, 'core/registrar.html', {'form': form})
 
 @login_required
 @require_POST
@@ -55,8 +43,9 @@ class HomeView(TemplateView):
     
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['usuarios'] = Usuario.objects.select_related('cidade').order_by('nickname')
-        context['tipos_usuario'] = Usuario.TIPO_CHOICES
+        if self.request.user.is_authenticated:          # visitante não recebe a lista de membros
+            context['usuarios'] = Usuario.objects.select_related('cidade').order_by('nickname')
+            context['tipos_usuario'] = Usuario.TIPO_CHOICES
         return context
 
 
@@ -140,17 +129,20 @@ class UsuarioDeleteView(AdminRequiredMixin, DeleteView):
         messages.success(self.request, f'Usuário {antigo.nickname} excluído. O conteúdo dele agora é seu.')
         return resposta
 
-class BunkerDetailView(DetailView):
+class BunkerDetailView(LoginRequiredMixin, DetailView):
     model = Cidade
     template_name = 'core/bunker_detail.html'
     
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['membros'] = Usuario.objects.filter(cidade=self.object)
-        context['pacientes'] = Paciente.objects.filter(cidade=self.object).only('nome', 'idade', 'nome_ordenacao')
+        # pacientes são assunto de médico
+        medico = self.request.user.tipo in ('MED', 'ADM')
+        context['pacientes'] = (Paciente.objects.filter(cidade=self.object).only('nome', 'idade', 'nome_ordenacao')
+                                if medico else Paciente.objects.none())
         return context
 
-class BunkertListView(ListView):
+class BunkertListView(LoginRequiredMixin, ListView):
     model = Cidade
     template_name = 'core/bunker_list.html'
     context_object_name = 'bunkers'
@@ -233,7 +225,7 @@ class RegistroMedicoCreateView(MedicoRequiredMixin, CreateView):
         initial = super().get_initial()
         paciente_id = self.request.GET.get('paciente_id')
         if paciente_id:
-            initial['paciente'] = Paciente.objects.get(pk=paciente_id)
+            initial['paciente'] = Paciente.objects.filter(pk=paciente_id if str(paciente_id).isdigit() else None).first()
         return initial
     
     def form_valid(self, form):
@@ -327,6 +319,8 @@ class BestaUpdateView(ImagensMixin, LoginRequiredMixin, UpdateView):
     template_name = 'core/besta_form.html'
 
     def dispatch(self, request, *args, **kwargs):
+        if not request.user.is_authenticated:
+            return self.handle_no_permission()
         obj = self.get_object()
         # Verifica se o usuário é admin
         if request.user.tipo != 'ADM':
@@ -353,6 +347,8 @@ class BestaDeleteView(LoginRequiredMixin, DeleteView):
     success_url = reverse_lazy('besta-list')
 
     def dispatch(self, request, *args, **kwargs):
+        if not request.user.is_authenticated:
+            return self.handle_no_permission()
         obj = self.get_object()
         # Verifica se o usuário é admin
         if request.user.tipo != 'ADM':
@@ -453,7 +449,7 @@ class DiagnosticoDeleteView(MedicoRequiredMixin, DeleteView):
         paciente_id = self.object.paciente.pk
         return reverse('paciente-detail', kwargs={'pk': paciente_id})
 
-class DiagnosticoDetailView(LoginRequiredMixin, DetailView):
+class DiagnosticoDetailView(MedicoRequiredMixin, DetailView):
     model = Diagnostico
     template_name = 'core/diagnostico_detail.html'
     context_object_name = 'diagnostico'
@@ -481,7 +477,7 @@ class PacienteCreateView(MedicoRequiredMixin, CreateView):
             messages.success(self.request, 'Salvo com sucesso!')
             return redirect('paciente-list')
         except Exception as e:
-            messages.error(self.request, f'ERRO GRAVE: {str(e)}')
+            messages.error(self.request, 'Não deu para salvar o paciente. Confira os campos e tente de novo.')
             return self.form_invalid(form)
 
 class PacienteUpdateView(MedicoRequiredMixin, UpdateView):
@@ -617,6 +613,8 @@ class RelatorioExpedicaoUpdateView(ImagensMixin, LoginRequiredMixin, UpdateView)
     success_url = reverse_lazy('relatorio-list')
     
     def dispatch(self, request, *args, **kwargs):
+        if not request.user.is_authenticated:
+            return self.handle_no_permission()
         obj = self.get_object()
         # Verifica se o usuário é o autor ou admin
         if obj.autor != request.user and request.user.tipo != 'ADM':
@@ -634,6 +632,8 @@ class RelatorioExpedicaoDeleteView(LoginRequiredMixin, DeleteView):
     success_url = reverse_lazy('relatorio-list')
     
     def dispatch(self, request, *args, **kwargs):
+        if not request.user.is_authenticated:
+            return self.handle_no_permission()
         obj = self.get_object()
         # Verifica se o usuário é o autor ou admin
         if obj.autor != request.user and request.user.tipo != 'ADM':
@@ -729,23 +729,6 @@ class AnotacaoDeleteView(LoginRequiredMixin, DeleteView):
     def delete(self, request, *args, **kwargs):
         messages.success(request, 'Anotação excluída com sucesso!')
         return super().delete(request, *args, **kwargs)
-
-def recuperar_senha(request):
-    if request.method == 'POST':
-        username = request.POST.get('username')
-        new_password = request.POST.get('new_password')
-        
-        User = get_user_model()
-        try:
-            user = User.objects.get(username=username)
-            user.set_password(new_password)
-            user.save()
-            messages.success(request, "Senha alterada com sucesso!")
-            return redirect('login')
-        except User.DoesNotExist:
-            messages.error(request, "Usuário não encontrado!")
-    
-    return render(request, 'core/recuperar_senha.html')
 
 
 # Views para Raça

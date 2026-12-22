@@ -1,0 +1,26 @@
+# Blueprint do Render: um serviço web com disco (o banco SQLite e os uploads moram no disco).
+# Passo a passo em DEPLOY_RENDER.md.
+services:
+  - type: web
+    name: santuario-edda
+    runtime: python
+    plan: starter
+    region: virginia
+    buildCommand: bash build.sh
+    startCommand: bash start.sh
+    healthCheckPath: /login/
+    disk:
+      name: dados
+      mountPath: /var/dados
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.3
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DADOS_DIR
+        value: /var/dados
+      - key: CODIGO_CONVITE
+        sync: false
+      - key: LINGUA_IA_CHAVE
+        sync: false

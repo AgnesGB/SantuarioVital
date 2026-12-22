@@ -80,6 +80,8 @@ class UsuarioCreationForm(UserCreationForm):
         self.fields['nickname'].widget.attrs.update({'class': 'input'})
         self.fields['password1'].widget.attrs.update({'class': 'input'})
         self.fields['password2'].widget.attrs.update({'class': 'input'})
+        self.fields['cidade'].widget.attrs.update({'class': 'input'})
+        self.fields['username'].widget.attrs.update({'autocapitalize': 'none'})
 
 class RelatorioExpedicaoForm(forms.ModelForm):
     class Meta:

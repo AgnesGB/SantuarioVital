@@ -8,25 +8,26 @@ from .views import (
     DiagnosticoCreateView, DiagnosticoUpdateView, DiagnosticoDeleteView,
     DoencaUpdateView, BestaCreateView, BestaDetailView, BestaListView, 
     BestaUpdateView, AdicionarDiagnosticoView, HomeView, RelatorioExpedicaoCreateView,
-    RelatorioExpedicaoListView, registrar, RelatorioExpedicaoDeleteView, 
+    RelatorioExpedicaoListView, RelatorioExpedicaoDeleteView, 
     RelatorioExpedicaoDetailView, RelatorioExpedicao, RelatorioExpedicaoUpdateView, BestaDeleteView,
-    AnotacaoListView, AnotacaoCreateView, AnotacaoDetailView, AnotacaoUpdateView, AnotacaoDeleteView, recuperar_senha, DiagnosticoDetailView,
+    AnotacaoListView, AnotacaoCreateView, AnotacaoDetailView, AnotacaoUpdateView, AnotacaoDeleteView, DiagnosticoDetailView,
     RacaListView, RacaDetailView, RacaCreateView, RacaUpdateView, RacaDeleteView,
     IngredienteListView, IngredienteDetailView, IngredienteCreateView, IngredienteUpdateView, IngredienteDeleteView,
     RemedioListView, RemedioDetailView, RemedioCreateView, RemedioUpdateView, RemedioDeleteView, alterar_tipo_usuario,
     UsuarioUpdateView, UsuarioDeleteView
 )
-from . import views_acervo, views_ficha, views_grimorio, views_lingua
-from django.contrib.auth import views as auth_views
-from django.conf import settings
-from django.conf.urls.static import static
+from . import views_acervo, views_conta, views_ficha, views_grimorio, views_lingua
 
 urlpatterns = [
     path('', HomeView.as_view(), name='home'),
-    path('registrar/', registrar, name='registrar'),
-    path('login/', auth_views.LoginView.as_view(template_name='core/login.html'), name='login'),
+    path('registrar/', views_conta.registrar, name='registrar'),
+    path('login/', views_conta.EntrarView.as_view(), name='login'),
     path('logout/', LogoutView.as_view(next_page='home'), name='logout'),
-    path('recuperar-senha/', recuperar_senha, name='recuperar_senha'),
+    path('recuperar-senha/', views_conta.esqueci_senha, name='recuperar_senha'),
+    path('trocar-senha/', views_conta.TrocarSenhaView.as_view(), name='trocar-senha'),
+    path('redefinir-senha/<uidb64>/<token>/', views_conta.RedefinirSenhaView.as_view(), name='redefinir-senha'),
+    path('usuario/<int:usuario_id>/link-senha/', views_conta.gerar_link_senha, name='link-senha'),
+    path('media/<path:caminho>', views_conta.arquivo_enviado, name='arquivo-enviado'),
     path('usuario/<int:usuario_id>/alterar-tipo/', alterar_tipo_usuario, name='alterar-tipo-usuario'),
     path('usuario/<int:pk>/editar/', UsuarioUpdateView.as_view(), name='usuario-update'),
     path('usuario/<int:pk>/excluir/', UsuarioDeleteView.as_view(), name='usuario-delete'),
@@ -153,4 +154,4 @@ urlpatterns = [
     path('ficha/catalogo/', views_ficha.catalogo, name='ficha-catalogo'),
     path('ficha/<int:usuario_id>/', views_ficha.ver_ficha, name='ver-ficha'),
 
-] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+]
