@@ -15,3 +15,6 @@ medsystem/media/
 
 # Ferramentas do estilo
 node_modules/
+
+# Chave secreta criada no servidor
+.chave_secreta

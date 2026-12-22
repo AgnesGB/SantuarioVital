@@ -3,8 +3,8 @@
 O site sai do PythonAnywhere e vai para o Render. O projeto já está pronto para isso: `render.yaml`,
 `build.sh`, `start.sh` e `requirements.txt` ficam na raiz do repositório.
 
-**Antes de tudo:** esta versão não sobe sem a variável `SECRET_KEY`. Não dê `git pull` no PythonAnywhere
-com ela, senão o site de lá para. O PythonAnywhere fica como está até o Render funcionar.
+**O site hoje fica no PythonAnywhere** (veja `DEPLOY_PYTHONANYWHERE.md`). Este arquivo fica guardado para
+o dia em que valer a pena migrar.
 
 ## Quanto custa
 
