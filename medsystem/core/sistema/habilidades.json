@@ -1,0 +1,1444 @@
+[
+ {
+  "categoria": "raca",
+  "alvo": "Alvanis",
+  "nivel": null,
+  "texto": "Deslocamento: Terra: 6 blocos · Vôo: 12 blocos · Nado: 4 blocos\nPonto de Vida Base: 10.\nSalvaguarda: Destreza ou Carisma.\nTravessuras. Como uma Ação Padrão você consegue criar e modelar ilusões simples, alvos das ilusões podem fazer um Salvaguarda de Sabedoria (DT 16) para não cair nelas.",
+  "ordem": 0
+ },
+ {
+  "categoria": "raca",
+  "alvo": "Elfos",
+  "nivel": null,
+  "texto": "Deslocamento: Terra: 9 blocos · Vôo: 0 blocos · Nado: 6 blocos\nPonto de Vida Base: 15.\nSalvaguarda: Sabedoria ou Inteligência.\nOlhos e Ouvidos. Você tem vantagem em Testes de Percepção (Audição) e não sofre penalidade por estar em ambientes de pouca ou nenhuma iluminação.",
+  "ordem": 1
+ },
+ {
+  "categoria": "raca",
+  "alvo": "Humanos",
+  "nivel": null,
+  "texto": "Deslocamento: Terra: 9 blocos · Vôo: 0 blocos · Nado: 6 blocos\nPonto de Vida Base: 15.\nSalvaguarda: Escolha uma qualquer.\nAdaptabilidade. Você recebe 2 pontos de atributo adicionais para distribuir como quiser, respeitando o limite de 5 pontos por atributo.",
+  "ordem": 2
+ },
+ {
+  "categoria": "raca",
+  "alvo": "Hydraliths",
+  "nivel": null,
+  "texto": "Deslocamento: Terra: 6 blocos · Vôo: 0 blocos · Nado: 18 blocos\nPonto de Vida Base: 18.\nSalvaguarda: Força ou Constituição.\nBrânquias Retráteis. Você consegue respirar normalmente tanto dentro quanto fora d’água.\nOssos Flexíveis. Você tem ossos extremamente fortes e flexíveis, consegue usar “Disparar” como uma ação livre debaixo d’água e, passivamente, possui Redução de Dano 2 contra danos físicos.",
+  "ordem": 3
+ },
+ {
+  "categoria": "raca",
+  "alvo": "Marphyjas",
+  "nivel": null,
+  "texto": "Deslocamento: Terra: 9 blocos · Vôo: 12 blocos · Nado: 4 blocos\nPonto de Vida Base: 12.\nSalvaguarda: Força ou Destreza.\nCorpo de Guerreiro, Ossos de Pássaro. Você recebe +2 em jogadas de ataque corpo-a-corpo mas, em contrapartida, todo dano que você recebe é aumentado em +3.",
+  "ordem": 4
+ },
+ {
+  "categoria": "raca",
+  "alvo": "Menulis",
+  "nivel": null,
+  "texto": "Deslocamento: Terra: 9 blocos · Vôo: 0 blocos · Nado: 12 blocos\nPonto de Vida Base: 30.\nSalvaguarda: Constituição ou Sabedoria.\nCoceirinha. Você consegue fazer um tipo especial de Teste de Percepção (Essência), que é feito com vantagem.",
+  "ordem": 5
+ },
+ {
+  "categoria": "raca",
+  "alvo": "Sátiros",
+  "nivel": null,
+  "texto": "Deslocamento: Terra: 12 blocos · Vôo: 0 blocos · Nado: 6 blocos\nPonto de Vida Base: 25.\nSalvaguarda: Constituição ou Destreza.\nPernas Fortes. Você consegue pular verticalmente um valor igual ao seu deslocamento e ignora terrenos difíceis em escaladas, além disso seus passos ágeis lhe concedem +1 na Classe de Armadura.",
+  "ordem": 6
+ },
+ {
+  "categoria": "raca",
+  "alvo": "Yvaris",
+  "nivel": null,
+  "texto": "Deslocamento: Terra: ? blocos · Vôo: ? blocos · Nado: ? blocos\nPonto de Vida Base: 10 à 30.\nSalvaguarda: Inteligência ou Carisma.\nBiologia Diversificada. Seus deslocamentos, pontos de vida base e características únicas variam de acordo com a espécie, diga no seu ticket de qual espécie você deriva e um ADM mandará seus deslocamentos e habilidades.",
+  "ordem": 7
+ },
+ {
+  "categoria": "raca",
+  "alvo": "Centauros",
+  "nivel": null,
+  "texto": "Deslocamento: Terra: 18 blocos · Vôo: 0 blocos · Nado: 6 blocos\nPonto de Vida Base: 20.\nSalvaguarda: Destreza ou Inteligência.\nPorte Equino. Por conta de seu porte físico, você se torna capaz de carregar uma segunda mochila com você ou uma pessoa nas costas. Tendo que escolher entre eles",
+  "ordem": 8
+ },
+ {
+  "categoria": "raca",
+  "alvo": "Drakhar",
+  "nivel": null,
+  "texto": "Deslocamento: Terra: 9 blocos · Vôo: 9 blocos · Nado: 4 blocos\nPonto de Vida Base: 25.\nSalvaguarda: Força ou Constituição.\nFúria dos Draconatos. Quando um Drakhar estiver sangrando ou com metade da vida, ele tem +3 de dano em suas jogadas de ataque\nComunicação Dracônica. Drakhar consegue se comunicar com Dragões através de um tipo de linguagem sonora que faz os dragões entenderem seus comunicados, mas de uma forma bem simples, como uma criança entenderia.",
+  "ordem": 9
+ },
+ {
+  "categoria": "raca",
+  "alvo": "Faiye",
+  "nivel": null,
+  "texto": "Deslocamento: Terra: 6 blocos · Vôo: 12 blocos · Nado: 4 blocos\nPonto de Vida Base: 10.\nSalvaguarda: Destreza ou Sabedoria.\nBrilhe, pequena estrela. As Faiyes são capazes de, utilizando uma ação de movimento, criar pequenos efeitos de luz que são capazes de deixar um alvo brilhando ou até mesmo acender uma fogueira.",
+  "ordem": 10
+ },
+ {
+  "categoria": "raca",
+  "alvo": "Keraphym",
+  "nivel": null,
+  "texto": "Deslocamento: Terra: 9 blocos · Vôo: 15 blocos · Nado: 4 blocos\nPonto de Vida Base: 15.\nSalvaguarda: Força ou Destreza.\nGuerreiros Alados. Você recebe +2 de dano em suas jogadas de ataque corpo a corpo, em contrapartida recebe +3 de dano nos ataques que receber\nGolpe de Rasante. Ao usar metade do seu deslocamento de voo você é capaz de dar um golpe de rasante junto de seu ataque padrão, adicionando 1d6 de dano em suas jogadas de ataque corpo a corpo contando que tenham usado o rasante.",
+  "ordem": 11
+ },
+ {
+  "categoria": "raca",
+  "alvo": "Halfling",
+  "nivel": null,
+  "texto": "Deslocamento: Terra: 9 blocos · Vôo: 0 blocos · Nado: 4 blocos\nPonto de Vida Base: 12.\nSalvaguarda: Destreza ou Sabedoria.\nPequenos Sortudos. Os Halfling são conhecidos por ter uma sorte acima do normal, por isso, quando falhar em uma Salvaguarda ou um teste de Perícia, pode rerolar o dado para tentar obter sucesso. Pode usar uma vez por dia\nOs Melhores em se Adaptar. Como de conhecimento, os Halfling são ótimos em se adaptar e por isso seus corpos se moldaram para mudar no ambiente que estão por isso, escolha um desses:\n➤ Florestas - Os Halflings das Florestas, possuem pele esverdeada ou ciano, acostumados com os climas da floresta, Você recebe +2 em testes de Furtividade e Sobrevivência realizados em ambientes naturais.\n➤ Montanhas Gélidas - Os Halflings das Montanhas Gélidas, possuem pele azulada ou arroxeada, acostumados a viver em climas gélidos. Você possui vantagem em Salvaguardas contra frio, hipotermia e efeitos climáticos relacionados ao gelo ou à neve.\n➤ Cavernas - Os Halflings das Cavernas possuem a pele avermelhada ou meio amarelada, você consegue enxergar melhor em ambientes escuros e recebe +2 em testes de Percepção dentro de cavernas, túneis ou estruturas subterrâneas.\n➤ Desertos - Os Halflings dos Desertos possuem a pele acobreada e alaranjada, sendo grandes sobreviventes ao calor escaldante. Você possui vantagens em Salvaguarda contra Queimaduras, climas intensos, sede e exaustão",
+  "ordem": 12
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Cavaleiro",
+  "nivel": null,
+  "texto": "Treinados para defender e ser a vanguarda do reino, vanguarda daqueles que precisam ser salvos e de sua ajuda. Aqueles que estarão nas frentes de batalhas, preparados para enfrentar combates que desafiam sua vida a todo momento.\nSalvaguarda: Força ou Constituição\nPontos de Vida Adicionais\nNível\n0 1 2 3 4 5\nValor de Pontos de Vida +10 +20 +40 +60 +80 +100\nLembrando que esses valores não se somam, o bônus é substituído sempre que você sobe de nível.",
+  "ordem": 13
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Cavaleiro",
+  "nivel": 0,
+  "texto": "➤ Você é proficiente em todos os tipos de armas corpo-a-corpo;\n➤ Você é proficiente em todos os tipos de armaduras;\n➤ Seu modificador de acerto para ataques corpo-a-corpo e manobras segue o seguinte cálculo: Atributo-Chave + Proficiência; sendo que, independente do resultado, o valor mínimo do seu modificador de acerto é de +5;\n➤ Desviar: Ao ser alvo de uma jogada de ataque, você pode tentar desviar dela, evitando todo o dano. O cálculo da sua CA desviando é de 10 + Destreza + Proficiência;\n➤ Versatilidade de Combate: Você treinou com vários tipos de armas e maneja suficientemente bem todas elas. Você pode anunciar a ativação dessa habilidade como uma Ação Livre e trocar sua arma durante o combate para uma que seja mais efetiva, por exemplo: “você está enfrentando um inimigo pequeno que se move rápido, ao invés de usar uma arma pesada, opta por trocar por uma arma mais leve e ágil, como uma espada curta, para tentar acertá-lo mais fácil”.\nO Mestre avalia seu argumento e te fornece um bônus cabível, podendo ir de +2 de acerto e-ou dano até Vantagem (role dois dados e pegue o maior) em ataques e-ou manobras até que a situação passe.",
+  "ordem": 14
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Cavaleiro",
+  "nivel": 1,
+  "texto": "➤ Você se torna capaz de utilizar uma Armadura Pesada;\n➤ Coreografia de Combate: Você é capaz de realizar uma sequência de ações, porém, elas são mais suscetíveis à falha. Você pode optar por realizar duas ações como parte da mesma Ação Padrão, levando em conta as seguintes regras:\n   • Caso você queira realizar dois Ataques, você faz um único teste de acerto que será considerado para os dois, porém, ele é feito com desvantagem (role dois dados e pegue o menor);\n   • Caso você queira realizar um Ataque e uma outra ação, faça o ataque com desvantagem, caso o ataque acerte, execute a outra ação normalmente;\n   • Caso você queira fazer uma outra ação antes do Ataque, você deve fazer o teste exigido pela ação com desvantagem e o ataque também com desvantagem, caso a ação não exija nenhum teste, o mestre define uma Perícia ou Salvaguarda cabível (DT 15 ou mais) que é feito com desvantagem, assim como o ataque. Caso o teste falhe, você perderá sua Ação Padrão nesse turno;\n   • Caso você queira realizar duas ações que não sejam um Ataque, siga a mesma regra de cima, porém ao menos uma delas deve ser minimamente ofensiva, como Agarrar ou Derrubar;\n   • Você não pode conjurar mais de uma magia usando essa habilidade.\n➤ Absorver: Ao ser alvo de uma jogada de ataque, você pode tentar absorver ela, recebendo uma parte do dano. O cálculo da sua Classe de Armadura absorvendo é de 8 + Constituição + Proficiência. Caso o ataque seja maior ou igual a sua CA, você reduz ele em 5 pontos de dano (exceto de Essência) e se for menor, reduz ele pela metade;\n➤ Aparar: Ao ser alvo de uma jogada de ataque, você pode tentar aparar ela, não recebendo dano e abrindo uma brecha na guarda do oponente. O cálculo da sua Classe de Armadura aparando é de 8 + Força ou Destreza + Proficiência. Caso o ataque seja menor que a sua CA, você pode escolher entre deixar a criatura Desprevenida ao próximo ataque que ela receber ou realizar um Ataque que causa metade do dano (este ataque não pode ser alvo de efeitos que realizar um ataque contra ele).",
+  "ordem": 15
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Cavaleiro",
+  "nivel": 2,
+  "texto": "➤ Cavalaria: Como um cavaleiro, você pode optar por lutar em uma montaria, seja ela um cavalo, um centauro, ou outra opção viável. Você recebe vantagem em suas jogadas de ataque enquanto estiver montado. Exemplos de animais como Burro e Cavalo estão no Capítulo 8.\n   • Montaria de Combate › Vida: Vida do Animal + Pontos de Vida Adicionais do Cavaleiro › Deslocamento: Deslocamento do Cavaleiro + 5 › Classe de Armadura: 16",
+  "ordem": 16
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Cavaleiro",
+  "nivel": 3,
+  "texto": "➤ Perito: Você pode se tornar proficiente em uma perícia adicional e pode escolher duas perícias que já é proficiente para deixar de ser, se tornando proficiente em outras duas no lugar;\n➤ Ataque Múltiplo: Você pode realizar dois ataques corpo-a-corpo como parte da mesma ação de Atacar;",
+  "ordem": 17
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Cavaleiro",
+  "nivel": 4,
+  "texto": "➤ Habilidade Assinatura: Você cria uma habilidade única para a sua Classe ou Subclasse com a aprovação do Mestre.",
+  "ordem": 18
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Cavaleiro",
+  "nivel": 5,
+  "texto": "Em Desenvolvimento\nVocê pode optar por mudar seu estilo de combate, mantendo a ideia principal de ser alguém da linha-de-frente e que faz ataques corpo-a-corpo, mas opta por fazer isso de uma forma diferente, o que chamamos de sub-classes.\nAo escolher uma das sub-classes, suas habilidades sofrerão as alterações descritas no texto dela e você deverá considerar as alterações feitas pela subclasse.",
+  "ordem": 19
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Artista Marcial",
+  "nivel": null,
+  "texto": "Você dedicou-se às artes marciais, usando golpes rápidos e as armas pregadas pela doutrina do seu estilo de luta.\n➤ Você não é mais proficiente com Armaduras Pesadas;\n➤ Você só tem proficiência com Armas Marciais;\n➤ Você não pode mais usar a habilidade “Versatilidade de Combate”.",
+  "ordem": 20
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Artista Marcial",
+  "nivel": 1,
+  "texto": "➤ [⇄] Coreografia de Combate Melhorada: Você não tem mais desvantagem ao utilizar essa habilidade, porém nenhuma de suas ações podem ser usadas para conjurar uma magia.",
+  "ordem": 21
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Artista Marcial",
+  "nivel": 2,
+  "texto": "Em Desenvolvimento",
+  "ordem": 22
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Artista Marcial",
+  "nivel": 3,
+  "texto": "Em Desenvolvimento",
+  "ordem": 23
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Empunhadura Dupla",
+  "nivel": null,
+  "texto": "Você se especializou em um estilo de luta na qual se utiliza duas armas, sendo um grande lutador utilizando-as.\n➤ Você não é mais proficiente com Armaduras Pesadas;\n➤ Você deve escolher uma única arma para ser proficiente;\n➤ Você não pode mais usar a habilidade “Versatilidade de Combate”;\n➤ Sua ação Usar Consumível se torna uma Ação Padrão ao invés de Ação de Movimento enquanto estiver empunhando duas armas.",
+  "ordem": 24
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Empunhadura Dupla",
+  "nivel": 1,
+  "texto": "➤ [+] Ataques Sucessivos: Enquanto estiver empunhando duas armas iguais, você recebe +1 dado de dano igual ao da arma, esse dado é multiplicado em caso de crítico.\n➤ [+] Aparar (Reação): Enquanto estiver empunhando duas armas iguais, quando for alvo de uma jogada de ataque você pode usar sua Reação (antes de saber o resultado do ataque) para aumentar em +2 a sua CA.",
+  "ordem": 25
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Empunhadura Dupla",
+  "nivel": 2,
+  "texto": "Em Desenvolvimento",
+  "ordem": 26
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Empunhadura Dupla",
+  "nivel": 3,
+  "texto": "Em Desenvolvimento",
+  "ordem": 27
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Escudeiro",
+  "nivel": null,
+  "texto": "Você treinou, se dedicou a utilização de escudos, se tornando um escudeiro de alguém ou para várias pessoas.\n➤ Você não tem proficiência com nenhuma arma, apenas com o Escudo Colossal;\n➤ Você não pode mais usar a habilidade “Versatilidade de Combate”;\n➤ Enquanto estiver empunhando o Escudo Colossal, seu deslocamento é reduzido pela metade.",
+  "ordem": 28
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Escudeiro",
+  "nivel": 1,
+  "texto": "➤ [+] Escudo Colossal: Você treinou para segurar um grande escudo feito sob medida que consegue proteger tanto você quanto aliados em um cone de 3m para trás. Você pode guardar a sua Ação Padrão e ganhar uma Reação Extra que só pode ser usada para Se Jogar na Frente com o escudo, você recebe o dano mas o escudo serve para bloquear seus aliados.\nEscudo Colossal\nTipo: Pesada, Duas Mãos\nDano: 1d12 (Contundente)\nRequisito: Guerreiro (Escudeiro)\nDiferente dos escudos normais, esse escudo não se quebra por tomar ataque, sendo considerado uma peça de armadura por via de sistema.\nO escudo tem 50 de “vida” e quando a “vida” dele zera, você deve reerguê-lo no seu próximo turno ou não poderá usá-lo. Reerguer o escudo é uma Ação Padrão.",
+  "ordem": 29
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Escudeiro",
+  "nivel": 2,
+  "texto": "Em Desenvolvimento",
+  "ordem": 30
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Escudeiro",
+  "nivel": 3,
+  "texto": "Em Desenvolvimento",
+  "ordem": 31
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Berserker",
+  "nivel": null,
+  "texto": "Seu estilo de luta é único, você ignora os danos, você só pensa em continuar lutando, você precisa continuar lutando, avançando.\n➤ Você recebe proficiência em Armas Pesadas e em Ataques Desarmado;\n➤ Você não pode mais usar a habilidade “Versatilidade de Combate”;\n➤ Enquanto estiver em combate, você recebe desvantagem em testes de Sabedoria e Inteligência, se já tiver desvantagem, falha automaticamente.",
+  "ordem": 32
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Berserker",
+  "nivel": 1,
+  "texto": "➤ [+] Fúria: Utilizando uma ação de movimento, você consegue entrar em estado de Fúria, que dura até o fim do seu próximo turno. Assim recebendo vantagem em testes de força, exceto jogadas de ataque, e +5 de dano nos ataques corpo a corpo.\n➤ [+] Imparável: Em estado de Fúria, o berserker não pode ser parado, ignorando qualquer dificuldade de terreno difícil, e se tornando imune a qualquer coisa que possa o prender e atrapalhar seu deslocamento.",
+  "ordem": 33
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Berserker",
+  "nivel": 2,
+  "texto": "Em Desenvolvimento",
+  "ordem": 34
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Berserker",
+  "nivel": 3,
+  "texto": "Em Desenvolvimento",
+  "ordem": 35
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Espada Mágica",
+  "nivel": null,
+  "texto": "Você, diferente dos outros cavaleiros, seguiu o caminho da magia, se aperfeiçoando com treinamentos utilizando equipamentos mágicos.\n➤ Você não é mais proficiente com Armaduras Pesadas;\n➤ Você obrigatoriamente deve estar usando uma Armadura Mágica e uma Arma Cortante para utilizar os efeitos desta sub-classe em sua plenitude;\n➤ Você não pode mais usar a habilidade “Versatilidade de Combate”;\n➤ Você tem penalidade para usar qualquer magia que não seja de\n“Auto-Aprimoramento” ou que não seja uma variação para Espada Mágica, aumentando o custo de PR dela igual ao dobro do Círculo (desconsiderando essa penalidade para o Limite de Ressonância).",
+  "ordem": 36
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Espada Mágica",
+  "nivel": 1,
+  "texto": "➤ [+] Evolução Acelerada: você optou por pular os fundamentos e ir direto para o que importa, combinando feitiços simples e diretos ao seu estilo de luta. Você pode usar feitiços de Auto Aprimoramento e variação para a subclasse como uma Ação de Movimento um número de vezes igual seu valor de Proficiência, recuperando no fim de um descanso longo.",
+  "ordem": 37
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Espada Mágica",
+  "nivel": 2,
+  "texto": "Em Desenvolvimento",
+  "ordem": 38
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Espada Mágica",
+  "nivel": 3,
+  "texto": "Em Desenvolvimento",
+  "ordem": 39
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Samurai",
+  "nivel": null,
+  "texto": "Os conhecidos samurais, que lutam acima de tudo, com o mais foco e honra possível. Sempre enfrentando seus adversários de frente, respeitando seus adversários a nível.\n➤ Você recebe proficiência apenas no uso de Katanas e Lanças;\n➤ Você não pode mais usar a habilidade “Versatilidade de Combate”;\n➤ Você pode escolher se prefere atacar utilizando Força ou Destreza;",
+  "ordem": 40
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Samurai",
+  "nivel": 1,
+  "texto": "➤ [+] Duelo de Honra: Você pode desafiar um alvo, fazendo um Teste de Provocação contra um alvo que deve resistir com um Salvaguarda de Sabedoria, onde se o alvo falhar, ele é forçado à um duelo. Em duelo, ambos possuem desvantagem para atingir qualquer outro alvo externo, e o Samurai recebe vantagem em testes contra o alvo. Se o duelo for interrompido por alguém externo, ele é encerrado.\n➤ [+] Sem recuar: Um samurai acima de tudo valoriza sua honra e o orgulho das suas capacidades, e por isso, recuar muitas vezes soa como uma vergonha. Diante a isso, a partir do segundo turno encarando o oponente, ou seja, sem recuar, o Samurai passa a receber +1 de Acerto e Dano a cada turno subsequente, até um máximo de +5. Perde os bônus caso recue.",
+  "ordem": 41
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Samurai",
+  "nivel": 2,
+  "texto": "Em Desenvolvimento",
+  "ordem": 42
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Samurai",
+  "nivel": 3,
+  "texto": "Em Desenvolvimento",
+  "ordem": 43
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Atirador",
+  "nivel": null,
+  "texto": "Treinados para serem mestres com armas de fogo, arcos. Treinados para ter uma grande mira utilizando armas e itens, sendo o mais preciso possível.\nSalvaguarda: Destreza ou Sabedoria.\nPontos de Vida Adicionais\nNível\n0 1 2 3 4 5\nValor de Pontos de Vida +5 +10 +20 +30 +40 +50\nLembrando que esses valores não se somam, o bônus é substituído sempre que você sobe de nível.",
+  "ordem": 44
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Atirador",
+  "nivel": 0,
+  "texto": "➤ Você é proficiente em todos os tipos de armas de longo alcance;\n➤ Você é proficiente em armadura leve;\n➤ Seu modificador de acerto para ataques à longa-distância segue o seguinte cálculo: Atributo-Chave + Proficiência + 2; sendo que, independente do resultado, o valor mínimo do seu modificador de acerto é de +7;\n➤ Desviar: Ao ser alvo de uma jogada de ataque, você pode tentar desviar dela, evitando todo o dano. O cálculo da sua CA desviando é de 10 + Destreza + Proficiência;\n➤ Recarga Rápida: Ao iniciar seu treinamento com armas de fogo, você passa a aprender como fazer uma recarga mais rápida, para que em um combate, não fique sem disparos ou que isso atrapalhe seu posicionamento e sua mira. Por isso, um atirador se torna capaz de utilizar a ação “Recarregar Arma” com uma ação livre;\n➤ Versatilidade de Combate: Você treinou com vários tipos de armas e maneja suficientemente bem todas elas. Você pode anunciar a ativação dessa habilidade como uma Ação Livre e trocar sua arma durante o combate para uma que seja mais efetiva, por exemplo: “você está enfrentando um inimigo que tem brechas na defesa, ao invés de usar uma escopeta, opta por trocar por uma sniper ou arco-flecha para aproveitar essa fragilidade”.\nO Mestre avalia seu argumento e te fornece um bônus cabível, podendo ir de +2 de acerto e-ou dano até Vantagem (role dois dados e pegue o maior) em ataques e-ou manobras até que a situação passe.",
+  "ordem": 45
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Atirador",
+  "nivel": 1,
+  "texto": "➤ Revelar Ponto-Fraco: Como uma Ação de movimento você faz um teste de Percepção contra a Classe de Armadura do alvo, descobrindo o ponto-fraco na defesa dela, seja um padrão de movimento, brecha na armadura ou algum vício no estilo de combate dela. Ao se aproveitar do ponto fraco de uma criatura você pode escolher entre:\n   • Seu próximo Ataque é feito com vantagem;\n   • Seu próximo Ataque tem a margem de crítico reduzida em 2;\n   • Caso acerte um Ataque nessa criatura, pode rodar duas vezes os dados de dano e escolher o melhor.\nÉ possível compartilhar o ponto fraco com seus companheiros, que poderão usufruir dos bônus assim como você. A criatura também pode notar que está sendo atingida no mesmo lugar e fecha esse ponto fraco, impedindo que os bônus sejam usados.\n➤ Apoiar Arma: Você pode ignorar o requisito de Força da arma de fogo ao apoiar ela em algum lugar propício ou no chão, ficando caído enquanto a usar dessa forma, podendo se levantar como uma Ação de Movimento;\n➤ Recuar: Você pode usar sua Ação de Movimento para se preparar para recuar. E ao ser alvo de uma jogada de ataque, você move todo seu deslocamento para uma outra posição. O cálculo da sua Classe de Armadura recuando é de 12 + Destreza + Proficiência.",
+  "ordem": 46
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Atirador",
+  "nivel": 2,
+  "texto": "➤ Ajuste de Potência: Seus ataques à longa-distância causam +1 dado de dano;\n➤ Posicionamento Eficiente: Você aprendeu a se posicionar de uma forma eficiente, tirando mais proveito do campo de batalha, de ângulos e posições privilegiadas. Caso esteja alinhado com duas ou mais criaturas, você pode realizar uma única jogada de ataque contra elas, se acertar a primeira a segunda irá receber só metade do dano, assim sucessivamente para a terceira, quarta, etc;\n➤ Disparo de Aviso: Você pode disparar na proximidade de uma criatura ou de um bando de criaturas, que devem fazer um Salvaguarda de Sabedoria contra sua DT (10\n+ Destreza + Proficiência). Caso falhem, o próximo teste de Intimidação feito contra elas é jogado com vantagem.",
+  "ordem": 47
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Atirador",
+  "nivel": 3,
+  "texto": "➤ Perito: Você pode se tornar proficiente em uma perícia adicional e pode escolher duas perícias que já é proficiente para deixar de ser, se tornando proficiente em outras duas no lugar;\n➤ Ataque Múltiplo: Você pode realizar dois ataques à distância como parte da mesma ação de Atacar;\n➤ Disparo Cruel: Você passa a focar em realizar disparos que debilitam seu oponente aos poucos ao invés de causá-lo dano completo. Antes de realizar um ataque, você pode proclamar que tentará acertar o alvo em uma parte do corpo:\n   • Braço: desvantagem em qualquer ação que dependa dos braços por 3 turnos;\n   • Mão: solta o que estiver segurando;\n   • Perna/Asa: o deslocamento (Terra, Nado ou Vôo) é reduzido pela metade por 3 turnos;\n   • Torso: recebe a condição de Sangramento.\nAo escolher tentar aplicar um desses efeitos, seu ataque passa a causar somente metade do dano total. Além disso, o alvo pode fazer um Salvaguarda de Constituição contra a sua DT (10 + Destreza + Proficiência) para evitar o efeito, porém a cada vez que a criatura é acertada na mesma parte do corpo, a DT aumenta em +2.",
+  "ordem": 48
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Atirador",
+  "nivel": 4,
+  "texto": "➤ Agora ao revelar o ponto fraco de uma criatura você pode escolher dois bônus ao invés de um;\n➤ Ameaça Confiável: Ao rolar os dados de dano de um ataque à distância, se o resultado for menor que a metade do dano máximo possível, considere o resultado como metade do dano (arredondado para cima);\n➤ Sem Brechas: Seus ataques à distância passam a ignorar os bônus fornecidos por meia-cobertura e três-quartos de cobertura;\n➤ Habilidade Assinatura: Você cria uma habilidade única para a sua Classe ou Subclasse com a aprovação do Mestre.",
+  "ordem": 49
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Atirador",
+  "nivel": 5,
+  "texto": "➤ Agora ao realizar um disparo cruel, você pode escolher mais algumas opções de parte do corpo:\n   • Cabeça: uma criatura de até ND X para a metade da vida total (caso ainda não esteja) e finaliza instantaneamente criaturas de ND Y ou menor;\n   • Núcleo Mágico: desabilita as habilidades mágicas de uma criatura não-humanoide por 3 turnos;\n   • Olho: a criatura cega permanentemente. Caso ela tenha algum fator de regeneração, basta recuperar o dano causado pelo disparo;\n   • Orelha: você deixa uma criatura surda permanentemente. Caso ela tenha algum fator de regeneração, basta recuperar o dano causado pelo disparo;\n   • Órgãos Vitais: você deixa uma criatura com hemorragia interna, fazendo com que ela tenha os efeitos de Sangramento mas receba o dano todo o turno, tendo se movimentado ou não.\n➤ Ataque Múltiplo: Você pode realizar três ataques à distância como parte da mesma ação de Atacar;\n➤ Domínio dos Princípios: Caso você não tenha escolhido nenhuma subclasse ou abdicado dela, recebe os seguintes bônus:\n   • Suas jogadas de ataque sempre são feitas com Vantagem;\n   • Sua Classe de Armadura recebe um bônus de +2;\n   • Desde que esteja a, pelo menos, 15b de distância de uma criatura, jogadas de ataque feitas contra você são feitas com Desvantagem.\nVocê pode optar por mudar seu estilo de combate, mantendo a ideia principal de ser alguém da retaguarda e que faz ataques à longa distância, mas opta por fazer isso de uma forma diferente, o que chamamos de sub-classes.\nAo escolher uma das sub-classes, suas habilidades sofrerão as alterações descritas no texto dela e você deverá considerar as alterações feitas pela subclasse.",
+  "ordem": 50
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Franco Atirador",
+  "nivel": null,
+  "texto": "Você se dedicou ao manejo exclusivo das armas de fogo de longo alcance, os rifles de precisão, sua filosofia é de nunca dar um tiro em vão.\n➤ Você só tem proficiência com Rifles de Precisão;\n➤ Você não pode mais usar a habilidade “Versatilidade de Combate”.",
+  "ordem": 51
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Franco Atirador",
+  "nivel": 1,
+  "texto": "➤ [⇄] Revelar Ponto-Fraco Melhorado: Seu olhar apurado consegue encontrar o ponto fraco dos seus inimigos com muito mais facilidade e repassar essa informação com mais precisão. Você faz o teste de Percepção com vantagem e consegue repassar a informação para seus companheiros através de códigos, evitando que criaturas que saibam seu idioma entenda o que vocês estão planejando.",
+  "ordem": 52
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Franco Atirador",
+  "nivel": 2,
+  "texto": "Em Desenvolvimento",
+  "ordem": 53
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Franco Atirador",
+  "nivel": 3,
+  "texto": "Em Desenvolvimento",
+  "ordem": 54
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Arqueiro",
+  "nivel": null,
+  "texto": "Ao invés de apostar no avanço da tecnologia das armas de fogo você se apegou ao simples e prático arco-e-flecha, focando em melhorar os tipos de flecha que dispara.\n➤ Você só tem proficiência com Arco e Flecha;\n➤ Você recebe acesso às variantes de magia da subclasse “Arqueiro”;\n➤ Você não pode mais usar a habilidade “Versatilidade de Combate”.",
+  "ordem": 55
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Arqueiro",
+  "nivel": 1,
+  "texto": "➤ [+] Embeber Flecha: Você pode colocar efeitos de uma poção em até 5 flechas suas, criaturas acertadas por essas flechas recebem o efeito da poção. Caso o efeito da poção precise de um Salvaguarda a DT é 10 + Destreza + Proficiência do arqueiro.",
+  "ordem": 56
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Arqueiro",
+  "nivel": 2,
+  "texto": "Em Desenvolvimento",
+  "ordem": 57
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Arqueiro",
+  "nivel": 3,
+  "texto": "Em Desenvolvimento",
+  "ordem": 58
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Duas Pistolas",
+  "nivel": null,
+  "texto": "Você entendeu algo que poucos entendem, uma equação perigosa de Risco = Recompensa, você entende que, apesar de ser muito bom ficar longe em segurança, você tem muito mais oportunidade e mais área de acerto se estiver mais próximo do seu alvo.\n➤ Você só tem proficiência com Pistolas e Revólveres;\n➤ Você não pode mais usar a habilidade “Versatilidade de Combate”.\n➤ Sua ação Usar Consumível se torna uma Ação Padrão ao invés de Ação movimento enquanto estiver empunhando duas pistolas.",
+  "ordem": 59
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Duas Pistolas",
+  "nivel": 1,
+  "texto": "➤ [+] Viciado em Adrenalina: Você se coloca mais próximo do que precisa do perigo em busca de oportunidades. Você cria uma área imaginária de 9 blocos ao redor de você, toda vez que uma criatura sair ou entrar voluntariamente dessa área você pode dar um tiro como uma Reação. Você pode diminuir a distância da área para 4 blocos, recebendo um bônus de +3 de acerto contra todas as criaturas dentro da área. Se diminuir a área para 1 bloco (adjacente) você recebe +2 de CA e sempre que evitar um golpe de uma criatura dentro da área, pode dar um tiro nela em resposta.\n➤ [+] Ataques Sucessivos: Enquanto estiver empunhando duas armas iguais, você recebe +1 dado de dano igual ao da arma, esse dado é multiplicado em caso de crítico.",
+  "ordem": 60
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Duas Pistolas",
+  "nivel": 2,
+  "texto": "Em Desenvolvimento",
+  "ordem": 61
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Duas Pistolas",
+  "nivel": 3,
+  "texto": "Em Desenvolvimento",
+  "ordem": 62
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Arremessador",
+  "nivel": null,
+  "texto": "Muitos subestimam as armas arremessáveis, dizem que elas são muito fracas, pouco eficazes e só devem ser usadas em último caso. Você, no entanto, nada contra a corrente e usa elas com uma maestria invejável.\n➤ Você só tem proficiência com armas arremessáveis;\n➤ Você não pode mais usar a habilidade “Versatilidade de Combate”;\n➤ Você deve ter pelo menos uma arma arremessável vinculada a você.",
+  "ordem": 63
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Arremessador",
+  "nivel": 1,
+  "texto": "➤ [+] Ricochete: Sempre que acerta uma criatura com a sua arma, pode fazer uma jogada de ataque adicional em uma outra criatura a até 3 blocos, repetindo isso até errar o ataque. Sempre que errar um ataque com a sua arma vinculada, ela volta para a sua mão.",
+  "ordem": 64
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Arremessador",
+  "nivel": 2,
+  "texto": "Em Desenvolvimento",
+  "ordem": 65
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Arremessador",
+  "nivel": 3,
+  "texto": "Em Desenvolvimento",
+  "ordem": 66
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Soldado",
+  "nivel": null,
+  "texto": "Abraçou a modernidade, entendeu que deve se atualizar, buscar o melhor equipamento, as melhores armas, os melhores recursos. Nem sempre o mais forte vence a guerra, mas sim o mais preparado.\n➤ Você só tem proficiência com armas de fogo, facas e equipamentos militares.",
+  "ordem": 67
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Soldado",
+  "nivel": 1,
+  "texto": "➤ [⇄] Versatilidade de Combate Superior: Você possui a sua disposição um arsenal sem igual, dificilmente você vai estar despreparado para alguma situação e as supera com muito mais facilidade. Seus bônus de versatilidade de combate são avaliados mais levianamente, então você acessa mais facilmente essa habilidade.\n➤ [+] Mochila Tática: Você possui um inventário extra de até 5 espaços para guardar itens de combate ou munições. Usar um item da Mochila Tática é uma Ação Livre.",
+  "ordem": 68
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Soldado",
+  "nivel": 2,
+  "texto": "Em Desenvolvimento",
+  "ordem": 69
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Soldado",
+  "nivel": 3,
+  "texto": "Em Desenvolvimento",
+  "ordem": 70
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Bombardeiro",
+  "nivel": null,
+  "texto": "Você se tornou um mestre das explosões, para você a vida se baseia no qual bela é a arte de explodir as coisas, seja com granadas, armas ou Explosivos.\n➤ Você só tem proficiência em Explosivos\n➤ Você não pode mais usar a habilidade “Versatilidade de Combate”;",
+  "ordem": 71
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Bombardeiro",
+  "nivel": 1,
+  "texto": "➤ [+] Lá Vai Bomba: Você pode arremessar até dois explosivos no mesmo turno, um com sua ação padrão e um com sua ação de movimento. Além disso, você pode optar por arremessar um único explosivo, mas fazer com que seus aliados na área recebam apenas metade do dano.",
+  "ordem": 72
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Bombardeiro",
+  "nivel": 2,
+  "texto": "Em Desenvolvimento",
+  "ordem": 73
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Bombardeiro",
+  "nivel": 3,
+  "texto": "Em Desenvolvimento",
+  "ordem": 74
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Mago",
+  "nivel": null,
+  "texto": "Treinados para tirar o maior proveito da dádiva dada a nós por Daeon: a magia. Eles estudam dia e noite e põem em prática tudo o que praticaram no campo de combate, seja no suporte ou com um poder bruto avassalador.\nSalvaguarda: Inteligência ou Sabedoria\nPontos de Vida Adicionais\nNível\n0 1 2 3 4 5\nValor de Pontos de Vida +5 +10 +20 +30 +40 +50\nLembrando que esses valores não se somam, o bônus é substituído sempre que você sobe de nível.",
+  "ordem": 75
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Mago",
+  "nivel": 0,
+  "texto": "➤ Você é proficiente em todos os tipos de cajados mágicos;\n➤ Você é proficiente em armaduras leves e mágicas;\n➤ Seu modificador de acerto para ataques é o valor do atributo-chave apenas;\n➤ Desviar: Ao ser alvo de uma jogada de ataque, você pode tentar desviar dele, evitando todo o dano. O cálculo da sua CA desviando é de 10 + Destreza + Proficiência;\n➤ Truque: Você domina os fundamentos da magia como ninguém, já perdeu a conta de quantas vezes já usou os feitiços mais simples, agora eles são como truques de mágica para você. Você passa a ter acesso aos “Truques” das magias, sendo versões daquelas magias que custam 0 PR;\n➤ Ressonância Refinada: Você aprendeu a ressoar melhor com a essência ao seu redor através de incontáveis horas de meditação e prática, o que te faz ter mais Pontos de Ressonância e Limite de Ressonância que a maioria das pessoas. Você recebe um bônus de Pontos de Ressonância todo nível e seu Limite de Ressonância por nível segue a da tabela abaixo:\nNív\nPontos de el\nRessonância\n0\n+3\n1\n+5\n2\n+10\n3\n+15\n4\n+20\n5\n+30\nLimite de Ressonância\n2 LR 3 LR 4 LR 5 LR 6 LR 7 LR",
+  "ordem": 76
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Mago",
+  "nivel": 1,
+  "texto": "➤ Magia Assinatura: Você tem uma magia com a qual você se identifica mais, mais se aperfeiçoou, que é a sua assinatura, as pessoas te reconhecem por ela. Você recebe duas magias para colocar sua assinatura e a cada novo nível pode escolher uma nova magia para colocar a sua assinatura ou trocar suas magias assinadas, podendo dar um dos benefícios abaixo para elas (individualmente):\n   • A magia causa dados de dano adicional igual ao Círculo dela;\n   • Os dados de cura da magia são jogados com vantagem;\n   • Aumenta a dificuldade dos Salvaguardas da magia em +2;\n   • Aumenta o alcance da magia em um passo: Pessoal ➜ Curto ➜ Médio ➜ Longo ➜ Indefinido;\n   • Aumenta a área da magia em um valor igual [3 x Círculo] blocos;\n   • Aumenta a duração da magia em +1 turno;\n   • Caso a magia não se enquadre em nenhum desses efeitos, decida com o Mestre um bônus cabível.\n➤ Anteparo: Você pode usar sua Ação de Movimento para se preparar para utilizar um feitiço de deslocamento e tentar evitar um ataque. O cálculo da sua Classe de Armadura usando anteparo é de 12 + Sabedoria + Proficiência. Sendo bem sucedido ou não na esquiva, você gasta os PRs do feitiço. Você pode usar anteparo com os seguintes feitiços:\n   • Teleport | Vazio 2;\n   • Burning Dash | Fogo 2;\n   • Thunder Step | Raio 2;\n   • Angel Wings* | Luz 2;\n   • Dragline* | Natureza 2;\n   • Jet Steam | Água 2;\n   • Frost Step | Gelo 2;\n   • Blood Step | Sangue 2;\n   • Gust* | Evocação 2;\n   • Seismic Surf | Geomancia 2;\n   • Wind Dash | Vento 2;\n   • Gear Shift | Tecnomancia 2.\n* são feitiços que só podem ser usados como Anteparo em uma variante específica.",
+  "ordem": 77
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Mago",
+  "nivel": 2,
+  "texto": "➤ Ajuste de Potência: Seus Truques causam +1d de dano mágico e aplicam os mesmos efeitos das magias padrão. Você pode optar por realizar uma jogada de ataque mágico ao invés exigir um Salvaguarda de Destreza do alvo;\n   • Seu modificador de acerto para ataques mágicos segue o seguinte cálculo: Sabedoria + Proficiência. Sendo que, independente do resultado, o valor mínimo do seu modificador de acerto é de +5.\n➤ Mago Combo: Utilizar magias diferentes te faz ganhar multiplicadores de combo. Manter esse combo faz seu poder mágico aumentar exponencialmente até um certo limite, ou você pode estourar o seu combo em um único ataque poderoso:\n   • Você ganha +1 PR temporário no começo do seu turno para cada multiplicador no combo. Esses PRs só podem ser usados para colocar modificações na sua magia;\n   • Você ganha +1 LR temporário no começo do seu turno para cada multiplicador no combo. Esse LR temporário só pode ser usado para colocar mais modificações na sua magia;\n   • Você pode zerar seu combo, fazendo isso sua próxima magia terá: +1d de dano/cura; ou +1 na DT; ou +2 alvos; ou +2 blocos de área; ou +1 turno; para cada multiplicador de combo.\nO máximo de multiplicador que você pode acumular é igual ao seu Nível. A magia deve, ativamente, afetar uma outra criatura para entrar na contagem de magias. A magia utilizada deve ser diferente das últimas 3 que você canalizou, variantes nomeadas (como Fang Strike e Fang Ward) são consideradas magias diferentes. Repetir magia entre as três últimas utilizadas faz o combo diminuir em 1.",
+  "ordem": 78
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Mago",
+  "nivel": 3,
+  "texto": "➤ Perito: Você pode se tornar proficiente em uma perícia adicional e pode escolher duas perícias que já é proficiente para deixar de ser, se tornando proficiente em outras duas no lugar;\n➤ Ataque Múltiplo: Você pode lançar dois truques como parte da mesma ação de ataque mágico;\n➤ Pré-Canalização: Você pode usar a ação de Execução de um feitiço para deixá-lo pré-canalizado, podendo lançá-lo no seu próximo turno sem custo de ação alguma.\nCaso você perca acesso a esse feitiço de alguma forma antes de lançá-lo (trocando o grimório, ficando restrito ao uso mágico, etc), você perde a pré-canalização.",
+  "ordem": 79
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Mago",
+  "nivel": 4,
+  "texto": "➤ Você passa a ter direito de colocar dois bônus ao invés de um nas suas magias assinadas, não podendo repetir um mesmo bônus na mesma magia (como aumentar o dado de dano duas vezes);\n➤ Práxis: Depois de muita prática, estudo e uma jornada de autoconhecimento através da Magia, você desenvolveu sua própria forma de canalizar feitiços, colocando uma parte da sua persona neles, narrativamente você pode descrever mudanças únicas nos seus feitiços, colocando traços pessoais do seu personagem neles. Você deve escolher uma das formas de práxis:\n   • Expertise (SAB): suas características mágicas usando Sabedoria (DT, Anteparo, Dano, etc) recebem um bônus de +2. No começo do seu turno pode diminuir seu Limite de Ressonância pela metade, enquanto fizer isso você pode conjurar uma magia sem custo de Execução;\n   • Lógica (INT): suas características mágicas usando Sabedoria (DT, Anteparo, Dano, etc) passam a usar sua Inteligência como atributo-base. No começo do seu turno você pode escolher um feitiço para tentar racionalizar, fazendo um teste de Inteligência + Proficiência, DT 10 + [Círculo × 3] para isso. Você pode ter até 3 feitiços racionalizados. Feitiços racionalizados recebem todos os bônus de Magia Assinatura que forem cabíveis (exceto o último), não aplicando novamente bônus que a magia já tenha (caso ela já receba o bônus de dano de Magia Assinatura, não receberá de novo). Você pode sobrescrever uma magia racionalizada por outra. No final da cena, você perde os feitiços racionalizados;\n   • Intenção (CAR): suas características mágicas usando Sabedoria (DT, Anteparo, Dano, etc) passam a usar seu Carisma como atributo-base. No início do seu primeiro turno recebe 4 Cargas de Emoção, quando você canaliza uma magia, pode gastar uma carga imbuí-la com um sentimento:\n■ Alegria: você pode mover seu deslocamento como parte da mesma ação de Execução da magia, desde que não seja Movimento ou Reação;\n■ Amor: o valor dos dados de cura, proteção, ou qualquer buff positivo em uma criatura que não seja você, é considerado o valor máximo. Ou duram +2 turnos;\n■ Confiança: impõe Desvantagem na Salvaguarda da magia. Ou magias de autoaprimoramento duram +2 turnos;\n■ Ansiedade: magias que tem como Execução “Reação” não gastam a sua Reação. Ou jogadas de ataque contra seu Anteparo são feitas com Desvantagem;\n■ Raiva:. os dados de dano da magia são jogados duas vezes e é escolhido o maior valor. Ou o alcance aumenta em um passo para atingir o alvo. Ou o deslocamento da magia dobra, ou aumenta em um passo, para ir na direção do alvo;\n■ Medo: o alvo é empurrado [3b x Círculo] para trás (efeito aplicado na mesma Salvaguarda da magia, evitando em um sucesso). Ou o deslocamento da magia dobra, ou aumenta em um passo, para ir na direção contrária do alvo;\n■ Você pode gastar uma Ação Completa para regular suas emoções, recarregando suas Cargas de Emoção no começo do próximo turno (só completando as 4 cargas, não podendo acumular mais que isso).\nAlém disso, suas magias ofensivas nunca consideram seus aliados como alvos ou causam dano, efeitos negativos ou os atrapalha, desde que você tenha consciência que irá atingi-los.\n➤ Variante Única: Você cria uma variação de um Feitiço exclusiva para você com a aprovação do Mestre.",
+  "ordem": 80
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Mago",
+  "nivel": 5,
+  "texto": "➤ Sua habilidade Mago Combo ganha +1 multiplicador de combo extra se a magia lançada tiver o Círculo maior que a anterior. Além disso, você pode zerar seu multiplicador de x5 para canalizar uma magia sem custo de Execução;\n➤ Ataque Múltiplo: Você pode lançar três truques como parte da mesma ação de ataque mágico;\n➤ Domínio dos Princípios: Uma vez por combate você pode usar uma Ação Completa e duplicar seu Limite de Ressonância e canalizar quantos feitiços seu Limite permitir, ignorando o custo de Execução.\nVocê pode optar por mudar seu estilo de combate, mantendo a ideia principal de ser alguém da retaguarda e que faz ataques à longa distância, mas opta por fazer isso de uma forma diferente, o que chamamos de sub-classes.\nAo escolher uma das sub-classes, suas habilidades sofrerão as alterações descritas no texto dela e você deverá considerar as alterações feitas pela subclasse.",
+  "ordem": 81
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Supernova",
+  "nivel": null,
+  "texto": "Você levou a sério a ideia de ser o “canhão” do seu grupo, você é focado em causar dano e acabar o mais rápido possível seus inimigos, uma verdadeira máquina de destruição.\n➤ Sempre que você usa uma magia que não seja “Ofensiva” ela ganha um acréscimo de PR igual ao dobro do Círculo dela, que não conta para o seu Limite de Ressonância.",
+  "ordem": 82
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Supernova",
+  "nivel": 1,
+  "texto": "➤ [+] Canhão Mágico: Você focou seu desenvolvimento mágico para causar dano direto, toda vez que usar uma Magia Ofensiva você pode escolher causar +1 dado de dano ou jogar duas vezes os dados de dano e escolher o melhor resultado.",
+  "ordem": 83
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Supernova",
+  "nivel": 2,
+  "texto": "➤ [+] Foco Destrutivo: Durante um combate, sempre que você causar 30 de dano mágico você recebe 2 PR temporário que somem no fim da cena;\n➤ [-] Mago Combo: Seu multiplicador de combo só aumenta quando você usar Magias Ofensivas e você não pode usar os bônus dele para magias que não sejam Ofensivas.",
+  "ordem": 84
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Supernova",
+  "nivel": 3,
+  "texto": "➤ [+] Ameaça Arcana: Suas magias se tornam extremamente perigosas. Sempre que um alvo falha na Salvaguarda de uma Magia Ofensiva sua por 5 ou mais de diferença da DT, ele recebe o valor total de dano da magia, sem necessidade de rolar os dados. Além disso, se o alvo tiver um fracasso crítico [1] na Salvaguarda, ele recebe o valor total de dano da magia + os dados de dano dela.",
+  "ordem": 85
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Mono-Elemental",
+  "nivel": null,
+  "texto": "Para você uma afinidade só já basta, você sabe extrair 101% das capacidades dela, trilhando o caminho para ser um mestre naquela afinidade. Professores de magia costumam ser dessa subclasse.\n➤ Você deve escolher uma afinidade que possua acesso para ser a sua “mono”;\n➤ Sempre que você usa uma magia que não seja a sua mono, ela ganha um acréscimo de PR igual ao dobro do Círculo dela, que não conta para o seu Limite de Ressonância;\n➤ Usar a ação Trocar Grimório para você passa a ser uma Ação Completa.",
+  "ordem": 86
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Mono-Elemental",
+  "nivel": 1,
+  "texto": "➤ [+] Foco Elemental: Você desenvolveu suas capacidades de ressonância com sua afinidade mono em um nível além, fazendo ser um processo ainda mais simples para você ressoar com ela. Considere que você possui um Limite de Ressonância um tier acima para usar as magias da sua afinidade mono e no começo de todo encontro você recebe [3 x Nível] Pontos de Ressonância temporários para usar magias da sua afinidade mono.",
+  "ordem": 87
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Mono-Elemental",
+  "nivel": 2,
+  "texto": "➤ [+] Canalização Reversa Aprimorada: Sua canalização reversa da sua afinidade mono é aprimorada. Você só usa sua Ação de Movimento uma vez para mantê-la ativa por 3 turnos. Além disso você ganha mais uma opção de aprimoramento para suas magias:\n   • Aumentar a DT do efeito da magia em +1;\n➤ [-] Mago Combo: Seu multiplicador de combo só aumenta quando você usar Magias da sua Afinidade Mono e você não pode usar os bônus dele para magias que não sejam da sua Afinidade Mono.",
+  "ordem": 88
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Mono-Elemental",
+  "nivel": 3,
+  "texto": "➤ [+] Característica Primordial: Suas magias mono começam a se aproximar da Força Primordial que a rege:\n   • Aeonius ou Tempo (Fogo, Raio e Luz): Quando você Pré-Canaliza uma magia, você pode acelerar a canalização do próximo feitiço que lançar no turno seguinte, diminuindo em um passo a Execução dele (Completa → Padrão → Movimento → Livre). Você pode usar essa característica um número de vezes igual ao seu Nível;\n   • Vallorius ou Realidade (Natureza, Água e Gelo): Quando você Pré-Canaliza uma magia, pode aumentar a duração do próximo feitiço que lançar no turno seguinte em +1 turno;\n   • Erebus ou Decaimento (Sangue, Evocação e Vazio): Quando você Pré-Canaliza uma magia, no próximo turno você pode optar por desfazê-lo e receber metade do valor de PR dela em PR temporário e a outra metade como LR temporário. Você pode usar essa característica um número de vezes igual ao seu Nível.",
+  "ordem": 89
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Elementalista",
+  "nivel": null,
+  "texto": "Você entendeu que a magia é um sistema que se completa e interage entre si, o que falta em uma afinidade você acha na outra e a reação de uma com a outra pode formar algo completamente novo. Você é praticamente um “cientista louco” para os magos, ou um revolucionário da sua própria forma.\n➤ É recomendado que você tenha acesso a mais de uma afinidade elemental para tirar melhor proveito dessa subclasse;\n➤ Você não consegue mais usar a habilidade Magia Assinatura;\n➤ Você pode usar a ação Trocar Grimório como uma Ação de Movimento.",
+  "ordem": 90
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Elementalista",
+  "nivel": 1,
+  "texto": "➤ [+] Sequência Elemental: Como um Elementalista, você deve sempre usar do seu grande leque de combinações para tirar um grande proveito na batalha, portanto, sempre que canalizar uma magia de um elemento e no próximo turno utilizar uma magia de um elemento diferente, você recebe um bônus de +1 na DT daquela magia. Você pode continuar a sequência recebendo +1 na DT até um limite de +3. Se em algum momento quebrar a sequência, o bônus reseta.",
+  "ordem": 91
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Elementalista",
+  "nivel": 2,
+  "texto": "➤ Você pode usar sua ação Trocar Grimório como uma ação bônus no turno. Você pode fazer isso um número de vezes igual a seu Nível por cena.\n➤ [-] Mago Combo: Seu multiplicador de combo só aumenta quando você usar Magias de uma afinidade diferente da anterior e você não pode usar os bônus dele para magias que não sejam de uma afinidade diferente da anterior.",
+  "ordem": 92
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Elementalista",
+  "nivel": 3,
+  "texto": "➤ [+] Característica Primordial: Suas magias começam a se aproximar das Forças Primordiais que as regem:\n   • Destino (Fogo, Raio e Luz ⇄ Natureza, Água e Gelo): Quando você Pré-Canaliza uma magia de “Tempo” ou “Realidade” e no próximo turno canaliza uma magia que pertença a outra força, você pode forçar uma falha na Salvaguarda de um alvo. Você pode usar essa característica um número de vezes igual ao seu Nível;\n   • Probabilidade (Natureza, Água e Gelo ⇄ Sangue, Evocação e Vazio): Quando você Pré-Canaliza uma magia de “Realidade” ou “Decaimento” e no próximo turno canaliza uma magia que pertença a outra força, você pode rolar 1d20:\n■ [1] O custo final de PR do feitiço aumenta em +50% (desconsiderando o LR);\n■ [2-10] O custo final de PR do feitiço aumenta em +25% (desconsiderando o LR);\n■ [11-19] O custo de PR do feitiço diminui em -50%, podendo adicionar mais modificadores nele se quiser (respeitando o LR);\n■ [20] Não há custo de PR para lançar esse feitiço, mas você faz os cálculos de custo dele respeitando seu LR.\n   • Erosão (Sangue, Evocação e Vazio ⇄ Fogo, Raio e Luz): Quando você Pré-Canaliza uma magia de “Decaimento” ou “Tempo” e no próximo turno canaliza uma magia que pertença a outra força, você pode aplicar um efeito prolongado só que mais fraco nela:\n■ Dano: no turno seguinte após o fim do último dano causado, você causa Xd6 do mesmo tipo de dano (onde X é o Círculo da magia), metade em caso de sucesso na Salvaguarda;\n■ Duração’: no último turno de duração dela (ou quando o alvo passar na Salvaguarda) exija novamente uma Salvaguarda mas com a DT com um redutor igual ao círculo da magia (por exemplo, uma magia de 2º Círculo reduz a DT padrão em -2), isso faz ela durar 1 turno extra e encerrar;\n■ Duração’’: caso o feitiço não exija Salvaguarda, ele recebe +2 turnos extras no final da duração dele, porém só dá metade dos bônus fornecidos.",
+  "ordem": 93
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Mago de Apoio",
+  "nivel": null,
+  "texto": "Enquanto os outros focam em suas habilidades individuais, você entende o quanto magias podem ajudar e multiplicar a eficácia do grupo: prender um inimigo, curar um aliado, etc. Esse é o seu papel, ser o multiplicador da equipe.\n➤ Sempre que você usa uma magia que não seja “Suporte” ou “Controle-de-Grupo” ela ganha um acréscimo de PR igual ao dobro do Círculo dela, que não conta para o seu Limite de Ressonância.",
+  "ordem": 94
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Mago de Apoio",
+  "nivel": 1,
+  "texto": "➤ [⇄] Magia Assinatura: Você ganha um espaço extra de assinatura que deve ser usado exclusivamente para uma magia Suporte ou de Controle-de-Grupo. Além disso suas magias assinaturas desses tipos tem acessos a bônus diferentes.\n   • Os dados de cura da magia aumentam em +1 e são jogados com vantagem;\n   • Aumenta a dificuldade dos Salvaguardas da magia em +2 e você pode gastar 3 PR (que não contam para o seu Limite de Ressonância) para aplicar desvantagem no teste.",
+  "ordem": 95
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Mago de Apoio",
+  "nivel": 2,
+  "texto": "➤ [+] Anteparo Aprimorado: Se você não canalizou nenhuma magia Ofensiva nesse turno, seu Anteparo tem um bônus de +3 de CA;\n➤ [-] Mago Combo: Seu multiplicador de combo só aumenta quando você usar Magias de Suporte e você não pode usar os bônus dele para magias que não sejam de Suporte.",
+  "ordem": 96
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Mago de Apoio",
+  "nivel": 3,
+  "texto": "➤ Você é capaz de usar seu Anteparo Aprimorado para levar uma criatura que esteja ao alcance de Toque junto com você, fazendo ela se beneficiar da Classe de Armadura, porém sem o bônus de +3;\n➤ [+] Aprimoramento: Você pode trocar o alvo de magias de Auto-Aprimoramento de “você” para “1 criatura”.",
+  "ordem": 97
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Necromante",
+  "nivel": null,
+  "texto": "Alguns magos acreditam na sua própria força e potencial, outros confiam nos seus aliados e os auxiliam no combate, você, no entanto, vai por um caminho totalmente diferente: você cria os seus próprios aliados e os coordena como um general.\n➤ Sempre que você usa uma magia que não seja do tipo “Invocação” ela ganha um acréscimo de PR igual ao dobro do Círculo dela, que não conta para o seu Limite de Ressonância;\n➤ Você pode manter até 2 magias de invocação em campo simultâneamente;\n➤ Você tem vantagem em Testes de Concentração para não deixar suas invocações saírem do controle.",
+  "ordem": 98
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Necromante",
+  "nivel": 1,
+  "texto": "➤ [⇄] Necromancia Avançada: Você entende a fundo o conceito da necromancia mágica e como ela funciona nas suas magias, com isso você lapidou suas técnicas de forma a deixá-las ainda mais poderosas. Ao escolher magias do tipo Invocação como suas Magias Assinaturas, você pode aplicar os seguintes efeitos nelas.\n   • Suas criaturas podem agir no mesmo turno que foram invocadas;\n   • Você pode usar sua Ação Padrão para realizar uma ação adicional com sua invocação.\n➤ [+] Sacrificar Criatura: Você pode usar sua Reação para mover uma Invocação sua no alcance do deslocamento dela para frente de uma Jogada de Ataque que você vai receber. Não é considerada a Classe de Armadura dela para acerto e ela recebe o dobro do dano do ataque.",
+  "ordem": 99
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Necromante",
+  "nivel": 2,
+  "texto": "➤ Você não consegue utilizar a habilidade Mago Combo;\n➤ [+] Concentração Total: Você passa a usar o atributo Sabedoria para manter a Concentração ao invés de Constituição. Além disso, sua DT para testes de Concentração não podem ser maiores do que 20, independente do dano que receba.",
+  "ordem": 100
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Necromante",
+  "nivel": 3,
+  "texto": "➤ Você pode manter uma terceira criatura ativa no campo, mas você trata todas as três criaturas como Magias Sus\n➤ [+] Invocação Acelerada: Você pode, um número de vezes igual seu Nível, canalizar uma magia de Invocação como uma Ação Bônus no seu turno.",
+  "ordem": 101
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Ladino",
+  "nivel": null,
+  "texto": "Treinados para serem a sombra do grupo, oportunistas, observadores e muitas vezes trapaceiros. Usam artimanhas para saírem por cima, nada de ir no mano-a-mano, você espreita seu alvo e espera o melhor momento para atacar. Também chamados de “ninjas” pelo povo das Peônias.\nSalvaguarda: Destreza ou Carisma\nPontos de Vida Adicionais\nNível\n0 1 2 3 4 5\nValor de Pontos de Vida +5 +10 +20 +30 +40 +50\nLembrando que esses valores não se somam, o bônus é substituído sempre que você sobe de nível.",
+  "ordem": 102
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Ladino",
+  "nivel": 0,
+  "texto": "➤ Você é proficiente em todos os tipos de armas leves cortantes (facas, espadas curtas, kunais, etc);\n➤ Você é proficiente em armadura leve;\n➤ Seu modificador de acerto para ataques corpo-a-corpo e manobras segue o seguinte cálculo: Atributo-Chave + Proficiência; sendo que, independente do resultado, o valor mínimo do seu modificador de acerto é de +5;\n➤ Desviar: Ao ser alvo de uma jogada de ataque, você pode tentar desviar dele, evitando todo o dano. O cálculo da sua CA desviando é de 10 + Destreza + Proficiência;\n➤ Anular Presença: Você se move, se veste e fala como alguém que quer passar despercebido, isso te facilita na hora de se esconder do alvo. Você tem vantagem em Testes de Destreza (Furtividade) desde que não esteja no campo de visão da criatura.",
+  "ordem": 103
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Ladino",
+  "nivel": 1,
+  "texto": "➤ Assassinar: Enquanto estiver furtivo, seu primeiro ataque corpo-a-corpo causa dados de dano adicional igual ao seu Nível x 2;\n➤ Aparar: Ao ser alvo de uma jogada de ataque, você pode tentar aparar ela, não recebendo dano e abrindo uma brecha na guarda do oponente. O cálculo da sua Classe de Armadura aparando é de 8 + Destreza + Proficiência. Caso o ataque seja menor que a sua CA, você pode escolher entre deixar a criatura Desprevenida ao próximo ataque que ela receber ou realizar um Ataque que causa metade do dano (este ataque não pode ser alvo de efeitos que realizar um ataque contra ele).",
+  "ordem": 104
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Ladino",
+  "nivel": 2,
+  "texto": "➤ Ajuste de Potência: Seus ataques corpo-a-corpo causam +1 dado de dano;\n➤ Ação Ágil: Uma vez por turno você recebe uma ação extra para Disparar, Esconder-se ou Esquivar.",
+  "ordem": 105
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Ladino",
+  "nivel": 3,
+  "texto": "➤ Perito: Você pode se tornar proficiente em uma perícia adicional e pode escolher duas perícias que já é proficiente para deixar de ser, se tornando proficiente em outras duas no lugar;\n➤ Ataque Múltiplo: Você pode realizar dois ataques corpo-a-corpo como parte da mesma ação de Atacar;\n➤ Ladino Experiente: Você pode escolher mais um caminho para seguir, recebendo as habilidades e bônus dela.",
+  "ordem": 106
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Ladino",
+  "nivel": 4,
+  "texto": "➤ Reflexos Afiados: Ao fazer um Salvaguarda de Destreza para reduzir um efeito ou dano pela metade, você o anula caso tenha sucesso. Você não pode usar essa habilidade contra ataque que te pegaram de surpresa;\n➤ Agir Primeiro: Você passa a adicionar seu valor de proficiência na Iniciativa. Sempre que atacar uma criatura no turno que ainda não fez sua ação, sua margem de crítico para acertá-lo reduz em -2. Você pode usar uma Ação Completa para refazer o teste de iniciativa;\n➤ Habilidade Assinatura: Você cria uma habilidade única para a sua Classe ou Caminho com a aprovação do Mestre.",
+  "ordem": 107
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Ladino",
+  "nivel": 5,
+  "texto": "➤ Você passa a usar o bônus de dano do Assassinar sempre que tiver vantagem em um ataque, abdicando do bônus da vantagem. Para cada ataque consecutivo feito dessa forma, diminua o dano em -1 dado;\n➤ Ataque Múltiplo: Você pode realizar três ataques corpo-a-corpo como parte da mesma ação de Atacar;\n➤ Ladino Lendário: Você pode escolher mais um caminho para seguir, recebendo as habilidades e bônus dela.\nAssim que atinge o Nível 1 você deve escolher um caminho pelo qual irá seguir, por conta da natureza mais “simples” da sua Classe é imprescindível que você busque uma especialização nela para se destacar e evoluir.",
+  "ordem": 108
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Assassino",
+  "nivel": null,
+  "texto": "Você vai pelo simples: matar sem ser visto, um assassino, você dá golpes com o intuito de finalizar sempre e consegue sumir com muito mais facilidade.",
+  "ordem": 109
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Assassino",
+  "nivel": 1,
+  "texto": "➤ [⇄] Misturando na Multidão: Caso tenha pelo menos uma criatura a 1 bloco de você, você consegue fazer um Teste de Destreza (Furtividade) sem vantagem para entrar em furtividade;\n➤ [⇄] Assassinar Aprimorado: Você passa a causar seu Nível x 3 dados de dano adicional. Caso a criatura esteja com menos da metade da vida, você pode considerar seu acerto um crítico automático, podendo fazer isso uma vez por criatura.",
+  "ordem": 110
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Assassino",
+  "nivel": 2,
+  "texto": "➤ Você considera um sucesso automático a jogada de ataque para executar a técnica Sand Throw desde que tenha vantagem na jogada de ataque. Ou você pode optar por usá-la sem essa vantagem, mas custando 1 PF a menos;\n➤ Você pode manter sua Furtividade sem necessidade de refazer o teste ao se mover usando o Shadow Step. Ou você pode optar por usá-la sem essa vantagem, mas custando 1 PF a menos.",
+  "ordem": 111
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Assassino",
+  "nivel": 3,
+  "texto": "➤ Você pode usar os bônus de furtividade ao executar a técnica Channeled Smite, se o fizer assim, a criatura tem desvantagem na Salvaguarda de Constituição;\n➤ Você tem um desconto de 1 Ponto de Fôlego para ativar e manter a Lethal e Precision Stance.",
+  "ordem": 112
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Envenenador",
+  "nivel": null,
+  "texto": "Confiar que um único ataque irá finalizar seus alvos para você é “contar demais com a sorte”, você busca a garantia com venenos e substâncias nocivas embebidas na sua lâmina, mesmo que não seja letal de forma imediata, você vai matando a vítima aos poucos.",
+  "ordem": 113
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Envenenador",
+  "nivel": 1,
+  "texto": "➤ [+] Embeber Lâmina: Você pode carregar consigo um item exclusivo chamado “Veneno Potente”. Você pode embeber sua arma com o veneno como uma Ação de Movimento, a criatura acertada pelo seu próximo ataque deve fazer um Salvaguarda de Constituição (DT 10 + Destreza + sua Proficiência) para não ficar envenenada e receber 1d6+6 de dano venenoso todo começo de turno. Esse envenenamento encerra assim que a criatura conseguir superar a sua DT, não seguindo o tratamento padrão descrito na condição. Você pode carregar consigo um número de venenos igual ao seu Nível x 2.",
+  "ordem": 114
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Envenenador",
+  "nivel": 2,
+  "texto": "➤ Sua Ação Ágil pode ser usada para a habilidade “Embeber Lâmina” também;\n➤ [+] Aumentar Dose: Você pode usar até 3 doses do veneno de uma vez ao Embeber Lâmina, aumentando a DT do teste em +1 e o dano venenoso em +1 dado para cada veneno usado a mais.",
+  "ordem": 115
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Envenenador",
+  "nivel": 3,
+  "texto": "➤ Você pode usar 6 doses do veneno de uma vez para aplicar a condição de veneno normalmente, não sendo encerrada pelo Salvaguarda de Constituição;\n➤ Seus venenos passam a ser capazes de afetar criaturas imunes ao envenenamento, mas não consegue usar a característica das 6 doses nela. Além disso, a criatura tem vantagem em testes para resistir ao veneno.",
+  "ordem": 116
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Trapaceiro",
+  "nivel": null,
+  "texto": "Você aprendeu a lutar de forma suja, sempre priorizando atrapalhar o combate do outro de forma que você possa se aproveitar facilmente dessas pequenas vantagens que cria.\n➤ Você recebe proficiência com Armaduras Mágicas.",
+  "ordem": 117
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Trapaceiro",
+  "nivel": 1,
+  "texto": "➤ [+] Fintar: Para tirar uma pequena vantagem, você se torna hábil o suficiente para enganar os outros com seus ataques, os confundindo durante o embate. Uma vez por turno, quando realizar uma jogada de ataque, você pode gastar uma Ação de Movimento para fazer um teste de Destreza ou Carisma contra um teste de Percepção do alvo, e caso ganhe, o alvo recebe -2 na CA, podendo somar com outros efeitos redutores. Se estiver furtivo, você não precisa gastar uma Ação de Movimento;\n➤ [+] Magia Aproveitadora: Sempre que canalizar uma magia enquanto estiver furtivo, pode colocar um bônus da habilidade “Magia Assinatura” da Classe Mago.",
+  "ordem": 118
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Trapaceiro",
+  "nivel": 2,
+  "texto": "➤ Você pode usar sua Ação Ágil como execução da magia Invisibility com um adicional de +6 PR (desconsiderando Limite de Ressonância);\n➤ [+] Jogo Sujo: Você é um mestre na arte da trapaça, e dessa forma, você recebe 5 pontos no começo de uma cena de combate ou de perigo iminente e pode usá-los para “trapacear”. Sempre que fizer uma rolagem que vai falhar ou uma rolagem contra você que vai ser bem sucedida, você pode usar esses pontos para aumentar o valor da sua rolagem ou diminuir a rolagem do inimigo. Descrevendo a forma que você trapaceou para forçar essa falha ou sucesso.",
+  "ordem": 119
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Trapaceiro",
+  "nivel": 3,
+  "texto": "➤ Após fazer uma ação que encerraria o efeito da magia Invisibility, você pode fazer um Salvaguarda de Sabedoria (DT 18) para se manter nela ainda. Porém, recebe desvantagem no Teste de Furtividade contra criaturas que possam te notar de outras formas (como essência, por exemplo). Você só pode usar esse efeito uma vez por Invisibility, devendo canalizar outro para renovar o efeito.",
+  "ordem": 120
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Ninja",
+  "nivel": null,
+  "texto": "Treinado na arte da furtividade e se mover com velocidade, se tornando especialistas em movimentação, esquiva e itens de fácil e ágil manejo, como shurikens, kunais, entre outros\n➤ Você precisa se manter leve para sua movimentação, e por isso, o espaço do seu inventário é equivalente ao inventário de -1 de força.",
+  "ordem": 121
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Ninja",
+  "nivel": 1,
+  "texto": "➤ Enquanto estiver segurando uma kunai, seu primeiro Aparar na rodada é calculado com o valor base de 12 ao invés de 8. Diminuindo em -2 nos próximos Aparos até chegar na base 8 novamente;\n➤ [⇄] Execução Ninja: Você se torna capaz de utilizar a habilidade “Assassinar” à distância com armas ninja (shurikens e kunais);\n➤ [⇄] Furtividade Ninja: Você pode se mover, saltar e fazer qualquer ação que não seja Atacar diretamente um alvo ou emitir som (falando, gritando) sem sair da Furtividade.",
+  "ordem": 122
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Ninja",
+  "nivel": 2,
+  "texto": "➤ Você pode usar sua Ação Ágil para Usar um Consumível, Trocar de Arma ou Saltar;\n➤ [+] Acrobacia Ninja: Você não precisa mais se mover antes de realizar os saltos, além disso considere seu valor no atributo Destreza e proficiência na perícia Acrobacia ao invés de Força e Atletismo para determinar a distância que pula. Além disso, sempre que for Saltar você pode fazer um Teste de Acrobacia (DT 15) para tentar saltar mais uma vez de onde pousou.",
+  "ordem": 123
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Ninja",
+  "nivel": 3,
+  "texto": "➤ [+] Infiltração: Fora de uma cena de combate, você pode tentar se esgueirar para dentro de um lugar furtivamente para obter informação. Enquanto não tiver nenhuma criatura a até 10 blocos de distância de você, você é incapaz de perder sua Vantagem em testes de Furtividade e tem seu Deslocamento base dobrado, além disso recebe Vantagem em testes para descobrir armadilhas, alarmes e semelhantes.",
+  "ordem": 124
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Sabotador",
+  "nivel": null,
+  "texto": "Se tornando um especialista em armadilhas após um tempo de estudo, aprendendo a montá-las e desmontá-las com agilidade.",
+  "ordem": 125
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Sabotador",
+  "nivel": 1,
+  "texto": "➤ [+] Lançar Armadilha: Você pode arremessar suas armadilhas para prepará-las de forma surpresa, em até 9 blocos de alcance, a armadilha fica oculta ao atingir o bloco. Inimigos que puderem ver você arremessando ela, podem realizar um Salvaguarda de Sabedoria para ver onde a armadilha cai, assim podendo preveni-las. Armadilhas à até 3 blocos de distância de um alvo são mais fáceis de perceber, diminuindo a Dificuldade do Teste em -1 para cada bloco mais próximo;\n➤ [+] Armadilhas Iniciais: Você recebe e tem acesso às seguintes armadilhas no nível 1:\n   • Armadilha de Urso. Uma armadilha comum utilizada para caça, ativada quando pisam sobre ela, se fechando e prendendo o pé do alvo. Causa 4d6 de Dano Perfurante e aplica a condição Impedido. O alvo pode tentar evitar a armadilha com um Salvaguarda de Sabedoria, e caso falhe, sofre o dano e o efeito, além disso, pode tentar remover a armadilha no início do próximo turno dele com um Salvaguarda de Força;\n   • Armadilha de Espinho. Uma armadilha também comum, que pode ocupar uma linha de 3 blocos, e quando um alvo pisa por cima dela, é ativada, perfurando seus pés. Causa 2d6 de Dano Perfurante. O alvo pode tentar evitar a armadilha com um Salvaguarda de Destreza, e caso passe, sofre metade do dano. Além disso, o alvo fica com os espinhos presos no pé, precisando gastar uma ação de movimento para removê-los, caso contrário, continuará recebendo 2d6 de dano a cada turno;\n   • Armadilha de Luz. Uma armadilha rápida que é ativada quando se aproxima em um raio de até 3 blocos, e quando ativada, libera uma forte explosão de luz, cegando todos que estiverem olhando para ela. Alvos atingidos devem realizar um Salvaguarda de Destreza para desviar o olhar e não receberem a condição Cego até o final do próximo turno;\n   • Mina Terrestre. Uma armadilha explosiva que é ativada ao saírem de cima dela, causando 8d6 de dano de Fogo no alvo. O alvo pode realizar um Salvaguarda de Sabedoria para evitar de pisar nela caso ela seja ativada.",
+  "ordem": 126
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Sabotador",
+  "nivel": 2,
+  "texto": "[+] L",
+  "ordem": 127
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Suporte",
+  "nivel": null,
+  "texto": "Para quem vê de fora um grupo sempre pensa que as peças-chave de um time são os cavaleiros ou os magos, mas para quem está dentro daquele mesmo time vai dizer sem sombra de dúvidas que o “pessoal do suporte” são indispensáveis, com seus preparativos e salvando suas vidas no último momento.\nSalvaguarda: Inteligência ou Carisma\nPontos de Vida Adicionais\nNível\n0 1 2 3 4 5\nValor de Pontos de Vida +5 +10 +20 +30 +40 +50\nLembrando que esses valores não se somam, o bônus é substituído sempre que você sobe de nível.",
+  "ordem": 128
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Suporte",
+  "nivel": 0,
+  "texto": "➤ Você não é proficiente em nenhum tipo de arma;\n➤ Você é proficiente em armadura leve;\n➤ Seu modificador de acerto para ataques é o valor do atributo-chave apenas;\n➤ Desviar: Ao ser alvo de uma jogada de ataque, você pode tentar desviar dele, evitando todo o dano. O cálculo da sua CA desviando é de 10 + Destreza + Proficiência;\n➤ Ajudar: Você aprendeu na prática como auxiliar o time em suas atividades. Como uma Ação Padrão você pode fazer com que a próxima ação do seu aliado que exige uma rolagem seja feita com vantagem, se já possuir vantagem adiciona +5 no resultado. Você pode usar essa habilidade como uma Reação caso não tenha usado ela como uma Ação Padrão nessa rodada, mas ela passa a conceder um bônus de +3 na rolagem ao invés de vantagem;\n➤ Dedicação: Ao invés de focar no combate como a maioria, você se aperfeiçoou nos estudos e na prática de outras habilidades não voltadas diretamente ao combate. Você recebe +3 perícias para ser proficiente (exceto Atletismo, Acrobacia e Ocultismo) e pode escolher uma que já é proficiente para dobrar o bônus de proficiência (exceto Atletismo).",
+  "ordem": 129
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Suporte",
+  "nivel": 1,
+  "texto": "➤ Bom senso: Por não estar tão preocupado com outras coisas, pode focar nos problemas que te aparecem com mais facilidade e assertividade. Sempre que se deparar com uma situação que não sabe o que fazer ou há dúvida entre duas escolhas, você pode pedir para o mestre uma “dica”, que seria o seu bom senso falando. Você pode usar essa habilidade até 3 vezes por dia;\n➤ Recuar: Você pode usar sua Ação de Movimento para se preparar para recuar. E ao ser alvo de uma jogada de ataque, você move todo seu deslocamento para uma outra posição. O cálculo da sua Classe de Armadura recuando é de 12 + Destreza ou Inteligência + Proficiência.",
+  "ordem": 130
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Suporte",
+  "nivel": 2,
+  "texto": "➤ Escolha uma perícia a qual já seja proficiente (exceto Atletismo, Acrobacia e Ocultismo) e dobre o bônus de proficiência nela;\n➤ Talento Confiável: Toda vez que fizer um teste de perícia na qual é proficiente, você passa a tratar resultados no D20 menores que 10 (exceto crítico negativo “1”) como um 10.",
+  "ordem": 131
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Suporte",
+  "nivel": 3,
+  "texto": "➤ Você se torna proficiente em duas perícias adicionais (exceto Atletismo, Acrobacia e Ocultismo) e pode escolher três perícias que já é proficiente para deixar de ser, se tornando proficiente em outras três no lugar;\n➤ Multi Tarefas: Você pode realizar duas ações como parte da mesma Ação Padrão desde que elas não sejam ofensivas diretamente;\n➤ Suporte Experiente: Você pode escolher mais um caminho para seguir, recebendo as habilidades e bônus dela.",
+  "ordem": 132
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Suporte",
+  "nivel": 4,
+  "texto": "➤ Intromissão: Você pode usar sua Reação para realizar o mesmo teste de perícia que um aliado estiver prestes a falhar, caso passe e for possível se intrometer, é considerado o seu resultado ao invés do aliado;\n➤ Instrução Prévia: Você gasta 5 minutos antes de uma possível cena, instruindo seus aliados em como proceder (podendo fazer isso narrado ou só pular o tempo). Os aliados instruídos recebem 3 “Instruções” e eles podem gastar elas para adicionar seu modificador de Sabedoria ou Inteligência + metade da sua proficiência em um teste;\n➤ Habilidade Assinatura: Você cria uma habilidade única para a sua Classe ou Caminho com a aprovação do Mestre.",
+  "ordem": 133
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Suporte",
+  "nivel": 5,
+  "texto": "➤ Você passa a se tornar proficiente em todas as perícias, e dobra o bônus de proficiência em todas aquelas que era antes de adquirir o Nível 5;\n➤ Multi Tarefas: Você pode realizar três ações como parte da mesma Ação Padrão desde que elas não sejam ofensivas diretamente;\n➤ Suporte Lendário: Você pode escolher mais um caminho para seguir, recebendo as habilidades e bônus dela.\nAssim que atinge o Nível 1 você deve escolher um caminho pelo qual irá seguir, por conta da natureza mais “simples” da sua Classe é imprescindível que você busque uma especialização nela para se destacar e evoluir.",
+  "ordem": 134
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Médico de Campo",
+  "nivel": null,
+  "texto": "Seu papel é salvar vidas, você faz o possível para ninguém se machucar gravemente no campo de batalha.\n➤ Para usar esse caminho você deve pelo menos saber usar um Kit Médico.",
+  "ordem": 135
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Médico de Campo",
+  "nivel": 1,
+  "texto": "➤ [+] Salva-Vidas: Você recebe um bônus de +3 para fazer um tratamento médico em uma criatura que esteja em estado de “morrendo”, além disso pode re-rolar uma falha uma vez por criatura que estiver tratando.",
+  "ordem": 136
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Médico de Campo",
+  "nivel": 2,
+  "texto": "➤ [+] Equipe Solo: Você consegue tratar até 3 criaturas simultâneamente em Morrendo desde que elas estejam adjacentes a você. O teste de Medicina reduz em -2 para cada criatura;\n➤ [+] Sintetizar Remédio: Você pode sintetizar remédios e curas que encerram uma condição tratável por Medicina instantâneamente ao custo de um Kit Médico (Novato). Você pode fazer isso uma vez por turno sem custo de Ação.",
+  "ordem": 137
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Médico de Campo",
+  "nivel": 3,
+  "texto": "➤ Você ganha 3 sucessos automáticos em testes de Medicina na cena de combate ou pós-combate, podendo gastá-los como quiser, mas só os recupera no outro dia.",
+  "ordem": 138
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Bardo",
+  "nivel": null,
+  "texto": "Você entendeu que acima de tudo, de equipamento, habilidade ou preparativos o fator decisivo que faz a vitória ser possível é a confiança, um grupo motivado e com a moral elevada é capaz de fazer o impossível mesmo sem equipamentos adequados. Sua música e canções são o alento dos bravos guerreiros.\n➤ Você deve estar portando um instrumento musical para usar essa classe;\n➤ Você recebe proficiência em Armaduras Mágicas;\n➤ Não é um requisito, mas para usar esse caminho em sua totalidade é recomendável que seja capaz de usar Magias de Som, sejam seladas em algum instrumento ou por conta própria.",
+  "ordem": 139
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Bardo",
+  "nivel": 1,
+  "texto": "➤ [⇄] Ajuda Inspiradora: Ao invés de simplesmente ajudar seus aliados, você faz eles darem tudo de si com as suas músicas, você os inspira. Usando uma Ação Padrão você pode fazer um Teste de Carisma + Proficiência (DT 15) tocar uma música propícia para o momento, em caso de sucesso todos os aliados que podem escutá-la recebem um bônus igual seu Nível x 2 na próxima rolagem que fizerem e metade em um fracasso.",
+  "ordem": 140
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Bardo",
+  "nivel": 2,
+  "texto": "➤ [+] Contar História: Você pode contar uma história no acampamento, fazendo as pessoas relaxarem e se sentirem mais acolhidas e relaxadas. Fazendo isso você aumenta a qualidade do Acampamento em +1 (leia o Capítulo 8 Acampamento);\n➤ [+] Repertório Cultural: Você pode usar Carisma ao invés de Sabedoria para teste de História que envolvam heróis, momentos épicos e tudo relacionado ao ato de ser um bardo.",
+  "ordem": 141
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Bardo",
+  "nivel": 3,
+  "texto": "➤ Com sua Ajuda Inspiradora você pode fazer um teste DT 20 para fazer um único aliado recuperar usos de uma habilidade que já tenha alcançado os limites de uso. Você pode fazer isso uma vez por cena (essa habilidade não pode ser recuperada pela Ajuda Inspiradora).",
+  "ordem": 142
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Diplomata",
+  "nivel": null,
+  "texto": "Você desarma conflitos antes mesmo que eles se iniciem, seus esforços não estão em ajudar no “durante” e sim impedir antes que eles aconteçam, mas se não houver outra escolha você vai tentar atingir bem onde dói no seu inimigo.\n➤ Você deve ser proficiente em Diplomacia para usar esse caminho;\n➤ É recomendado que seu atributo principal seja Carisma.",
+  "ordem": 143
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Diplomata",
+  "nivel": 1,
+  "texto": "➤ [+] Voz Eloquente: Você recebe vantagem em testes de Carisma para negociar, impedir, reverter uma situação complicada ou até mesmo ganhar alguma vantagem;\n➤ [+] Língua Afiada: Como uma Ação Padrão você pode tentar insultar o seu inimigo, realizando um teste de Carisma + Proficiência resistido por uma Salvaguarda de Sabedoria ou Carisma do alvo, causando 2d4 + Carisma de dano moral na criatura. Em caso de sucesso crítico no seu teste, falha crítica no salvaguarda ou a critério do Mestre, a criatura pode receber 1 Ponto de Pavor ou uma condição condizente com o que foi dito.",
+  "ordem": 144
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Diplomata",
+  "nivel": 2,
+  "texto": "➤ O efeito de sucesso crítico da sua Língua Afiada agora funciona quando o seu teste de Carisma é 10 pontos maior que o do Salvaguarda do seu alvo. Além disso, você pode optar por fazer um teste de Intimidação ou Provocação com Desvantagem no lugar do teste de Carisma.",
+  "ordem": 145
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Diplomata",
+  "nivel": 3,
+  "texto": "➤ [+] Debate: Você pode incitar um debate com uma criatura racional que possa lhe ouvir, puxando algum determinado assunto contra ela, vocês dois, então, começam a discutir. Quando duas criaturas estão discutindo, elas entram em uma Rodada Especial que acontece na parte da Iniciativa. Os observadores podem permanecer sem intervir ou intervir no debate, considerando que a Rodada Especial acontece no turno da criatura que está mais abaixo na ordem, ao intervirem o debate se encerra sem conclusão de ambos os lados e os Pontos de Moral são mantidos como estão até o fim da cena. Debates funcionam da seguinte forma:\n   • Os envolvidos têm Pontos de Moral igual ao seu valor de Vontade ou Carisma. Criaturas ao zerarem seus Pontos de Moral ficam Paralisadas por um turno e Abaladas pelo resto da cena;\n   • Um debate pode correr de forma mais livre, onde os lados dão seus pontos e os defendem, e quem é dado como perdedor perde 1 Ponto de Moral. Ou os envolvidos podem decidir entre si quem irá começar o embate e que ação irá tomar: ■ Provocar: você faz uma provocação ao seu adversário, o insultando ou deixando a entender algo que ele irá se ofender fazendo um teste de Provocação resistido pelo Salvaguarda de Sabedoria ou Carisma. Criaturas provocadas têm desvantagem para resistir ao próximo ataque que você fizer no debate; ■ Mentir: você inventa uma mentira para deixar o adversário encurralado ou desnorteado, fazendo um teste de Persuasão resistido por uma Salvaguarda de Inteligência ou Carisma do adversário. Criaturas que caiam na sua mentira perdem 1 Ponto de Moral e sofrem 1 Ponto de Moral a mais em suas próximas ações que utilizarem dessa mentira, até que ele resista a uma delas; ■ Intimidar: você tenta fazer o adversário temer você de alguma forma, fazê-lo recuar ou demonstrar superioridade fazendo um teste de Intimidação resistido por uma Salvaguarda de Sabedoria ou Carisma. Alvos intimidados perdem 2 Pontos de Moral, porém caso eles resistam e demonstrem que suas intimidações não o afetam, você perde 1 Ponto de Moral e não consegue mais intimidá-lo; ■ Negociar: você tenta negociar com seu adversário, fazendo com que ele repense se vale a pena ir contra você ou se é mais vantajoso estar com você. A depender da sua proposta, o Mestre estipula uma DT para que você supere com um teste de Diplomacia, caso faça isso, o debate encerra automaticamente e o adversário vira um aliado temporário.\n   • Abandonar um Debate que você já começou faz seus Pontos de Moral zerar automaticamente. Rodar “1” no dado para resistir a um ataque de debate dobra o dano ou efeitos dele e rodar “20” no “ataque” também.",
+  "ordem": 146
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Estrategista",
+  "nivel": null,
+  "texto": "Você enxerga as batalhas como um tabuleiro de xadrez, nada é impossível desde que as peças estejam no lugar certo e se movam da melhor forma possível. Sua mente calcula as jogadas e traça a melhor rota para a vitória.",
+  "ordem": 147
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Estrategista",
+  "nivel": 1,
+  "texto": "➤ [+] Planejamento: Você pode bolar uma formação, plano de ação ou uma estratégia específica, caso ela seja condizente e o Mestre a aceite, todos os envolvidos nela recebem um bônus de +2 em todos os testes relacionados às suas funções enquanto a estratégia estiver em vigor. Além disso, todos os envolvidos têm direito a refazer um teste envolvendo sua função uma vez por encontro;\n➤ [+] Ordem de Emergência: Seu trabalho é estar sempre atento ao “tabuleiro” e como as “peças” estão se movendo, quando algo vai sair do previsto você pode tentar consertar. Uma vez por dia você pode usar sua Reação quando seu companheiro está prestes a falhar em um teste ou receber um ataque que um aviso seu poderia evitar, fazendo com que ele passe automaticamente no teste ou não receba ou ataque.",
+  "ordem": 148
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Estrategista",
+  "nivel": 2,
+  "texto": "➤ [+] Bater em Retirada: No início da iniciativa você pode ordenar que todos batam em retirada em direção a sair do combate. Aqueles que seguirem sua ordem podem se mover durante o turno e aproveitarem da sua Classe de Armadura do Recuar se quiserem;\n➤ [+] Posição Perfeita: Você pode fazer um teste de Inteligência ou Sabedoria + Proficiência para tentar procurar a posição perfeita naquela cena. O Mestre estipula um local e que Classe provavelmente se beneficiaria dela e uma DT. Você tem que acumular 2 sucessos para encontrar o local. Você pode ordenar que uma pessoa daquela Classe vá para o ponto, se ela fizer isso toda rolagem que ela fizer no primeiro turno que estiver naquela posição é feita com Vantagem e toda rolagem que uma criatura inimiga fizer contra ele é feita com Desvantagem. Podem haver ou não mais de uma Posição Perfeita na cena, a critério do Mestre.",
+  "ordem": 149
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Estrategista",
+  "nivel": 3,
+  "texto": "➤ [+] Passar a Vez: Você pode usar sua Ação Completa e Reação para fazer com que qualquer criatura aliada possa usar uma única Ação Padrão na sua iniciativa.",
+  "ordem": 150
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Muambeiro",
+  "nivel": null,
+  "texto": "Você consegue se mover mesmo com uma mochila enorme, não tem nada a ver com força, é organização e um certo vício de acúmulo, mas fato é que sua presença costuma ser muito útil, tem de tudo um pouco na sua mochila.\n➤ Você deve ter no mínimo 1 de Força para seguir por esse caminho.",
+  "ordem": 151
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Muambeiro",
+  "nivel": 1,
+  "texto": "➤ [+] Bolso sem Fundo: Você otimiza melhor o seu inventário, podendo encher um barril de Ferro ao invés de um comum para ser o seu inventário.\n➤ [+] “Ainda bem que eu trouxe isso!”: Uma vez por dia você pode “puxar” um item na sua mochila que você não tinha trago previamente, como se ele estivesse coincidentemente guardado no fundo da mochila.",
+  "ordem": 152
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Muambeiro",
+  "nivel": 2,
+  "texto": "➤ [+] Organizar Mochila: Antes de uma missão ou durante um Acampamento (1 PI) você pode organizar uma quantidade de mochilas/inventários igual ao seu Nível. Mochilas organizadas por você aumentam em “1 passo” a capacidade de carga: Metade → Normal → Dobro. Você não consegue aumentar capacidades de carga que já são o dobro.",
+  "ordem": 153
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Muambeiro",
+  "nivel": 3,
+  "texto": "➤ Sua habilidade Bolso sem Fundo agora te deixa carregar o dobro de itens. Caso você já consiga carregar o dobro de itens, recebe +1 inventário básico para levar;\n➤ Sua habilidade “Ainda bem que trouxe isso!” agora pode ser usada 3 vezes por dia ao invés de uma.",
+  "ordem": 154
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Ocultista",
+  "nivel": null,
+  "texto": "(Esta Classe só Pode ser pega no Nível 1)\nVocê é um estudioso de rituais, das práticas ocultas e da escrita de runas. Sua versatilidade é algo temido, você é capaz de fazer muitas coisas e é muitas vezes visto como “alguém imprevisível” pelos seus aliados, você pensa da sua própria forma e enxerga o mundo com outros olhos.\nSalvaguarda: Sabedoria ou Carisma\nPontos de Vida Adicionais\nNível\n0 1 2 3 4 5\nValor de Pontos de Vida +5 +10 +20 +30 +40 +50\nLembrando que esses valores não se somam, o bônus é substituído sempre que você sobe de nível.",
+  "ordem": 155
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Ocultista",
+  "nivel": 0,
+  "texto": "➤ Você deve, no mínimo, saber Canalizar Essência e um ritual para ser um Ocultista.\n➤ Você não é proficiente em nenhum tipo de arma;\n➤ Você é proficiente em armadura leve;\n➤ Seu modificador de acerto para ataques é o valor do atributo-chave apenas;\n➤ Desviar: Ao ser alvo de uma jogada de ataque, você pode tentar desviar dele, evitando todo o dano. O cálculo da sua CA desviando é de 10 + Destreza + Proficiência;\n➤ Ritualista: Você tem redução ao dano de essência dos rituais igual a Nível x 5, tendo\n3 de redução no Nível 0.",
+  "ordem": 156
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Ocultista",
+  "nivel": 1,
+  "texto": "➤ Você deve saber Transmutar Essência para atingir esse nível.\n➤ Transmutação Veloz: Como uma Ação Padrão você pode abrir o seu “Tablet de Transmutação” e transmutar 1 item de dentro dele;\n➤ Anteparo: Você pode usar sua Ação de Movimento para se preparar para utilizar um ritual portátil, falado e etc, de deslocamento e tentar evitar um ataque. O cálculo da sua Classe de Armadura usando anteparo é de 12 + Sabedoria ou Carisma + Proficiência. Sendo bem sucedido ou não na esquiva, você gasta a essência, recurso e etc.",
+  "ordem": 157
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Ocultista",
+  "nivel": 2,
+  "texto": "➤ Você deve ter proficiência com a perícia Ocultismo para atingir esse nível.\n➤ Confeccionar Talismã: Você duplica o seu valor de proficiência para Desenhar um Ritual Rúnico Simples em um Talismã durante uma cena;\n➤ Mãos Rápidas: Você nunca tem resultado de -1 em testes de Desenhar e Escolher Catalisadores, considere resultado 0 em 1 e resultado +1 em +2. Caso tire +2 no resultado por padrão, pode fazer mais um teste de Ação Padrão para progredir no ritual (isso não funcionará de novo se esse novo teste for +2).",
+  "ordem": 158
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Ocultista",
+  "nivel": 3,
+  "texto": "➤ Seu Anteparo utilizando Talismãs dobra o bônus de Sabedoria;\n➤ Perito: Você pode se tornar proficiente em uma perícia adicional e pode escolher duas perícias que já é proficiente para deixar de ser, se tornando proficiente em outras duas no lugar;\n➤ Ocultista Experiente: Você pode escolher mais um caminho para seguir, recebendo as habilidades e bônus dela.",
+  "ordem": 159
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Ocultista",
+  "nivel": 4,
+  "texto": "➤ Você dobra sua proficiência da perícia Ocultismo;\n➤ Calejamento do Ofício: Sempre que começar a preparar um ritual, você começa com\n4 pontos de progressão para distribuir como e no momento que quiser. Caso seja um Ritual Rúnico, são 2 pontos;\n➤ Habilidade Assinatura: Você cria uma habilidade única para a sua Classe ou Caminho com a aprovação do Mestre.",
+  "ordem": 160
+ },
+ {
+  "categoria": "classe",
+  "alvo": "Ocultista",
+  "nivel": 5,
+  "texto": "➤ Seu resultado na progressão de um Ritual é sempre considerado +2. Se, naturalmente, o resultado for um +2, considere +3 na progressão;\n➤ Quebrador de Tabus: Você não chegou aqui sem quebrar algumas regras, e já está um pouco acostumado a fazer isso às vezes. Você consegue armazenar o dobro de Dívida Cármica (200%);\n➤ Ocultista Lendário: Você pode escolher mais um caminho para seguir, recebendo as habilidades e bônus dela.\nAssim que atinge o Nível 1 você deve escolher um caminho pelo qual irá seguir, por conta da natureza mais “simples” da sua Classe é imprescindível que você busque uma especialização nela para se destacar e evoluir.",
+  "ordem": 161
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Especialista",
+  "nivel": null,
+  "texto": "Você se aperfeiçoou em um único tipo de Padrão de Ritual, dedicando todo seu tempo, estudo e esforço em treiná-lo ao máximo, se especializando nele.\n➤ Você deve escolher um ritual que você saiba para ser especialista.",
+  "ordem": 162
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Especialista",
+  "nivel": 1,
+  "texto": "➤ [⇄] Ritualista Especializado: A redução de dano de essência para Padrões de Ritual nos quais você é especialista passa a ser Nível x 10 e você faz as rolagens de Canalizar ele com vantagem.",
+  "ordem": 163
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Especialista",
+  "nivel": 2,
+  "texto": "➤ Você escolhe mais um Padrão de Ritual para ser especialista.\n➤ [⇄] Mãos Calejadas: Além disso, quando você usa uma Ação Completa para fazer uma etapa de um ritual na qual você é especialista, encha toda a barra de progressão.",
+  "ordem": 164
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Especialista",
+  "nivel": 3,
+  "texto": "➤ [+] Eficiência Máxima: Você pode aumentar em +1 a necessidade de progresso em cada etapa de um Ritual de Tier 3 no qual você é especializado (Desenhar passa a exigir 3 progressos, por exemplo), e esse ritual terá o efeito de um de Tier 2.",
+  "ordem": 165
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Mestre do Preparo",
+  "nivel": null,
+  "texto": "Sua forma de tirar proveito do ocultismo foi aprender a criar e armazenar com segurança Rituais Portáteis para serem usados nos momentos de emergência.",
+  "ordem": 166
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Mestre do Preparo",
+  "nivel": 1,
+  "texto": "➤ [+] Rituais Portáteis: Consegue armazenar rituais em frascos como poções, que podem ser arremessados a até 15 blocos, não havendo necessidade de prepará-lo na hora, apenas usá-lo. Você pode armazenar rituais de Tier 3 (1 espaço).\n   • Aumentando para Tier 2 (2 espaços) no Nível 3;\n   • Aumentando para Tier 1 (3 espaços) no Nível 5;\n   • Você tem “espaços” para criar Rituais Portáteis igual o seu Nível, ocupando a quantidade de espaços ao lado da descrição deles nessa habilidade.",
+  "ordem": 167
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Mestre do Preparo",
+  "nivel": 2,
+  "texto": "➤ [⇄] Confeccionar Talismã: Além disso, você pode usar sua Ação Padrão para confeccionar Talismãs de Abreviação;\n➤ [+] Talismã de Abreviação: Você pode usar talismãs para abreviar Sequências Rúnicas. Você pode usar um talismã para aumentar a progressão de Desenhar em 1, podendo jogar o progresso que sobrou no seu teste de desenhar para o Canalizar. Você pode ter Talismãs de Abreviação igual ao seu Nível.",
+  "ordem": 168
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Mestre do Preparo",
+  "nivel": 3,
+  "texto": "➤ [⇄] Anteparo Conjunto: Além disso, você pode usar seu Anteparo para fazer uma criatura a até 9 metros de distância se beneficiar dele.",
+  "ordem": 169
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Especialista em Transmutação",
+  "nivel": null,
+  "texto": "Sua compreensão sobre a composição da essência morta é muito mais profunda que a da maioria dos ocultistas, enquanto eles se limitam a transmutar materiais de um tipo para outro do mesmo, você burla totalmente isso, podendo transformar uma parede de pedra em areia ou um rio de água em ácido. Seu conhecimento e imaginação são o limite.",
+  "ordem": 170
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Especialista em Transmutação",
+  "nivel": 1,
+  "texto": "➤ [⇄] Transmutação de Batalha: Como uma Ação Completa você é capaz de transmutar uma parte do cenário para outra, alterando o ambiente ao seu critério. Para alterações mais complexas você deve fazer um teste de Ocultismo contra a dificuldade estipulada pelo Mestre.",
+  "ordem": 171
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Especialista em Transmutação",
+  "nivel": 2,
+  "texto": "➤ [+] Transmutar Equipamento: Você pode fazer uma jogada de ataque usando a perícia Ocultismo contra a Classe de Armadura do alvo. Caso acerte, você pode escolher entre:\n   • Danificar 1 Ponto de Armadura do alvo;\n   • Danificar a arma do alvo, diminuindo em 1 o passo de dano dela;\n   • Inutilizar um item do alvo.",
+  "ordem": 172
+ },
+ {
+  "categoria": "subclasse",
+  "alvo": "Especialista em Transmutação",
+  "nivel": 3,
+  "texto": "• [+] Absorver Essência Morta: Como uma Ação Completa você é capaz de “sumir” com o equivalente de 2m³ (caixa de 1m x 1m x 1m) de Essência Morta no ambiente que esteja adjacente a você. Aumentando em +1m³ para cada nível subsequente.",
+  "ordem": 173
+ },
+ {
+  "categoria": "origem",
+  "alvo": "Edda",
+  "nivel": null,
+  "texto": "➤ Aventureiro da Guilda - Ao ser de Edda, você passa a receber proficiência em um tipo de arma adicional.",
+  "ordem": 174
+ },
+ {
+  "categoria": "origem",
+  "alvo": "Tharinor",
+  "nivel": null,
+  "texto": "➤ Capital do Conhecimento - Ao ser morador de Tharinor, você passa a receber +2 em testes de História",
+  "ordem": 175
+ },
+ {
+  "categoria": "origem",
+  "alvo": "Elbor",
+  "nivel": null,
+  "texto": "➤ Nascidos da Vida - Quando você nasce em Elbor, você passa a receber vantagens em Salvaguardas de Constituição contra Venenos e vantagem para se mover em terrenos difíceis;\n➤ Mundo dos Sonhos - Ao se tornar morador de Elbor, a partir do mundo dos sonhos, você passa a receber vantagem em Salvaguardas de Sabedoria contra testes de controle Mental",
+  "ordem": 176
+ },
+ {
+  "categoria": "origem",
+  "alvo": "Vagalumes",
+  "nivel": null,
+  "texto": "➤ Sob as Regras: Ao ser morador de Vagalumes, você passa a receber +2 em testes de intuição para identificar mentiras",
+  "ordem": 177
+ },
+ {
+  "categoria": "origem",
+  "alvo": "Velliria",
+  "nivel": null,
+  "texto": "➤ Contra o Divino - Ao ser morador de Velliria, você passa a resistir melhor à influência externa. Você recebe +2 em Salvaguardas contra efeitos mágicos e divinos",
+  "ordem": 178
+ },
+ {
+  "categoria": "origem",
+  "alvo": "Nulis",
+  "nivel": null,
+  "texto": "➤ Memória Corrente - Um morador de Nulis, tem contato direto com a ideia de reminiscência, assim tendo vantagem em testes relacionados a ela",
+  "ordem": 179
+ },
+ {
+  "categoria": "origem",
+  "alvo": "Magnólia",
+  "nivel": null,
+  "texto": "➤ Cantareli - Ao se tornar membro da família Cantarelli, você passa a receber +2 em testes de Medicina\n➤ Ferreira - Ao se tornar membro da família Ferreira, você passa a receber +2 em testes de Atletismo\n➤ Veber - Ao se tornar membro da família Veber, você passa a receber +2 em testes de Diplomacia\n➤ Mistral - Ao se tornar membro da família Mistral, você passa a recebe vantagem em testes para identificar itens ou objetos mágicos.",
+  "ordem": 180
+ },
+ {
+  "categoria": "origem",
+  "alvo": "Himna",
+  "nivel": null,
+  "texto": "➤ Os Sobreviventes - Ao ser morador de Himna, toda vez que entrarem em perigo, vocês recebem +2 em Salvaguardas para impedir vocês desse perigo. Como correr de algo mais rápido, como desviar de pedras caindo, como desviar de uma armadilhas. Passando a funcionar quando estiver com menos de 20 de Vida",
+  "ordem": 181
+ },
+ {
+  "categoria": "atributo",
+  "alvo": "FOR",
+  "nivel": -1,
+  "texto": "Sua capacidade de carregar itens diminui pela metade. Armaduras Médias te dão as desvantagens de uma Armadura Pesada.",
+  "ordem": 182
+ },
+ {
+  "categoria": "atributo",
+  "alvo": "FOR",
+  "nivel": 3,
+  "texto": "Você consegue usar uma Armadura Pesada se tiver o treinamento adequado.",
+  "ordem": 183
+ },
+ {
+  "categoria": "atributo",
+  "alvo": "FOR",
+  "nivel": 5,
+  "texto": "Sua capacidade de carregar itens é dobrada.",
+  "ordem": 184
+ },
+ {
+  "categoria": "atributo",
+  "alvo": "FOR",
+  "nivel": 6,
+  "texto": "Você pode escolher passar automaticamente em Testes de Força DT 15.",
+  "ordem": 185
+ },
+ {
+  "categoria": "atributo",
+  "alvo": "DES",
+  "nivel": -1,
+  "texto": "Você tem metade do deslocamento normal (Hydraliths não são afetados).",
+  "ordem": 186
+ },
+ {
+  "categoria": "atributo",
+  "alvo": "DES",
+  "nivel": 3,
+  "texto": "Você pode usar a Ação “Disparar” como uma Ação Livre. Caso seja um Hydralith, seu deslocamento se torna, respectivamente, 9m e 27m.",
+  "ordem": 187
+ },
+ {
+  "categoria": "atributo",
+  "alvo": "DES",
+  "nivel": 5,
+  "texto": "Você pode usar a Ação “Esquivar” como uma Ação Livre até 2 vezes por cena.",
+  "ordem": 188
+ },
+ {
+  "categoria": "atributo",
+  "alvo": "DES",
+  "nivel": 6,
+  "texto": "Você pode escolher passar automaticamente em Testes de Destreza DT 15.",
+  "ordem": 189
+ },
+ {
+  "categoria": "atributo",
+  "alvo": "CON",
+  "nivel": -1,
+  "texto": "Todo dano que você recebe é aumentado em +3 (Marphyjas não são afetados).",
+  "ordem": 190
+ },
+ {
+  "categoria": "atributo",
+  "alvo": "CON",
+  "nivel": 3,
+  "texto": "Utilizando uma Ação de Movimento você é capaz de recuperar 2d6+Constituição de Vida. Pode usar uma quantidade de vezes igual ao seu nível de personagem.",
+  "ordem": 191
+ },
+ {
+  "categoria": "atributo",
+  "alvo": "CON",
+  "nivel": 5,
+  "texto": "Você recebe 5 de RD a danos físicos.",
+  "ordem": 192
+ },
+ {
+  "categoria": "atributo",
+  "alvo": "CON",
+  "nivel": 6,
+  "texto": "Você pode escolher passar automaticamente em Testes de Constituição DT 15.",
+  "ordem": 193
+ },
+ {
+  "categoria": "atributo",
+  "alvo": "INT",
+  "nivel": -1,
+  "texto": "Você recebe desvantagem em Testes de Inteligência.",
+  "ordem": 194
+ },
+ {
+  "categoria": "atributo",
+  "alvo": "INT",
+  "nivel": 3,
+  "texto": "Você pode usar a habilidade “Bom senso” da classe Suporte, até 1 vez por jogo.",
+  "ordem": 195
+ },
+ {
+  "categoria": "atributo",
+  "alvo": "INT",
+  "nivel": 5,
+  "texto": "Você pode escolher uma característica da Classe de Suporte ou Ocultista para ter como extra.",
+  "ordem": 196
+ },
+ {
+  "categoria": "atributo",
+  "alvo": "INT",
+  "nivel": 6,
+  "texto": "Você recebe vantagem em Testes de Inteligência.",
+  "ordem": 197
+ },
+ {
+  "categoria": "atributo",
+  "alvo": "SAB",
+  "nivel": -1,
+  "texto": "Você recebe desvantagem em Testes de Sabedoria.",
+  "ordem": 198
+ },
+ {
+  "categoria": "atributo",
+  "alvo": "SAB",
+  "nivel": 3,
+  "texto": "Você recebe metade do Bônus de Proficiência, arredondando para baixo, como bônus nas Perícias em que você não for proficiente.",
+  "ordem": 199
+ },
+ {
+  "categoria": "atributo",
+  "alvo": "SAB",
+  "nivel": 5,
+  "texto": "Você é capaz de ignorar um nível de pavor, por sua mente já estar blindada contra situações de medo.",
+  "ordem": 200
+ },
+ {
+  "categoria": "atributo",
+  "alvo": "SAB",
+  "nivel": 6,
+  "texto": "Você recebe vantagem em Testes de Sabedoria.",
+  "ordem": 201
+ },
+ {
+  "categoria": "atributo",
+  "alvo": "CAR",
+  "nivel": -1,
+  "texto": "Sempre que você entra em uma situação social, role 1d3 para definir como será “Inconveniente” naquela cena: 1) Ofensivo; 2) Fora do tom; 3) Falastrão.",
+  "ordem": 202
+ },
+ {
+  "categoria": "atributo",
+  "alvo": "CAR",
+  "nivel": 3,
+  "texto": "Você pode usar a Ação “Inspirar” do Suporte (Bardo) como uma Ação Comum; se já tiver essa habilidade, pode usá-la como Ação de Movimento. Se não for bardo, só pode inspirar uma pessoa.",
+  "ordem": 203
+ },
+ {
+  "categoria": "atributo",
+  "alvo": "CAR",
+  "nivel": 5,
+  "texto": "Você pode recrutar, convencer ou negociar previamente com UM NPC para ele te ajudar ativamente em uma missão. A ajuda depende do status social, nível de poder e disponibilidade do NPC.",
+  "ordem": 204
+ },
+ {
+  "categoria": "atributo",
+  "alvo": "CAR",
+  "nivel": 6,
+  "texto": "Você pode escolher passar automaticamente em Testes de Carisma DT 15.",
+  "ordem": 205
+ }
+]

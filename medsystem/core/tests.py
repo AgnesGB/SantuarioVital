@@ -561,3 +561,34 @@ class FichaTests(TestCase):
         self.assertIn('Ficha de Joao', resp.content.decode())
         self.assertNotIn('Editar ficha', resp.content.decode())
         self.assertFalse(Usuario.objects.get(pk=self.joao.pk).__class__.objects.filter(ficha__isnull=False).exists())
+
+    def test_catalogo_do_livro(self):
+        from django.core.management import call_command
+        from .models import HabilidadeSistema, MagiaCatalogo
+        from .sistema.extrair import extrair
+        url = reverse('ficha-catalogo')
+        self.assertEqual(self.client.get(url).status_code, 302)              # só para quem está logado
+        self.client.force_login(self.joao)
+        self.assertEqual(self.client.get(url).json(), {'magias': [], 'habilidades': []})
+        call_command('importar_sistema', verbosity=0)
+        call_command('importar_sistema', verbosity=0)                         # rodar de novo não duplica
+        dados = self.client.get(url).json()
+        self.assertEqual(len(dados['magias']), MagiaCatalogo.objects.count())
+        self.assertGreater(len(dados['magias']), 200)
+        sense = next(m for m in dados['magias'] if m['nome'] == 'Astral Sense')
+        self.assertEqual((sense['afinidade'], sense['circulo'], sense['tipo'], sense['custo']), ('Vazio', 1, 'Auto-aprimoramento', '1'))
+        self.assertTrue(sense['descricao'] and sense['aprimoramentos'].startswith('+2 PR'))
+        for categoria, alvo in (('raca', 'Faiye'), ('classe', 'Mago'), ('subclasse', 'Bardo'), ('origem', 'Edda'), ('atributo', 'FOR')):
+            self.assertTrue(HabilidadeSistema.objects.filter(categoria=categoria, alvo=alvo).exists(), (categoria, alvo))
+        self.assertIn('Escolher do catálogo', self.client.get(reverse('editar-ficha')).content.decode())
+        # magia copiada do catálogo ou inventada fica só na ficha de quem salvou; o catálogo não muda
+        total = MagiaCatalogo.objects.count()
+        self.client.post(reverse('editar-ficha'), {'lista_magias': json.dumps([sense, {'nome': 'Minha magia secreta'}]), 'nivel': '0',
+                                                   'forca': '0', 'destreza': '0', 'constituicao': '0', 'inteligencia': '0',
+                                                   'sabedoria': '0', 'carisma': '0'})
+        self.assertEqual([m['nome'] for m in self.joao.ficha.lista_magias], ['Astral Sense', 'Minha magia secreta'])
+        self.assertEqual(MagiaCatalogo.objects.count(), total)
+        self.assertNotIn('Minha magia secreta', json.dumps(self.client.get(url).json()))
+        # o leitor do PDF acha magia e habilidade num texto mínimo, e reclama de texto que não é o livro
+        with self.assertRaises(ValueError):
+            extrair('qualquer coisa')

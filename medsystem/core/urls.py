@@ -150,6 +150,7 @@ urlpatterns = [
     path('ficha/', views_ficha.minha_ficha, name='minha-ficha'),
     path('ficha/editar/', views_ficha.editar_ficha, name='editar-ficha'),
     path('ficha/recurso/', views_ficha.ajustar_recurso, name='ficha-recurso'),
+    path('ficha/catalogo/', views_ficha.catalogo, name='ficha-catalogo'),
     path('ficha/<int:usuario_id>/', views_ficha.ver_ficha, name='ver-ficha'),
 
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

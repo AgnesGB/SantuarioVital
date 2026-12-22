@@ -13,7 +13,7 @@
             </div>
             <div>
                 <h1 class="text-3xl font-bold text-gray-900">Editar ficha</h1>
-                <p class="text-gray-600">Só registro: escreva os valores como estão na ficha do Minecraft.</p>
+                <p class="text-gray-600">Escolha raça, classe, origem e nível: as habilidades do livro entram sozinhas. As magias vêm do catálogo.</p>
             </div>
         </div>
         {% if ficha.personagem %}<a href="{% url 'minha-ficha' %}" class="botao claro"><i class="fas fa-eye mr-1"></i>Ver ficha sem salvar</a>{% endif %}
@@ -74,7 +74,16 @@
             </div>
             {% for campo, rotulo, icone in abas %}
             <div data-painel="{{ campo.name }}" {% if not forloop.first %}hidden{% endif %}>
-                <label class="rotulo" for="{{ campo.id_for_label }}">{{ campo.label }}</label>{{ campo }}
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                    <label class="rotulo" style="margin:0" for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+                    {% if campo.name != 'habilidades' %}
+                    <span class="flex items-center gap-2">
+                        <span class="do-livro" data-estado="{{ campo.name }}"></span>
+                        <button type="button" class="botao claro mini-botao" data-puxar="{{ campo.name }}" hidden><i class="fas fa-book-open mr-1"></i>Puxar do livro</button>
+                    </span>
+                    {% endif %}
+                </div>
+                {{ campo }}
             </div>
             {% endfor %}
         </div>
@@ -82,10 +91,13 @@
         <div class="caixa">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <h2 style="margin:0"><i class="fas fa-wand-sparkles"></i>Magias <span class="text-sm font-normal text-gray-500" id="contaMagias"></span></h2>
-                <button type="button" class="botao forte" id="novaMagia"><i class="fas fa-plus mr-1"></i>Magia</button>
+                <span class="flex flex-wrap gap-2">
+                    <button type="button" class="botao forte" id="abrirCatalogo"><i class="fas fa-book-open mr-1"></i>Escolher do catálogo</button>
+                    <button type="button" class="botao claro" id="novaMagia" title="Uma magia sua, que só aparece na sua ficha"><i class="fas fa-plus mr-1"></i>Criar a minha</button>
+                </span>
             </div>
             <div class="magias" id="editorMagias"></div>
-            <p class="vazio mt-2" id="semMagias">Nenhuma magia ainda. Clique em “+ Magia”.</p>
+            <p class="vazio mt-2" id="semMagias">Nenhuma magia ainda. Use “Escolher do catálogo” para pegar as do livro, ou “Criar a minha” para escrever uma que fica só na sua ficha.</p>
             <div class="mt-5"><label class="rotulo" for="{{ form.magias.id_for_label }}">{{ form.magias.label }}</label>{{ form.magias }}</div>
         </div>
 
@@ -112,6 +124,39 @@
     <datalist id="lista-afinidade"></datalist>
     <datalist id="lista-tipo"></datalist>
 </div>
+
+<dialog class="ficha modal-magia catalogo" id="modalCatalogo" aria-labelledby="tituloCatalogo">
+    <div class="modal-corpo">
+        <button type="button" class="fechar" data-fechar aria-label="Fechar"><i class="fas fa-xmark"></i></button>
+        <h3 id="tituloCatalogo">Catálogo de magias</h3>
+        <p class="text-sm text-gray-600 mb-3">Magias do livro. Clique em “Adicionar” para copiar para a sua ficha; clique no nome para ler.</p>
+        <div class="filtros">
+            <input type="search" id="catBusca" placeholder="Buscar pelo nome ou pelo texto…">
+            <select id="catAfinidade"><option value="">Afinidade</option></select>
+            <select id="catCirculo"><option value="">Círculo</option></select>
+            <select id="catTipo"><option value="">Tipo</option></select>
+        </div>
+        <p class="text-xs text-gray-500 mb-2" id="catConta"></p>
+        <div id="catLista" class="cat-lista"></div>
+    </div>
+</dialog>
+
+<style>
+    .ficha .mini-botao { padding:.25rem .7rem; font-size:.78rem; }
+    .ficha .do-livro { font-size:.75rem; color:rgb(var(--c-gray-500)); }
+    .ficha .do-livro.auto { color:#b45309; }
+    dialog.catalogo { max-width:820px; }
+    .catalogo .cat-lista { display:flex; flex-direction:column; gap:.4rem; }
+    .catalogo .cat-item { border:1px solid rgb(var(--c-gray-200)); border-radius:.7rem; padding:.55rem .75rem; background:rgb(var(--c-gray-50)); }
+    .catalogo .cat-topo { display:flex; align-items:center; gap:.6rem; }
+    .catalogo .cat-nome { flex:1; text-align:left; font-weight:700; color:rgb(var(--c-gray-900)); }
+    .catalogo .cat-nome:hover { color:#b45309; }
+    .catalogo .cat-meta { font-size:.75rem; color:rgb(var(--c-gray-600)); white-space:nowrap; }
+    .catalogo .cat-item.tem { border-color:#f59e0b; }
+    .catalogo .cat-texto { margin-top:.5rem; font-size:.88rem; white-space:pre-wrap; line-height:1.5; color:rgb(var(--c-gray-700)); }
+    .catalogo .cat-texto b { display:block; margin-top:.5rem; font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:#b45309; }
+    @media (max-width:560px) { .catalogo .cat-meta { display:none; } }
+</style>
 
 <script>
 (function () {
@@ -185,6 +230,146 @@
     contar(); afinidades();
     caixa.addEventListener('change', function (e) { if (e.target.dataset.c === 'afinidade' || e.target.dataset.c === 'tipo') afinidades(); });
     document.getElementById('novaMagia').onclick = function () { card({}, true); contar(); };
+
+    // ---------------------------------------------------------------- o livro: catálogo de magias e habilidades
+    var URL_CATALOGO = "{% url 'ficha-catalogo' %}";
+    var ATRIBUTOS = [{% for campo, sigla in atributos %}['{{ campo.name }}', '{{ sigla }}', '{{ campo.label|escapejs }}']{% if not forloop.last %}, {% endif %}{% endfor %}];
+    var livro = null;
+    function norma(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase(); }
+    function valor(nome) { var e = document.querySelector('[name="' + nome + '"]'); return e ? e.value : ''; }
+
+    // ----- catálogo de magias
+    var modal = document.getElementById('modalCatalogo'), lista = document.getElementById('catLista');
+    var fBusca = document.getElementById('catBusca'), fAfin = document.getElementById('catAfinidade'),
+        fCirc = document.getElementById('catCirculo'), fTipo = document.getElementById('catTipo');
+    function naFicha() {
+        var nomes = {};
+        caixa.querySelectorAll('input[data-c="nome"]').forEach(function (i) { nomes[norma(i.value)] = 1; });
+        return nomes;
+    }
+    function opcoes(sel, valores) {
+        valores.forEach(function (v) { var o = document.createElement('option'); o.value = v; o.textContent = sel === fCirc ? v + 'º círculo' : v; sel.appendChild(o); });
+    }
+    function listar() {
+        var q = norma(fBusca.value), tem = naFicha(), n = 0;
+        lista.innerHTML = '';
+        livro.magias.forEach(function (m) {
+            if (fAfin.value && m.afinidade !== fAfin.value) return;
+            if (fCirc.value && String(m.circulo) !== fCirc.value) return;
+            if (fTipo.value && m.tipo !== fTipo.value) return;
+            if (q && norma(m.nome + ' ' + m.descricao).indexOf(q) < 0) return;
+            n++;
+            var item = document.createElement('div'); item.className = 'cat-item' + (tem[norma(m.nome)] ? ' tem' : '');
+            var topo = document.createElement('div'); topo.className = 'cat-topo';
+            var nome = document.createElement('button'); nome.type = 'button'; nome.className = 'cat-nome'; nome.textContent = m.nome;
+            var meta = document.createElement('span'); meta.className = 'cat-meta';
+            meta.textContent = [m.afinidade, m.circulo === '' ? '' : m.circulo + 'º', m.tipo, m.custo ? m.custo + ' PR' : ''].filter(Boolean).join(' · ');
+            var add = document.createElement('button'); add.type = 'button';
+            function pintar(ja) {
+                add.className = 'botao mini-botao ' + (ja ? 'claro' : 'forte');
+                add.innerHTML = ja ? '<i class="fas fa-check mr-1"></i>Na ficha' : '<i class="fas fa-plus mr-1"></i>Adicionar';
+                add.disabled = ja; item.classList.toggle('tem', ja);
+            }
+            pintar(!!tem[norma(m.nome)]);
+            add.onclick = function () { card(m, false); contar(); afinidades(); pintar(true); };
+            var texto = null;
+            nome.onclick = function () {
+                if (texto) { texto.hidden = !texto.hidden; return; }
+                texto = document.createElement('div'); texto.className = 'cat-texto';
+                [['Execução', m.execucao], ['Alcance', m.alcance], ['Duração', m.duracao], ['Resistência', m.resistencia]].forEach(function (p) {
+                    if (!p[1]) return;
+                    var l = document.createElement('div'); l.textContent = p[0] + ': ' + p[1]; texto.appendChild(l);
+                });
+                [['Descrição', m.descricao], ['Aprimoramentos', m.aprimoramentos]].forEach(function (p) {
+                    if (!p[1]) return;
+                    var t = document.createElement('b'); t.textContent = p[0]; texto.appendChild(t);
+                    texto.appendChild(document.createTextNode(p[1]));
+                });
+                item.appendChild(texto);
+            };
+            topo.appendChild(nome); topo.appendChild(meta); topo.appendChild(add); item.appendChild(topo); lista.appendChild(item);
+        });
+        document.getElementById('catConta').textContent = livro.magias.length
+            ? n + ' de ' + livro.magias.length + ' magias'
+            : 'O catálogo ainda está vazio: peça para um administrador rodar “python manage.py importar_sistema” no servidor.';
+    }
+    [fBusca, fAfin, fCirc, fTipo].forEach(function (f) { f.addEventListener('input', function () { if (livro) listar(); }); });
+    modal.addEventListener('click', function (e) { if (e.target === modal || e.target.closest('[data-fechar]')) modal.close(); });
+    document.getElementById('abrirCatalogo').onclick = function () {
+        modal.showModal();
+        if (livro) listar(); else document.getElementById('catConta').textContent = 'Carregando o catálogo…';
+    };
+
+    // ----- habilidades que o livro dá: raça, classe e especialização (até o nível), origem e atributos
+    var FONTES = { hab_raca: ['raca'], hab_classe: ['classe', 'nivel'], hab_subclasse: ['subclasse', 'nivel'], hab_origem: ['origem'],
+                   hab_atributo: ATRIBUTOS.map(function (a) { return a[0]; }) };
+    var ultimo = {};      // o último texto que o livro pôs em cada aba: se a pessoa mexeu, não é mais trocado sozinho
+    function blocos(categoria, alvo) {
+        var a = norma(alvo);
+        return a ? livro.habilidades.filter(function (h) { return h.categoria === categoria && norma(h.alvo) === a; }) : [];
+    }
+    function porNivel(categoria, alvo) {
+        var nivel = parseInt(valor('nivel'), 10) || 0, partes = [];
+        blocos(categoria, alvo).forEach(function (h) {
+            if (h.nivel === null) partes.push(h.texto);
+            else if (h.nivel <= nivel) partes.push('— Nível ' + h.nivel + ' —\n' + h.texto);
+        });
+        return partes.join('\n\n');
+    }
+    function gerar(campo) {
+        if (campo === 'hab_raca') return blocos('raca', valor('raca')).map(function (h) { return h.texto; }).join('\n\n');
+        if (campo === 'hab_origem') return blocos('origem', valor('origem')).map(function (h) { return h.texto; }).join('\n\n');
+        if (campo === 'hab_classe') return porNivel('classe', valor('classe'));
+        if (campo === 'hab_subclasse') return porNivel('subclasse', valor('subclasse'));
+        var linhas = [];
+        ATRIBUTOS.forEach(function (a) {
+            var v = parseInt(valor(a[0]), 10);
+            if (isNaN(v)) return;
+            blocos('atributo', a[1]).forEach(function (h) {
+                if (h.nivel < 0 ? v <= h.nivel : v >= h.nivel) linhas.push(a[2] + ' ' + h.nivel + ': ' + h.texto);
+            });
+        });
+        return linhas.join('\n');
+    }
+    function estado(campo) {
+        var area = document.querySelector('[name="' + campo + '"]'), novo = gerar(campo);
+        var igual = area.value.trim() === novo.trim();
+        var aviso = document.querySelector('[data-estado="' + campo + '"]'), botao = document.querySelector('[data-puxar="' + campo + '"]');
+        aviso.classList.toggle('auto', igual && !!novo);
+        aviso.textContent = !novo ? '' : igual ? 'igual ao livro' : 'editado por você';
+        botao.hidden = !novo || igual;
+    }
+    function puxar(campo, forcar) {
+        var area = document.querySelector('[name="' + campo + '"]'), novo = gerar(campo);
+        var atual = area.value.trim();
+        if (forcar || !atual || atual === (ultimo[campo] || '').trim()) { area.value = novo; ultimo[campo] = novo; }
+        estado(campo);
+    }
+    function ligarLivro() {
+        Object.keys(FONTES).forEach(function (campo) {
+            var area = document.querySelector('[name="' + campo + '"]');
+            if (area.value.trim() === gerar(campo).trim()) ultimo[campo] = area.value;      // já veio do livro
+            puxar(campo, false);
+            FONTES[campo].forEach(function (fonte) {
+                var e = document.querySelector('[name="' + fonte + '"]');
+                ['change', 'input'].forEach(function (ev) { e.addEventListener(ev, function () { puxar(campo, false); }); });
+            });
+            area.addEventListener('input', function () { estado(campo); });
+            document.querySelector('[data-puxar="' + campo + '"]').onclick = function () {
+                if (!area.value.trim() || confirm('Trocar o que está escrito aqui pelo texto do livro?')) puxar(campo, true);
+            };
+        });
+    }
+
+    fetch(URL_CATALOGO, { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (d) {
+        livro = d;
+        var u = function (c) { var v = {}; d.magias.forEach(function (m) { if (m[c] !== '') v[m[c]] = 1; }); return Object.keys(v); };
+        opcoes(fAfin, u('afinidade').sort(function (a, b) { return a.localeCompare(b); }));
+        opcoes(fCirc, u('circulo').sort(function (a, b) { return a - b; }));
+        opcoes(fTipo, u('tipo').sort(function (a, b) { return a.localeCompare(b); }));
+        ligarLivro();
+        if (modal.open) listar();
+    }).catch(function () { document.getElementById('catConta').textContent = 'Não deu para carregar o catálogo. Recarregue a página.'; });
 
     document.getElementById('formFicha').addEventListener('submit', function () {
         var lista = [];

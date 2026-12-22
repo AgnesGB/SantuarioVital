@@ -625,3 +625,57 @@ class FichaPersonagem(models.Model):
 
     def __str__(self):
         return self.personagem or f'Ficha de {self.usuario}'
+
+
+# ---------------------------------------------------------------- Catálogo do Sistema RPG Midiri (vem do livro)
+class MagiaCatalogo(models.Model):
+    """Magia do livro, igual para todo mundo. Cada um copia para a própria ficha as que tiver.
+    As que alguém inventa ficam só na ficha da pessoa (FichaPersonagem.lista_magias), nunca aqui."""
+    nome = models.CharField(max_length=120)
+    afinidade = models.CharField(max_length=120, blank=True)
+    circulo = models.PositiveSmallIntegerField('Círculo', null=True, blank=True)
+    custo = models.CharField('PR', max_length=120, blank=True)
+    tipo = models.CharField(max_length=120, blank=True)
+    execucao = models.CharField('Execução', max_length=120, blank=True)
+    alcance = models.CharField(max_length=120, blank=True)
+    duracao = models.CharField('Duração', max_length=120, blank=True)
+    resistencia = models.CharField('Resistência', max_length=120, blank=True)
+    descricao = models.TextField('Descrição', blank=True)
+    aprimoramentos = models.TextField(blank=True)
+    ordem = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ['ordem', 'nome']
+        verbose_name = "Magia do catálogo"
+        verbose_name_plural = "Magias do catálogo"
+
+    def __str__(self):
+        return f'{self.nome} ({self.afinidade} {self.circulo or ""})'.replace(' )', ')')
+
+    def como_dict(self):
+        d = {c: getattr(self, c) for c in ('nome', 'afinidade', 'custo', 'tipo', 'execucao', 'alcance', 'duracao',
+                                           'resistencia', 'descricao', 'aprimoramentos')}
+        d['circulo'] = '' if self.circulo is None else self.circulo
+        return d
+
+
+class HabilidadeSistema(models.Model):
+    """Texto do livro que a ficha puxa sozinha: o que a raça, a classe (por nível), a especialização,
+    a origem ou um atributo alto dão ao personagem."""
+    CATEGORIAS = [('raca', 'Raça'), ('classe', 'Classe'), ('subclasse', 'Especialização'), ('origem', 'Origem'),
+                  ('atributo', 'Atributo')]
+    categoria = models.CharField(max_length=10, choices=CATEGORIAS)
+    alvo = models.CharField('De quem', max_length=100,
+                            help_text='Nome da raça, classe, especialização ou origem; para atributo, a sigla (FOR, DES…).')
+    nivel = models.SmallIntegerField('Nível', null=True, blank=True,
+                                     help_text='Classe e especialização: nível em que ganha. Atributo: pontos necessários. Vazio = sempre.')
+    texto = models.TextField()
+    ordem = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ['ordem']
+        verbose_name = "Habilidade do sistema"
+        verbose_name_plural = "Habilidades do sistema"
+
+    def __str__(self):
+        return f'{self.get_categoria_display()} · {self.alvo}' + ('' if self.nivel is None else f' · {self.nivel}')

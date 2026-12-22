@@ -4,6 +4,9 @@ Nada é calculado: a ficha que vale é a do Minecraft, esta é só registro.
 /ficha/          a sua ficha em modo de exibição (ficha nova abre direto na edição)
 /ficha/editar/   o formulário
 /ficha/<id>/     a ficha de outra pessoa, só para administradores
+/ficha/catalogo/ o que vem do livro: magias para escolher e habilidades que a edição puxa sozinha
+
+As magias do catálogo são de todos; a que alguém escreve à mão fica só na ficha dela.
 """
 import json
 import re
@@ -17,7 +20,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
 from . import ficha_dados as D
-from .models import FichaPersonagem, Usuario
+from .models import FichaPersonagem, HabilidadeSistema, MagiaCatalogo, Usuario
 
 CAMPOS_MAGIA = ['nome', 'afinidade', 'circulo', 'custo', 'tipo', 'execucao', 'alcance', 'duracao', 'resistencia',
                 'descricao', 'aprimoramentos']
@@ -166,6 +169,17 @@ def editar_ficha(request):
         'textos': [form[c] for c in TEXTOS_FINAIS],
     })
     return render(request, 'core/ficha_form.html', ctx)
+
+
+@login_required
+def catalogo(request):
+    """O livro em JSON, para a tela de edição: magias do catálogo e habilidades por raça, classe etc."""
+    resposta = JsonResponse({
+        'magias': [m.como_dict() for m in MagiaCatalogo.objects.all()],
+        'habilidades': list(HabilidadeSistema.objects.values('categoria', 'alvo', 'nivel', 'texto')),
+    })
+    resposta['Cache-Control'] = 'private, max-age=300'
+    return resposta
 
 
 @login_required

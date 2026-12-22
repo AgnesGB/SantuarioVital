@@ -88,3 +88,20 @@ from .models import FichaPersonagem  # noqa: E402
 class FichaPersonagemAdmin(admin.ModelAdmin):
     list_display = ('personagem', 'usuario', 'raca', 'classe', 'nivel', 'alterada')
     search_fields = ('personagem', 'usuario__nickname')
+
+
+from .models import HabilidadeSistema, MagiaCatalogo  # noqa: E402
+
+
+@admin.register(MagiaCatalogo)
+class MagiaCatalogoAdmin(admin.ModelAdmin):
+    list_display = ('nome', 'afinidade', 'circulo', 'tipo', 'custo')
+    list_filter = ('afinidade', 'circulo', 'tipo')
+    search_fields = ('nome', 'descricao')
+
+
+@admin.register(HabilidadeSistema)
+class HabilidadeSistemaAdmin(admin.ModelAdmin):
+    list_display = ('categoria', 'alvo', 'nivel')
+    list_filter = ('categoria',)
+    search_fields = ('alvo', 'texto')
