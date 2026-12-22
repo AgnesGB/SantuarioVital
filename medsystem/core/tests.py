@@ -530,16 +530,21 @@ class FichaTests(TestCase):
         self.assertEqual(self.client.get(editar).status_code, 200)
         magias = [{'nome': 'Bola de fogo', 'afinidade': 'Fogo', 'circulo': '2', 'custo': '4 PR', 'lixo': 'x'},
                   {'nome': '  ', 'descricao': 'sem nome some'}]
-        r = self.client.post(editar, {'lista_magias': json.dumps(magias), 'hab_raca': 'Asas de fada','personagem': 'Tiberius', 'raca': 'Humanos', 'classe': 'Mago', 'nivel': '2',
+        r = self.client.post(editar, {'lista_magias': json.dumps(magias), 'personagem': 'Tiberius', 'raca': 'Humanos', 'classe': 'Mago', 'nivel': '2',
                                    'forca': '-1', 'destreza': '0', 'constituicao': '3', 'inteligencia': '5',
                                    'sabedoria': '2', 'carisma': '1', 'pericias': ['Ocultismo', 'Investigação'],
-                                   'salvaguardas': ['Inteligência'], 'vida': '45/45', 'magias': 'Bola de fogo'})
+                                   'salvaguardas': ['Inteligência'], 'vida': '45/45', 'magias': 'Bola de fogo',
+                                   'lista_habilidades': json.dumps([{'nome': 'Asas de fada', 'categoria': 'raca', 'descricao': 'Voa.'},
+                                                                    {'nome': '', 'descricao': ''}, {'nome': 'X', 'categoria': 'inventada'}])})
         self.assertRedirects(r, url)
         f = self.joao.ficha
         self.assertEqual((f.personagem, f.nivel, f.forca, f.pericias, f.vida), ('Tiberius', 2, -1, ['Ocultismo', 'Investigação'], '45/45'))
         self.assertEqual(f.lista_magias, [{'nome': 'Bola de fogo', 'afinidade': 'Fogo', 'circulo': 2, 'custo': '4 PR',
                                            'tipo': '', 'execucao': '', 'alcance': '', 'duracao': '', 'resistencia': '',
-                                           'descricao': '', 'aprimoramentos': ''}])
+                                           'descricao': '', 'aprimoramentos': '', 'trilha': ''}])
+        self.assertEqual(f.lista_habilidades, [{'nome': 'Asas de fada', 'categoria': 'raca', 'descricao': 'Voa.'},
+                                               {'nome': 'X', 'categoria': 'outras', 'descricao': ''}])
+        self.assertEqual(f.trilha, 'magicista')
         pagina = self.client.get(url).content.decode()                # agora a ficha abre em modo de exibição
         for texto in ('Tiberius', 'Bola de fogo', 'Asas de fada', 'Editar ficha'):
             self.assertIn(texto, pagina)
@@ -569,7 +574,7 @@ class FichaTests(TestCase):
         url = reverse('ficha-catalogo')
         self.assertEqual(self.client.get(url).status_code, 302)              # só para quem está logado
         self.client.force_login(self.joao)
-        self.assertEqual(self.client.get(url).json(), {'magias': [], 'habilidades': []})
+        self.assertEqual(self.client.get(url).json(), {'magias': []})
         call_command('importar_sistema', verbosity=0)
         call_command('importar_sistema', verbosity=0)                         # rodar de novo não duplica
         dados = self.client.get(url).json()
@@ -589,9 +594,65 @@ class FichaTests(TestCase):
         self.assertEqual([m['nome'] for m in self.joao.ficha.lista_magias], ['Astral Sense', 'Minha magia secreta'])
         self.assertEqual(MagiaCatalogo.objects.count(), total)
         self.assertNotIn('Minha magia secreta', json.dumps(self.client.get(url).json()))
+        # técnica de combate vem marcada, e a Anti-Magia que serve às duas trilhas também
+        trilhas = {m['nome']: m['trilha'] for m in dados['magias']}
+        self.assertEqual([trilhas[n] for n in ('Taunt', 'Reversal', 'Counterspell', 'Astral Sense')], ['combate', 'combate', 'ambas', ''])
         # o leitor do PDF acha magia e habilidade num texto mínimo, e reclama de texto que não é o livro
         with self.assertRaises(ValueError):
             extrair('qualquer coisa')
+
+    def test_habilidades_do_livro_em_cards(self):
+        from django.core.management import call_command
+        from .models import FichaPersonagem, HabilidadeSistema
+        from .sistema import habilidades as H
+        call_command('importar_sistema', verbosity=0)
+        blocos = list(HabilidadeSistema.objects.all())
+        livro_raca = HabilidadeSistema.objects.get(categoria='raca', alvo='Humanos').texto
+        f = FichaPersonagem.objects.create(usuario=self.joao, raca='humanos', classe='Mago', subclasse='Mono-Elemental',
+                                           origem='Tharinor', nivel=2, forca=-1, inteligencia=5,
+                                           hab_raca=livro_raca + '\nVisão no escuro', habilidades='Magia assinatura')
+        grupos = {g['chave']: g for g in H.da_ficha(f, blocos)}
+        nomes = {c: [i['nome'] for i in g['itens']] for c, g in grupos.items()}
+        self.assertEqual(nomes['atributo'], ['Força -1', 'Inteligência 3', 'Inteligência 5'])
+        self.assertIn('Magia Assinatura', nomes['classe'])                    # nível 1 entra, nível 3 ainda não
+        self.assertNotIn('Pré-Canalização', nomes['classe'])
+        self.assertIn(('PV adicional (nível 2)', '+20'), grupos['classe']['numeros'])
+        self.assertEqual(nomes['raca'], ['Adaptabilidade', 'Anotações'])      # o que era cópia do livro some
+        self.assertEqual(nomes['outras'], ['Anotações'])
+        marcas = {i['nome']: i['marca'] for i in grupos['subclasse']['itens']}
+        self.assertEqual((marcas['Foco Elemental'], marcas['Mago Combo']), ('Nova', 'Limita'))
+        # a tela mostra os cards; a prévia da edição responde ao que está escolhido, sem salvar nada
+        self.client.force_login(self.joao)
+        pagina = self.client.get(reverse('minha-ficha')).content.decode()
+        for texto in ('Adaptabilidade', 'Visão no escuro', 'Capital do Conhecimento', 'hab-nome'):
+            self.assertIn(texto, pagina)
+        previa = self.client.get(reverse('ficha-habilidades'), {'raca': 'Faiye', 'classe': 'Cavaleiro', 'nivel': '1', 'forca': 'abc'})
+        self.assertContains(previa, 'Brilhe, pequena estrela')
+        self.assertContains(previa, 'Coreografia de Combate')
+        self.assertNotContains(previa, 'Cavalaria')
+        # ao salvar, as anotações antigas viram cards da pessoa e os campos velhos esvaziam
+        inicial = json.loads(self.client.get(reverse('editar-ficha')).context['form'].initial['lista_habilidades'])
+        self.assertEqual([(h['categoria'], h['descricao']) for h in inicial], [('raca', 'Visão no escuro'), ('outras', 'Magia assinatura')])
+        base = {'nivel': '2', 'forca': '0', 'destreza': '0', 'constituicao': '0', 'inteligencia': '0', 'sabedoria': '0', 'carisma': '0'}
+        self.client.post(reverse('editar-ficha'), {**base, 'lista_habilidades': json.dumps(inicial)})
+        f.refresh_from_db()
+        self.assertEqual((f.hab_raca, f.habilidades, len(f.lista_habilidades)), ('', '', 2))
+
+    def test_trilha_troca_magias_por_tecnicas(self):
+        self.client.force_login(self.joao)
+        base = {'nivel': '0', 'forca': '0', 'destreza': '0', 'constituicao': '0', 'inteligencia': '0', 'sabedoria': '0', 'carisma': '0',
+                'ressonancia': '5/9', 'folego': '4/6',
+                'lista_magias': json.dumps([{'nome': 'Bola de fogo', 'afinidade': 'Fogo'}, {'nome': 'Taunt', 'trilha': 'combate'},
+                                            {'nome': 'Footwork', 'afinidade': 'Físico'}])}
+        def abas(trilha):
+            self.client.post(reverse('editar-ficha'), {**base, 'trilha': trilha})
+            r = self.client.get(reverse('minha-ficha'))
+            return [(l['titulo'], [m['nome'] for m in l['itens']]) for l in r.context['listas']], [b['rotulo'] for b in r.context['barras']]
+        self.assertEqual(abas('magicista'), ([('Magias', ['Bola de fogo'])], ['PV', 'PR', 'Essência']))
+        self.assertEqual(abas('combatente'), ([('Técnicas', ['Footwork', 'Taunt'])], ['PV', 'PF', 'Essência']))
+        self.assertEqual(abas('ambos')[1], ['PV', 'PR', 'PF', 'Essência'])
+        self.assertEqual(len(self.joao.ficha.lista_magias), 3)               # trocar de trilha não apaga nada
+        self.assertEqual(self.client.post(reverse('ficha-recurso'), {'campo': 'folego', 'valor': '3/6'}).json()['valor'], '3/6')
 
 
 class SegurancaTests(TestCase):

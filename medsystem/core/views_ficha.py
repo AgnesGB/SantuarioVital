@@ -1,10 +1,11 @@
 """Ficha de personagem do Sistema RPG Midiri. Cada usuário edita a sua; o administrador lê a de qualquer um.
-Nada é calculado: a ficha que vale é a do Minecraft, esta é só registro.
+Os números são escritos à mão (a ficha que vale é a do Minecraft); as habilidades do livro entram sozinhas.
 
 /ficha/          a sua ficha em modo de exibição (ficha nova abre direto na edição)
 /ficha/editar/   o formulário
 /ficha/<id>/     a ficha de outra pessoa, só para administradores
-/ficha/catalogo/ o que vem do livro: magias para escolher e habilidades que a edição puxa sozinha
+/ficha/catalogo/ as magias e técnicas de combate do livro, para escolher na edição
+/ficha/habilidades/ os cards de habilidade do livro para uma combinação de raça, classe, nível… (prévia da edição)
 
 As magias do catálogo são de todos; a que alguém escreve à mão fica só na ficha dela.
 """
@@ -21,16 +22,18 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
 from . import ficha_dados as D
+from .sistema import habilidades as H
 from .models import FichaPersonagem, HabilidadeSistema, MagiaCatalogo, Usuario
 
 CAMPOS_MAGIA = ['nome', 'afinidade', 'circulo', 'custo', 'tipo', 'execucao', 'alcance', 'duracao', 'resistencia',
-                'descricao', 'aprimoramentos']
+                'descricao', 'aprimoramentos', 'trilha']
 CAMPOS_LONGOS = ('descricao', 'aprimoramentos')
 LIMITE_MAGIAS = 300
 ARQUIVOS_FICHA = {'.pdf', '.png', '.jpg', '.jpeg', '.webp'}
-ABAS_HABILIDADES = [('hab_atributo', 'Atributo', 'fa-dumbbell'), ('hab_classe', 'Classe', 'fa-shield-halved'),
-                    ('hab_subclasse', 'Especialização', 'fa-star'), ('hab_raca', 'Raça', 'fa-dna'),
-                    ('hab_origem', 'Origem', 'fa-map-location-dot'), ('habilidades', 'Outras', 'fa-ellipsis')]
+LIMITE_HABILIDADES = 100
+# antimagia que só o combatente aprende; Counterspell e Silence servem às duas trilhas
+ANTIMAGIA_MARCIAL = {'martial counterspell', 'silence zone', 'reversal', 'kinetic rejection'}
+ANTIMAGIA_DAS_DUAS = {'counterspell', 'silence'}
 TEXTOS_FINAIS = ['inventario', 'historia', 'notas']
 
 
@@ -56,8 +59,42 @@ def limpar_magias(bruto):
             item['circulo'] = max(0, min(10, int(item['circulo']))) if item['circulo'] else ''
         except ValueError:
             item['circulo'] = ''
+        item['trilha'] = 'combate' if item['trilha'] == 'combate' else ''
         limpas.append(item)
     return limpas
+
+
+def limpar_habilidades(bruto):
+    """As habilidades que a pessoa escreveu: nome, categoria (aba) e descrição."""
+    try:
+        lista = json.loads(bruto or '[]')
+    except ValueError:
+        raise forms.ValidationError('Não deu para ler as habilidades. Recarregue a página e tente de novo.')
+    if not isinstance(lista, list):
+        raise forms.ValidationError('Lista de habilidades inválida.')
+    limpas = []
+    for h in lista[:LIMITE_HABILIDADES]:
+        if not isinstance(h, dict):
+            continue
+        nome = str(h.get('nome') or '').strip()[:120]
+        descricao = str(h.get('descricao') or '').strip()[:6000]
+        if not nome and not descricao:
+            continue
+        categoria = h.get('categoria') if h.get('categoria') in H.CATEGORIAS else 'outras'
+        limpas.append({'nome': nome or 'Sem nome', 'categoria': categoria, 'descricao': descricao})
+    return limpas
+
+
+def e_tecnica(m):
+    """Card de técnica de combate (e não de magia)? Os antigos, sem a marca, são reconhecidos pela afinidade."""
+    return m.get('trilha') == 'combate' or H.norma(m.get('afinidade')) == 'fisico'
+
+
+def trilha_do_catalogo(m):
+    nome = H.norma(m.nome)
+    if H.norma(m.afinidade) == 'fisico' or nome in ANTIMAGIA_MARCIAL:
+        return 'combate'
+    return 'ambas' if H.norma(m.afinidade) == 'antimagia' and nome in ANTIMAGIA_DAS_DUAS else ''
 
 
 class FichaForm(forms.ModelForm):
@@ -69,17 +106,19 @@ class FichaForm(forms.ModelForm):
         choices=[(nome, nome) for _, nome, _ in D.ATRIBUTOS])
     nivel = forms.TypedChoiceField(label='Nível', choices=D.NIVEIS, coerce=int)
     lista_magias = forms.CharField(required=False, widget=forms.HiddenInput)
+    lista_habilidades = forms.CharField(required=False, widget=forms.HiddenInput)
+    trilha = forms.ChoiceField(label='Trilha', choices=FichaPersonagem.TRILHAS, widget=forms.RadioSelect,
+                               required=False)
 
     class Meta:
         model = FichaPersonagem
-        exclude = ['usuario', 'alterada']
+        exclude = ['usuario', 'alterada', *H.CAMPOS_ANTIGOS.values()]
         widgets = {
             'feitos': forms.Textarea(attrs={'rows': 3, 'placeholder': 'Nível 1: H-H-D [Honrado]'}),
             'magias': forms.Textarea(attrs={'rows': 3}),
             'inventario': forms.Textarea(attrs={'rows': 5}),
             'historia': forms.Textarea(attrs={'rows': 5}),
             'notas': forms.Textarea(attrs={'rows': 4}),
-            **{c: forms.Textarea(attrs={'rows': 9}) for c, _, _ in ABAS_HABILIDADES},
         }
 
     def __init__(self, *args, **kwargs):
@@ -90,6 +129,8 @@ class FichaForm(forms.ModelForm):
             self.fields[campo].widget.attrs.update({'min': -1, 'max': 6})
         if not self.is_bound:
             self.initial['lista_magias'] = json.dumps(self.instance.lista_magias or [], ensure_ascii=False)
+            self.initial['lista_habilidades'] = json.dumps(H.proprias(self.instance, blocos_do_livro()),
+                                                           ensure_ascii=False)
 
     def clean_arquivo(self):
         arquivo = self.cleaned_data.get('arquivo')
@@ -103,9 +144,26 @@ class FichaForm(forms.ModelForm):
     def clean_lista_magias(self):
         return limpar_magias(self.cleaned_data.get('lista_magias'))
 
+    def clean_lista_habilidades(self):
+        return limpar_habilidades(self.cleaned_data.get('lista_habilidades'))
+
+    def clean_trilha(self):
+        return self.cleaned_data.get('trilha') or 'magicista'
+
+    def save(self, commit=True):
+        for campo in H.CAMPOS_ANTIGOS.values():      # o que havia de próprio nas abas antigas já veio como card
+            setattr(self.instance, campo, '')
+        return super().save(commit)
+
+
+def blocos_do_livro():
+    return list(HabilidadeSistema.objects.all())
+
 
 # recursos que viram barra na ficha (se estiverem escritos como "31/39") e aceitam ajuste rápido
-BARRAS = [('vida', 'PV', '#e11d48'), ('ressonancia', 'PR', '#0ea5e9'), ('essencia', 'Essência', '#a855f7')]
+BARRAS = [('vida', 'PV', '#e11d48'), ('ressonancia', 'PR', '#0ea5e9'), ('folego', 'PF', '#f97316'),
+          ('essencia', 'Essência', '#a855f7')]
+BARRA_DA_TRILHA = {'ressonancia': ('magicista', 'ambos'), 'folego': ('combatente', 'ambos')}
 _FRACAO = re.compile(r'^\s*(-?\d+)\s*/\s*(\d+)\s*$')
 
 
@@ -122,29 +180,43 @@ def _base(ficha, dono):
             'subclasses': [s for lista in D.CLASSES.values() for s in lista]}
 
 
+def _lista(itens, tecnicas):
+    """Uma aba de cards (magias ou técnicas) com o que os filtros dela oferecem."""
+    itens = sorted(itens, key=lambda m: (m.get('circulo') == '', m.get('circulo') or 0, m.get('nome', '').lower()))
+    return {
+        'tecnicas': tecnicas, 'itens': itens,
+        'chave': 'tecnicas' if tecnicas else 'magias',
+        'titulo': 'Técnicas' if tecnicas else 'Magias',
+        'icone': 'fa-hand-fist' if tecnicas else 'fa-wand-sparkles',
+        'custo': 'PF' if tecnicas else 'PR', 'nivel': 'Grau' if tecnicas else 'Círculo',
+        'afinidades': sorted({m['afinidade'] for m in itens if m.get('afinidade')}, key=str.lower),
+        'circulos': sorted({m['circulo'] for m in itens if m.get('circulo', '') != ''}),
+        'tipos': sorted({m['tipo'] for m in itens if m.get('tipo')}, key=str.lower),
+    }
+
+
 def _exibir(request, ficha, dono, minha):
     sigla = {c: s for c, _, s in D.ATRIBUTOS}
-    alvo = {'hab_classe': ficha.classe, 'hab_subclasse': ficha.subclasse, 'hab_raca': ficha.raca,
-            'hab_origem': ficha.origem}
-    magias = sorted(ficha.lista_magias or [], key=lambda m: (m.get('circulo') == '', m.get('circulo') or 0,
-                                                              m.get('nome', '').lower()))
+    todas = ficha.lista_magias or []
+    listas = []
+    if ficha.trilha in ('magicista', 'ambos'):
+        listas.append(_lista([m for m in todas if not e_tecnica(m)], False))
+    if ficha.trilha in ('combatente', 'ambos'):
+        listas.append(_lista([m for m in todas if e_tecnica(m)], True))
     ctx = _base(ficha, dono)
     ctx.update({
         'minha': minha,
         'nivel_nome': str(dict(D.NIVEIS).get(ficha.nivel, ficha.nivel)).split(' · ', 1)[-1],
         'atributos': [(nome, sigla[c], f'{getattr(ficha, c):+d}') for c, nome, _ in D.ATRIBUTOS],
-        'barras': [_barra(ficha, c, rotulo, cor) for c, rotulo, cor in BARRAS],
+        'barras': [_barra(ficha, c, rotulo, cor) for c, rotulo, cor in BARRAS
+                   if ficha.trilha in BARRA_DA_TRILHA.get(c, (ficha.trilha,))],
         'recursos': [(rotulo, getattr(ficha, c)) for c, rotulo in
                      (('classe_armadura', 'CA'), ('pavor', 'Pavor'), ('proficiencia', 'Proficiência'),
                       ('dano_desarmado', 'Desarmado'))],
-        'tem_habilidades': any(getattr(ficha, c) for c, _, _ in ABAS_HABILIDADES),
         'pericias': [(p, a, p in (ficha.pericias or [])) for p, a in D.PERICIAS],
         'salvaguardas': [(nome, nome in (ficha.salvaguardas or [])) for _, nome, _ in D.ATRIBUTOS],
-        'abas': [(c, rotulo, icone, alvo.get(c, ''), getattr(ficha, c)) for c, rotulo, icone in ABAS_HABILIDADES],
-        'magias': magias,
-        'afinidades': sorted({m['afinidade'] for m in magias if m.get('afinidade')}, key=str.lower),
-        'circulos': sorted({m['circulo'] for m in magias if m.get('circulo', '') != ''}),
-        'tipos': sorted({m['tipo'] for m in magias if m.get('tipo')}, key=str.lower),
+        'grupos': H.da_ficha(ficha, blocos_do_livro()),
+        'listas': listas,
         'textos': [(FichaPersonagem._meta.get_field(c).verbose_name, getattr(ficha, c)) for c in TEXTOS_FINAIS],
     })
     return render(request, 'core/ficha.html', ctx)
@@ -174,9 +246,9 @@ def editar_ficha(request):
         'form': form,
         'atributos': [(form[c], sigla) for c, _, sigla in D.ATRIBUTOS],
         'pericias_por_atr': {s: [p for p, a in D.PERICIAS if a == s] for _, _, s in D.ATRIBUTOS},
-        'recursos': [form[c] for c in ('vida', 'classe_armadura', 'ressonancia', 'essencia', 'pavor',
+        'recursos': [form[c] for c in ('vida', 'classe_armadura', 'ressonancia', 'folego', 'essencia', 'pavor',
                                        'dano_desarmado', 'proficiencia')],
-        'abas': [(form[c], rotulo, icone) for c, rotulo, icone in ABAS_HABILIDADES],
+        'categorias': [(c, r) for c, r, _ in H.GRUPOS],
         'textos': [form[c] for c in TEXTOS_FINAIS],
     })
     return render(request, 'core/ficha_form.html', ctx)
@@ -184,13 +256,36 @@ def editar_ficha(request):
 
 @login_required
 def catalogo(request):
-    """O livro em JSON, para a tela de edição: magias do catálogo e habilidades por raça, classe etc."""
-    resposta = JsonResponse({
-        'magias': [m.como_dict() for m in MagiaCatalogo.objects.all()],
-        'habilidades': list(HabilidadeSistema.objects.values('categoria', 'alvo', 'nivel', 'texto')),
-    })
+    """O livro em JSON, para a tela de edição: magias e técnicas de combate (trilha diz de quem é cada uma)."""
+    magias = []
+    for m in MagiaCatalogo.objects.all():
+        d = m.como_dict()
+        d['trilha'] = trilha_do_catalogo(m)
+        magias.append(d)
+    resposta = JsonResponse({'magias': magias})
     resposta['Cache-Control'] = 'private, max-age=300'
     return resposta
+
+
+def _inteiro(texto, minimo, maximo):
+    try:
+        return max(minimo, min(maximo, int(texto)))
+    except (TypeError, ValueError):
+        return 0
+
+
+@login_required
+def previa_habilidades(request):
+    """Os cards do livro para o que está escolhido na tela de edição, antes de salvar."""
+    g = request.GET
+    ficha = FichaPersonagem(raca=g.get('raca', '')[:100], classe=g.get('classe', '')[:100],
+                            subclasse=g.get('subclasse', '')[:100], origem=g.get('origem', '')[:100],
+                            nivel=_inteiro(g.get('nivel'), 0, 5))
+    for campo, _, _ in D.ATRIBUTOS:
+        setattr(ficha, campo, _inteiro(g.get(campo), -5, 10))
+    blocos = blocos_do_livro()
+    grupos = [gr for gr in H.da_ficha(ficha, blocos, minhas=[]) if gr['chave'] != 'outras']
+    return render(request, 'core/_ficha_habilidades.html', {'grupos': grupos, 'previa': True, 'sem_livro': not blocos})
 
 
 @login_required

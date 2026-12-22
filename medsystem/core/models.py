@@ -577,7 +577,9 @@ class RitualProprio(models.Model):
 
 # ---------------------------------------------------------------- Ficha de personagem (Sistema RPG Midiri)
 class FichaPersonagem(models.Model):
-    """A ficha de cada usuário. Só registro: os números são escritos à mão, nada é calculado aqui."""
+    """A ficha de cada usuário. Os números são escritos à mão; as habilidades do livro vêm sozinhas
+    da raça, classe, especialização, origem, nível e atributos (core/sistema/habilidades.py)."""
+    TRILHAS = [('magicista', 'Magicista'), ('combatente', 'Combatente'), ('ambos', 'Os dois')]
     usuario = models.OneToOneField('Usuario', on_delete=models.CASCADE, related_name='ficha')
     personagem = models.CharField('Nome do personagem', max_length=120, blank=True)
     raca = models.CharField('Raça', max_length=100, blank=True)
@@ -603,10 +605,17 @@ class FichaPersonagem(models.Model):
     pavor = models.CharField('Pavor', max_length=50, blank=True)
     dano_desarmado = models.CharField('Dano desarmado', max_length=50, blank=True)
     proficiencia = models.CharField('Proficiência', max_length=50, blank=True)
+    folego = models.CharField('Pontos de Fôlego', max_length=50, blank=True)
+    # magicista usa magias e PR; combatente usa técnicas de combate e PF; dá para seguir as duas trilhas
+    trilha = models.CharField('Trilha', max_length=12, choices=TRILHAS, default='magicista')
 
-    # cards: nome, afinidade, circulo, custo (PR), tipo, execucao, alcance, duracao, resistencia, descricao, aprimoramentos
+    # cards: nome, afinidade, circulo, custo (PR ou PF), tipo, execucao, alcance, duracao, resistencia, descricao,
+    # aprimoramentos e trilha ('combate' = técnica de combate; vazio = magia)
     lista_magias = models.JSONField('Magias', default=list, blank=True)
     magias = models.TextField('Anotações sobre magias', blank=True)
+    # habilidades escritas pela pessoa (as do livro não ficam guardadas): nome, categoria, descricao
+    lista_habilidades = models.JSONField('Habilidades próprias', default=list, blank=True)
+    # campos antigos, de quando cada aba era um texto só; o que não era cópia do livro vira card na próxima edição
     hab_atributo = models.TextField('Habilidades de atributo', blank=True)
     hab_classe = models.TextField('Habilidades de classe', blank=True)
     hab_subclasse = models.TextField('Habilidades de especialização', blank=True)

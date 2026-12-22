@@ -152,6 +152,7 @@ urlpatterns = [
     path('ficha/editar/', views_ficha.editar_ficha, name='editar-ficha'),
     path('ficha/recurso/', views_ficha.ajustar_recurso, name='ficha-recurso'),
     path('ficha/catalogo/', views_ficha.catalogo, name='ficha-catalogo'),
+    path('ficha/habilidades/', views_ficha.previa_habilidades, name='ficha-habilidades'),
     path('ficha/<int:usuario_id>/', views_ficha.ver_ficha, name='ver-ficha'),
 
 ]

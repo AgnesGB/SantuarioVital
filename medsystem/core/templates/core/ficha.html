@@ -64,22 +64,33 @@
     .fx .filtros { grid-template-columns:1fr 1fr 1fr; }
     .fx .filtros input { grid-column:1 / -1; }
 
-    /* tela larga: as duas colunas ficam presas na tela e cada uma rola por dentro */
+    /* tela larga: a página não rola; a ficha ocupa a tela e só as colunas rolam por dentro */
     @media (min-width:1024px) {
-        .fx .colunas > * { position:sticky; top:var(--fx-topo, 5rem); max-height:calc(100vh - var(--fx-topo, 5rem) - 1rem); }
+        html.ficha-fixa, html.ficha-fixa body { height:100%; overflow:hidden; }
+        html.ficha-fixa footer.rodape { display:none; }
+        html.ficha-fixa main > div { padding-top:.75rem; padding-bottom:0; }
+        html.ficha-fixa .fx { padding-top:.25rem; padding-bottom:0; }
+        .fx .colunas { height:var(--fx-alt, 70vh); align-items:stretch; }
+        .fx .colunas > * { min-height:0; max-height:100%; }
         .fx .colunas > :first-child { overflow-y:auto; }
-        .fx .colunas > [data-abas] { display:flex; flex-direction:column; min-height:0; }
+        .fx .colunas > [data-abas] { display:flex; flex-direction:column; }
         .fx .colunas > [data-abas] > .abas-seg { flex:none; }
         .fx .colunas > [data-abas] > [data-painel] { flex:1 1 auto; min-height:0; overflow-y:auto; align-content:start; }
-        .fx .colunas > :first-child, .fx .colunas > [data-abas] > [data-painel] { scrollbar-width:thin; scrollbar-color:rgb(var(--c-gray-300)) transparent; padding-right:.25rem; }
+        .fx .colunas > :first-child, .fx .colunas > [data-abas] > [data-painel] { scrollbar-width:thin; scrollbar-color:rgb(var(--c-gray-300)) transparent; padding-right:.25rem; overscroll-behavior:contain; }
     }
 </style>
 <script>
-    // a coluna presa começa logo abaixo da barra do site, seja qual for a altura dela
+    // as colunas vão do ponto onde começam até o fim da tela
+    document.documentElement.classList.add('ficha-fixa');
     document.addEventListener('DOMContentLoaded', function () {
-        var nav = document.querySelector('nav.topo'), fx = document.querySelector('.fx');
-        function medir() { if (nav && fx) fx.style.setProperty('--fx-topo', (nav.offsetHeight + 12) + 'px'); }
+        var colunas = document.querySelector('.fx .colunas');
+        function medir() {
+            if (!colunas) return;
+            var alt = window.innerHeight - colunas.getBoundingClientRect().top - window.scrollY - 12;
+            colunas.style.setProperty('--fx-alt', Math.max(alt, 320) + 'px');
+        }
         medir(); window.addEventListener('resize', medir);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(medir);
     });
 </script>
 
@@ -155,73 +166,23 @@
         <div data-abas>
             <div class="abas-seg" role="tablist">
                 <button type="button" role="tab" data-aba="habilidades" aria-selected="true">Habilidades</button>
-                <button type="button" role="tab" data-aba="magias" aria-selected="false">Magias <span class="conta">{{ magias|length }}</span></button>
-                <button type="button" role="tab" data-aba="inventario" aria-selected="false">Inventário</button>
+                {% for l in listas %}<button type="button" role="tab" data-aba="{{ l.chave }}" aria-selected="false">{{ l.titulo }} <span class="conta">{{ l.itens|length }}</span></button>
+                {% endfor %}                <button type="button" role="tab" data-aba="inventario" aria-selected="false">Inventário</button>
                 <button type="button" role="tab" data-aba="outros" aria-selected="false">Outros</button>
             </div>
 
-            <div data-painel="habilidades" class="pilha">
-                {% for campo, rotulo, icone, alvo, texto in abas %}
-                <details class="painel" {% if texto %}open{% endif %}>
-                    <summary class="titulo"><i class="fas {{ icone }} text-amber-600"></i>{{ rotulo }}{% if alvo %} <span class="alvo">· {{ alvo }}</span>{% endif %}</summary>
-                    {% if texto %}<div class="texto-livre">{{ texto }}</div>{% else %}<p class="vazio">Nada anotado aqui.</p>{% endif %}
-                </details>
-                {% endfor %}
+            <div data-painel="habilidades" class="painel">
+                <div class="hab-busca">
+                    <i class="fas fa-magnifying-glass"></i>
+                    <input type="search" id="buscaHab" placeholder="Buscar habilidade…" aria-label="Buscar habilidade">
+                    <button type="button" id="abrirHabs" class="hab-todas" title="Abrir ou fechar todos os cards">Abrir todas</button>
+                </div>
+                {% include 'core/_ficha_habilidades.html' %}
+                <p class="vazio" id="semHab" hidden>Nenhuma habilidade com esse nome.</p>
+                <p class="vazio" id="fichaSemHab" hidden>Nenhuma habilidade ainda.{% if minha %} Escolha raça, classe, especialização e origem na edição: as do livro entram sozinhas.{% endif %}</p>
             </div>
 
-            <div data-painel="magias" class="painel" hidden>
-                <h2><i class="fas fa-wand-sparkles text-amber-600"></i>Magias <span class="conta" id="contaMagias">{{ magias|length }}</span></h2>
-                {% if magias %}
-                <div class="filtros">
-                    <input type="search" id="fBusca" placeholder="Buscar por nome, efeito, aprimoramento…" aria-label="Buscar magia">
-                    <select id="fAfinidade" aria-label="Filtrar por afinidade">
-                        <option value="">Afinidade: todas</option>
-                        {% for a in afinidades %}<option value="{{ a|lower }}">{{ a }}</option>{% endfor %}
-                    </select>
-                    <select id="fCirculo" aria-label="Filtrar por círculo">
-                        <option value="">Círculo: todos</option>
-                        {% for c in circulos %}<option value="{{ c }}">{{ c }}º Círculo</option>{% endfor %}
-                    </select>
-                    <select id="fTipo" aria-label="Filtrar por tipo">
-                        <option value="">Tipo: todos</option>
-                        {% for t in tipos %}<option value="{{ t|lower }}">{{ t }}</option>{% endfor %}
-                    </select>
-                </div>
-                <div class="magias" id="cardsMagias">
-                    {% for m in magias %}
-                    <article class="magia clicavel" tabindex="0" role="button" aria-haspopup="dialog"
-                             data-afinidade="{{ m.afinidade|lower }}" data-circulo="{{ m.circulo }}" data-tipo="{{ m.tipo|lower }}">
-                        <h3>{{ m.nome }}</h3>
-                        <div class="etiquetas">
-                            {% if m.afinidade %}<span class="etq afin">{{ m.afinidade }}</span>{% endif %}
-                            {% if m.tipo %}<span class="etq tipo">{{ m.tipo }}</span>{% endif %}
-                        </div>
-                        <dl class="stats">
-                            {% if m.circulo != '' %}<div><dt>Círculo</dt><dd>{{ m.circulo }}º</dd></div>{% endif %}
-                            {% if m.custo %}<div><dt>PR</dt><dd>{{ m.custo }}</dd></div>{% endif %}
-                            {% if m.execucao %}<div><dt>Execução</dt><dd>{{ m.execucao }}</dd></div>{% endif %}
-                            {% if m.alcance %}<div><dt>Alcance</dt><dd>{{ m.alcance }}</dd></div>{% endif %}
-                            {% if m.duracao %}<div><dt>Duração</dt><dd>{{ m.duracao }}</dd></div>{% endif %}
-                            {% if m.resistencia %}<div><dt>Resistência</dt><dd>{{ m.resistencia }}</dd></div>{% endif %}
-                        </dl>
-                        {% if m.descricao or m.aprimoramentos %}<span class="abrir"><i class="fas fa-up-right-and-down-left-from-center mr-1"></i>ver descrição</span>{% endif %}
-                        <div class="detalhes" hidden>
-                            <h4>Descrição</h4>
-                            {% if m.descricao %}<div class="texto-livre">{{ m.descricao }}</div>{% else %}<p class="vazio">Sem descrição.</p>{% endif %}
-                            {% if m.aprimoramentos %}<h4>Aprimoramentos</h4><div class="texto-livre">{{ m.aprimoramentos }}</div>{% endif %}
-                        </div>
-                    </article>
-                    {% endfor %}
-                </div>
-                <p class="vazio mt-2" id="nenhumaMagia" hidden>Nenhuma magia com esse filtro.</p>
-                {% else %}
-                <p class="vazio">Nenhuma magia na ficha.</p>
-                {% endif %}
-                {% if ficha.magias %}
-                <h3 class="rotulo mt-5">Anotações sobre magias</h3>
-                <div class="texto-livre">{{ ficha.magias }}</div>
-                {% endif %}
-            </div>
+            {% for l in listas %}{% include 'core/_ficha_lista.html' %}{% endfor %}
 
             <div data-painel="inventario" class="painel" hidden>
                 <h2><i class="fas fa-box-open text-amber-600"></i>Inventário</h2>
@@ -273,7 +234,6 @@
 </script>
 {% endif %}
 
-{% if magias %}
 <dialog class="ficha modal-magia" id="modalMagia" aria-labelledby="modalTitulo">
     <div class="modal-corpo">
         <button type="button" class="fechar" id="fecharModal" title="Fechar" aria-label="Fechar"><i class="fas fa-xmark"></i></button>
@@ -282,24 +242,29 @@
 </dialog>
 <script>
 (function () {
-    var busca = document.getElementById('fBusca'), afin = document.getElementById('fAfinidade'),
-        circ = document.getElementById('fCirculo'), tipo = document.getElementById('fTipo');
-    var cards = Array.prototype.slice.call(document.querySelectorAll('#cardsMagias .magia'));
     function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
-    cards.forEach(function (c) { c._texto = norm(c.textContent); });
-    function filtrar() {
-        var q = norm(busca.value.trim()), a = afin.value, k = circ.value, t = tipo.value, vistos = 0;
-        cards.forEach(function (c) {
-            var ok = (!q || c._texto.indexOf(q) >= 0) && (!a || c.dataset.afinidade === a) &&
-                     (!k || c.dataset.circulo === k) && (!t || c.dataset.tipo === t);
-            c.hidden = !ok; if (ok) vistos++;
-        });
-        document.getElementById('contaMagias').textContent = vistos === cards.length ? cards.length : vistos + ' de ' + cards.length;
-        document.getElementById('nenhumaMagia').hidden = vistos > 0;
-    }
-    [busca, afin, circ, tipo].forEach(function (el) { el.addEventListener('input', filtrar); });
 
-    // modal: o card inteiro, com a descrição e os aprimoramentos abertos
+    // habilidades: busca pelo nome ou pelo texto, e abrir/fechar tudo
+    var habs = Array.prototype.slice.call(document.querySelectorAll('[data-painel="habilidades"] .hab'));
+    var buscaHab = document.getElementById('buscaHab'), abrirHabs = document.getElementById('abrirHabs');
+    habs.forEach(function (h) { h._texto = norm(h.textContent); });
+    document.getElementById('fichaSemHab').hidden = habs.length > 0;
+    document.querySelector('.hab-busca').hidden = habs.length === 0;
+    buscaHab.addEventListener('input', function () {
+        var q = norm(buscaHab.value.trim()), vistos = 0;
+        habs.forEach(function (h) { var ok = !q || h._texto.indexOf(q) >= 0; h.hidden = !ok; if (ok) vistos++; });
+        document.querySelectorAll('[data-painel="habilidades"] .hab-grupo').forEach(function (g) {
+            g.hidden = !!q && !g.querySelector('.hab:not([hidden])');
+        });
+        document.getElementById('semHab').hidden = vistos > 0 || habs.length === 0;
+    });
+    abrirHabs.onclick = function () {
+        var abrir = habs.some(function (h) { return !h.open; });
+        habs.forEach(function (h) { h.open = abrir; });
+        abrirHabs.textContent = abrir ? 'Fechar todas' : 'Abrir todas';
+    };
+
+    // magias e técnicas: cada aba tem os seus filtros; o card abre num modal com a descrição
     var modal = document.getElementById('modalMagia'), conteudo = document.getElementById('modalConteudo');
     function abrir(c) {
         var copia = c.cloneNode(true);
@@ -310,13 +275,29 @@
         conteudo.appendChild(det);
         modal.showModal();
     }
-    cards.forEach(function (c) {
-        c.addEventListener('click', function () { abrir(c); });
-        c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(c); } });
+    document.querySelectorAll('[data-lista]').forEach(function (painel) {
+        var cards = Array.prototype.slice.call(painel.querySelectorAll('.magia'));
+        var f = {}; painel.querySelectorAll('[data-f]').forEach(function (e) { f[e.dataset.f] = e; });
+        cards.forEach(function (c) {
+            c._texto = norm(c.textContent);
+            c.addEventListener('click', function () { abrir(c); });
+            c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(c); } });
+        });
+        if (!f.busca) return;
+        function filtrar() {
+            var q = norm(f.busca.value.trim()), vistos = 0;
+            cards.forEach(function (c) {
+                var ok = (!q || c._texto.indexOf(q) >= 0) && (!f.afinidade.value || c.dataset.afinidade === f.afinidade.value) &&
+                         (!f.circulo.value || c.dataset.circulo === f.circulo.value) && (!f.tipo.value || c.dataset.tipo === f.tipo.value);
+                c.hidden = !ok; if (ok) vistos++;
+            });
+            painel.querySelector('[data-conta]').textContent = vistos === cards.length ? cards.length : vistos + ' de ' + cards.length;
+            painel.querySelector('[data-nenhuma]').hidden = vistos > 0;
+        }
+        Object.keys(f).forEach(function (k) { f[k].addEventListener('input', filtrar); });
     });
     document.getElementById('fecharModal').onclick = function () { modal.close(); };
     modal.addEventListener('click', function (e) { if (e.target === modal) modal.close(); });   // clicar fora fecha
 })();
 </script>
-{% endif %}
 {% endblock %}

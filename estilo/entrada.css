@@ -125,3 +125,59 @@ div[class*="bg-gradient-to-"]:is([class*="-500 "], [class*="-600 "], [class*="-7
 :is(a, button)[class*="bg-gradient-to-"].text-white { box-shadow: none; font-weight: 500; }
 /* dourado sempre com letra escura (branco em cima de âmbar não dá leitura) */
 :is(a, button):is([class*=" bg-amber-4"], [class*=" bg-amber-5"], [class^="bg-amber-5"], [class*="from-amber-5"], [class*=" bg-yellow-5"]).text-white { color: #1c1917; }
+
+/* ------------------------------------------------------------------ avisos flutuantes (mensagens do Django) */
+.avisos { position: fixed; right: 1rem; bottom: 1rem; z-index: 60; display: flex; flex-direction: column; gap: .5rem;
+  max-width: min(22rem, calc(100vw - 2rem)); pointer-events: none; }
+.aviso { pointer-events: auto; display: flex; align-items: flex-start; gap: .6rem; padding: .6rem .75rem; border-radius: .7rem;
+  font-size: .82rem; line-height: 1.25rem; color: rgb(var(--n-ink)); background: rgb(var(--n-surface));
+  border: 1px solid rgb(var(--n-line-strong)); box-shadow: 0 8px 24px rgb(0 0 0 / .18);
+  animation: aviso-entra .25s ease-out; transition: opacity .3s, transform .3s; }
+.aviso > i { margin-top: .2rem; font-size: .8rem; color: rgb(var(--n-muted)); }
+.aviso > span { flex: 1; }
+.aviso > button { color: rgb(var(--n-faint)); font-size: .75rem; line-height: 1.25rem; }
+.aviso > button:hover { color: rgb(var(--n-ink)); }
+.aviso-ok > i { color: #10b981; }
+.aviso-erro { border-color: rgb(239 68 68 / .5); } .aviso-erro > i { color: #ef4444; }
+.aviso-alerta > i { color: rgb(var(--a-ink)); }
+.aviso.saindo { opacity: 0; transform: translateY(.4rem); }
+@keyframes aviso-entra { from { opacity: 0; transform: translateY(.5rem); } }
+
+/* ------------------------------------------------------------------ ficha: habilidades em cards */
+.hab-grupo + .hab-grupo { margin-top: 1.1rem; }
+.hab-titulo { display: flex; align-items: center; gap: .45rem; margin-bottom: .5rem; font-family: Inter, sans-serif;
+  font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgb(var(--n-muted)); }
+.hab-titulo > i { color: rgb(var(--a-ink)); font-size: .75rem; }
+.hab-titulo .alvo { letter-spacing: .04em; text-transform: none; font-size: .82rem; font-weight: 600; color: rgb(var(--n-ink)); }
+.hab-titulo .conta { margin-left: auto; font-size: .68rem; letter-spacing: 0; padding: .05rem .4rem; border-radius: .35rem;
+  background: rgb(var(--n-surface-2)); color: rgb(var(--n-muted)); }
+.hab-numeros { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .5rem; }
+.hab-numeros span { font-size: .76rem; padding: .2rem .55rem; border-radius: .5rem; border: 1px solid rgb(var(--n-line));
+  background: rgb(var(--n-surface-2) / .6); color: rgb(var(--n-ink-2)); }
+.hab-numeros b { margin-right: .4rem; font-size: .64rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgb(var(--n-muted)); }
+.habs { display: grid; gap: .4rem; }
+.hab { border: 1px solid rgb(var(--n-line)); border-radius: .7rem; background: rgb(var(--n-surface)); transition: border-color .15s; }
+.hab:hover, .hab[open] { border-color: rgb(var(--c-amber-500) / .55); }
+.hab.minha { border-left: 3px solid rgb(var(--c-amber-500) / .8); }
+.hab > summary { list-style: none; cursor: pointer; padding: .55rem .75rem; display: grid; gap: .15rem; }
+.hab > summary::-webkit-details-marker { display: none; }
+.hab-topo { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.hab-topo::after { content: "\f078"; font-family: "Font Awesome 6 Free"; font-weight: 900; font-size: .6rem; margin-left: auto;
+  color: rgb(var(--n-faint)); transition: transform .15s; }
+.hab[open] .hab-topo::after { transform: rotate(180deg); }
+.hab-nome { font-size: .9rem; font-weight: 600; color: rgb(var(--n-ink)); }
+.hab-etq { font-size: .62rem; font-weight: 700; letter-spacing: .04em; padding: .08rem .4rem; border-radius: .35rem; white-space: nowrap;
+  background: rgb(var(--n-surface-2)); color: rgb(var(--n-muted)); }
+.hab-etq.nivel { background: rgb(var(--c-amber-500) / .14); color: rgb(var(--a-ink)); }
+.hab-etq.marca { background: rgb(14 165 233 / .14); color: #0ea5e9; }
+.hab-etq.sua { background: rgb(168 85 247 / .14); color: #a855f7; }
+.hab-previa { font-size: .8rem; line-height: 1.3rem; color: rgb(var(--n-muted)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hab[open] .hab-previa { display: none; }
+.hab-texto { padding: 0 .75rem .7rem; font-size: .86rem; line-height: 1.5rem; color: rgb(var(--n-ink-2)); white-space: pre-wrap; overflow-wrap: anywhere; }
+.hab-busca { display: flex; align-items: center; gap: .5rem; margin-bottom: .8rem; }
+.hab-busca > i { color: rgb(var(--n-faint)); font-size: .8rem; }
+.hab-busca input { flex: 1; min-width: 0; }
+.hab-todas { flex: none; font-size: .76rem; font-weight: 600; color: rgb(var(--n-muted)); padding: .3rem .6rem; border-radius: .5rem; }
+.hab-todas:hover { color: rgb(var(--n-ink)); background: rgb(var(--n-surface-2)); }
+.ficha .hab-edit .tirar { color: #dc2626; padding: .3rem .5rem; font-size: .85rem; }
+.ficha .previa-hab { max-height: 30rem; overflow-y: auto; scrollbar-width: thin; padding-right: .25rem; }

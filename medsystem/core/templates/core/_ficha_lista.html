@@ -1,0 +1,54 @@
+{# Uma aba de cards da ficha: magias (PR, círculo) ou técnicas de combate (PF, grau). l = views_ficha._lista() #}
+<div data-painel="{{ l.chave }}" class="painel" data-lista hidden>
+    <h2><i class="fas {{ l.icone }} text-amber-600"></i>{{ l.titulo }} <span class="conta" data-conta>{{ l.itens|length }}</span></h2>
+    {% if l.itens %}
+    <div class="filtros">
+        <input type="search" data-f="busca" placeholder="Buscar por nome, efeito{% if not l.tecnicas %}, aprimoramento{% endif %}…" aria-label="Buscar">
+        <select data-f="afinidade" aria-label="Filtrar por afinidade">
+            <option value="">Afinidade: todas</option>
+            {% for a in l.afinidades %}<option value="{{ a|lower }}">{{ a }}</option>{% endfor %}
+        </select>
+        <select data-f="circulo" aria-label="Filtrar por {{ l.nivel|lower }}">
+            <option value="">{{ l.nivel }}: todos</option>
+            {% for c in l.circulos %}<option value="{{ c }}">{% if l.tecnicas %}Grau {{ c }}{% else %}{{ c }}º Círculo{% endif %}</option>{% endfor %}
+        </select>
+        <select data-f="tipo" aria-label="Filtrar por tipo">
+            <option value="">Tipo: todos</option>
+            {% for t in l.tipos %}<option value="{{ t|lower }}">{{ t }}</option>{% endfor %}
+        </select>
+    </div>
+    <div class="magias">
+        {% for m in l.itens %}
+        <article class="magia clicavel" tabindex="0" role="button" aria-haspopup="dialog"
+                 data-afinidade="{{ m.afinidade|lower }}" data-circulo="{{ m.circulo }}" data-tipo="{{ m.tipo|lower }}">
+            <h3>{{ m.nome }}</h3>
+            <div class="etiquetas">
+                {% if m.afinidade %}<span class="etq afin">{{ m.afinidade }}</span>{% endif %}
+                {% if m.tipo %}<span class="etq tipo">{{ m.tipo }}</span>{% endif %}
+            </div>
+            <dl class="stats">
+                {% if m.circulo != '' %}<div><dt>{{ l.nivel }}</dt><dd>{{ m.circulo }}{% if not l.tecnicas %}º{% endif %}</dd></div>{% endif %}
+                {% if m.custo %}<div><dt>{{ l.custo }}</dt><dd>{{ m.custo }}</dd></div>{% endif %}
+                {% if m.execucao %}<div><dt>Execução</dt><dd>{{ m.execucao }}</dd></div>{% endif %}
+                {% if m.alcance %}<div><dt>Alcance</dt><dd>{{ m.alcance }}</dd></div>{% endif %}
+                {% if m.duracao %}<div><dt>Duração</dt><dd>{{ m.duracao }}</dd></div>{% endif %}
+                {% if m.resistencia %}<div><dt>Resistência</dt><dd>{{ m.resistencia }}</dd></div>{% endif %}
+            </dl>
+            {% if m.descricao or m.aprimoramentos %}<span class="abrir"><i class="fas fa-up-right-and-down-left-from-center mr-1"></i>ver descrição</span>{% endif %}
+            <div class="detalhes" hidden>
+                <h4>Descrição</h4>
+                {% if m.descricao %}<div class="texto-livre">{{ m.descricao }}</div>{% else %}<p class="vazio">Sem descrição.</p>{% endif %}
+                {% if m.aprimoramentos %}<h4>Aprimoramentos</h4><div class="texto-livre">{{ m.aprimoramentos }}</div>{% endif %}
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    <p class="vazio mt-2" data-nenhuma hidden>Nada com esse filtro.</p>
+    {% else %}
+    <p class="vazio">{% if l.tecnicas %}Nenhuma técnica de combate na ficha.{% else %}Nenhuma magia na ficha.{% endif %}</p>
+    {% endif %}
+    {% if ficha.magias and not l.tecnicas %}
+    <h3 class="rotulo mt-5">Anotações sobre magias</h3>
+    <div class="texto-livre">{{ ficha.magias }}</div>
+    {% endif %}
+</div>

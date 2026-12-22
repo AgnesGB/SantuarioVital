@@ -107,14 +107,22 @@
     </nav>
 
     {% if messages %}
-    <div class="mx-auto mt-4 w-full max-w-7xl space-y-2 px-4 sm:px-6 lg:px-8">
+    {# avisos: flutuam no canto e somem sozinhos, sem empurrar a página #}
+    <div class="avisos" aria-live="polite">
         {% for message in messages %}
-        <div class="alert {% if message.tags == 'success' %}alert-ok{% elif message.tags == 'error' %}alert-error{% elif message.tags == 'warning' %}alert-warn{% else %}alert-info{% endif %}" role="status">
-            <span class="flex-1">{{ message }}</span>
-            <button type="button" onclick="this.parentElement.remove()" class="opacity-60 hover:opacity-100" aria-label="Fechar aviso"><i class="fas fa-times"></i></button>
+        <div class="aviso {% if message.tags == 'success' %}aviso-ok{% elif message.tags == 'error' %}aviso-erro{% elif message.tags == 'warning' %}aviso-alerta{% endif %}" role="status">
+            <i class="fas {% if message.tags == 'success' %}fa-check{% elif message.tags == 'error' %}fa-circle-exclamation{% elif message.tags == 'warning' %}fa-triangle-exclamation{% else %}fa-circle-info{% endif %}"></i>
+            <span>{{ message }}</span>
+            <button type="button" onclick="this.parentElement.remove()" aria-label="Fechar aviso"><i class="fas fa-times"></i></button>
         </div>
         {% endfor %}
     </div>
+    <script>
+        document.querySelectorAll('.aviso').forEach(function (a) {
+            var erro = a.classList.contains('aviso-erro');
+            setTimeout(function () { a.classList.add('saindo'); setTimeout(function () { a.remove(); }, 300); }, erro ? 9000 : 4000);
+        });
+    </script>
     {% endif %}
 
     <main class="flex-grow">
