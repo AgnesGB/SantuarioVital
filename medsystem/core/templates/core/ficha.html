@@ -63,7 +63,25 @@
     .fx .magias { grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); }
     .fx .filtros { grid-template-columns:1fr 1fr 1fr; }
     .fx .filtros input { grid-column:1 / -1; }
+
+    /* tela larga: as duas colunas ficam presas na tela e cada uma rola por dentro */
+    @media (min-width:1024px) {
+        .fx .colunas > * { position:sticky; top:var(--fx-topo, 5rem); max-height:calc(100vh - var(--fx-topo, 5rem) - 1rem); }
+        .fx .colunas > :first-child { overflow-y:auto; }
+        .fx .colunas > [data-abas] { display:flex; flex-direction:column; min-height:0; }
+        .fx .colunas > [data-abas] > .abas-seg { flex:none; }
+        .fx .colunas > [data-abas] > [data-painel] { flex:1 1 auto; min-height:0; overflow-y:auto; align-content:start; }
+        .fx .colunas > :first-child, .fx .colunas > [data-abas] > [data-painel] { scrollbar-width:thin; scrollbar-color:rgb(var(--c-gray-300)) transparent; padding-right:.25rem; }
+    }
 </style>
+<script>
+    // a coluna presa começa logo abaixo da barra do site, seja qual for a altura dela
+    document.addEventListener('DOMContentLoaded', function () {
+        var nav = document.querySelector('nav.topo'), fx = document.querySelector('.fx');
+        function medir() { if (nav && fx) fx.style.setProperty('--fx-topo', (nav.offsetHeight + 12) + 'px'); }
+        medir(); window.addEventListener('resize', medir);
+    });
+</script>
 
 <div class="max-w-7xl mx-auto px-4 py-6 ficha fx">
     <div class="topo">
