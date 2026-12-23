@@ -19,7 +19,8 @@ ATRIBUTOS = [('forca', 'Força', 'FOR'), ('destreza', 'Destreza', 'DES'), ('cons
              ('inteligencia', 'Inteligência', 'INT'), ('sabedoria', 'Sabedoria', 'SAB'), ('carisma', 'Carisma', 'CAR')]
 
 # perícias do livro, com o atributo-chave
-PERICIAS = [('Atletismo', 'FOR'), ('Acrobacia', 'DES'), ('Furtividade', 'DES'), ('História/Memória', 'INT'),
+PERICIAS = [('Atletismo', 'FOR'), ('Acrobacia', 'DES'), ('Furtividade', 'DES'), ('Fortitude', 'CON'),
+            ('História/Memória', 'INT'),
             ('Investigação', 'INT'), ('Intuição', 'SAB'), ('Percepção', 'SAB'), ('Ocultismo', 'SAB'),
             ('Intimidação', 'CAR'), ('Provocação', 'CAR'), ('Persuasão', 'CAR'), ('Diplomacia', 'CAR')]
 
