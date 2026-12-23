@@ -6,9 +6,9 @@
 {% include 'core/_ficha_estilo.html' %}
 <style>
     /* ficha em modo de exibição: densa, em duas colunas */
-    .fx { --acento:#f59e0b; --acento-forte:#b45309; }
+    .fx { --acento:rgb(var(--c-amber-500)); --acento-forte:rgb(var(--c-amber-700)); }
     .fx [hidden] { display:none !important; }
-    .fx .topo { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; padding-bottom:1rem; margin-bottom:1rem; border-bottom:1px solid rgb(var(--c-gray-200)); }
+    .fx .cabeca { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; padding-bottom:1rem; margin-bottom:1rem; border-bottom:1px solid rgb(var(--c-gray-200)); }
     .fx .avatar { width:4.2rem; height:4.2rem; border-radius:.9rem; display:flex; align-items:center; justify-content:center; font-size:2rem; font-weight:700; color:var(--acento); background:rgb(var(--n-surface)); border:1px solid rgb(var(--c-gray-200)); font-family:Georgia, serif; }
     .fx .linhagem { font-size:.72rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--acento-forte); }
     .fx .linhagem span + span::before { content:"·"; margin:0 .55em; opacity:.6; }
@@ -95,7 +95,7 @@
 </script>
 
 <div class="max-w-7xl mx-auto px-4 py-6 ficha fx">
-    <div class="topo">
+    <div class="cabeca">
         <div class="flex items-center gap-4">
             <div class="avatar">{{ ficha.personagem|default:dono.nickname|first|upper }}</div>
             <div>
@@ -248,10 +248,16 @@
     var habs = Array.prototype.slice.call(document.querySelectorAll('[data-painel="habilidades"] .hab'));
     var buscaHab = document.getElementById('buscaHab'), abrirHabs = document.getElementById('abrirHabs');
     habs.forEach(function (h) { h._texto = norm(h.textContent); });
+    // grupos recolhidos ficam lembrados neste navegador
+    document.querySelectorAll('[data-painel="habilidades"] .hab-grupo').forEach(function (g) {
+        var r = false; try { r = localStorage.getItem('hab-recolhido-' + g.dataset.grupo) === '1'; } catch (e) {}
+        if (r) { g.classList.add('recolhido'); g.querySelector('.hab-titulo').setAttribute('aria-expanded', 'false'); }
+    });
     document.getElementById('fichaSemHab').hidden = habs.length > 0;
     document.querySelector('.hab-busca').hidden = habs.length === 0;
     buscaHab.addEventListener('input', function () {
         var q = norm(buscaHab.value.trim()), vistos = 0;
+        document.querySelector('[data-painel="habilidades"]').classList.toggle('buscando', !!q);   // a busca olha dentro dos recolhidos
         habs.forEach(function (h) { var ok = !q || h._texto.indexOf(q) >= 0; h.hidden = !ok; if (ok) vistos++; });
         document.querySelectorAll('[data-painel="habilidades"] .hab-grupo').forEach(function (g) {
             g.hidden = !!q && !g.querySelector('.hab:not([hidden])');

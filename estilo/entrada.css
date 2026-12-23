@@ -49,6 +49,12 @@
   .menu a:hover, .menu button:hover { @apply bg-surface-2 text-ink; }
   .menu i { width: 1.25rem; color: rgb(var(--a-ink)); opacity: .85; }
   .btn-tema { @apply inline-flex size-9 items-center justify-center rounded-lg text-ink-2 hover:bg-surface-2 hover:text-ink; }
+  .cor-grade { display: grid; grid-template-columns: repeat(6, 1fr); gap: .4rem; }
+  .menu .cor-op { display: block; width: 100%; aspect-ratio: 1; padding: 0; border-radius: 999px; border: 2px solid transparent; }
+  .menu .cor-op:hover { transform: scale(1.1); }
+  .menu .cor-op[aria-pressed="true"] { border-color: rgb(var(--n-ink)); box-shadow: 0 0 0 2px rgb(var(--n-surface)) inset; }
+  .cor-livre { display: flex; align-items: center; gap: .5rem; margin-top: .7rem; font-size: .8rem; color: rgb(var(--n-ink-2)); cursor: pointer; }
+  .cor-livre input { width: 1.75rem; height: 1.75rem; padding: 0; border: 0; background: none; cursor: pointer; }
   .rodape { @apply border-t border-line text-muted; }
   .avatar { @apply flex size-8 items-center justify-center rounded-full border border-amber-500/40 bg-amber-500/15 text-sm font-semibold text-accent-ink; }
 }
@@ -147,7 +153,14 @@ div[class*="bg-gradient-to-"]:is([class*="-500 "], [class*="-600 "], [class*="-7
 .hab-grupo + .hab-grupo { margin-top: 1.1rem; }
 .hab-titulo { display: flex; align-items: center; gap: .45rem; margin-bottom: .5rem; font-family: Inter, sans-serif;
   font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgb(var(--n-muted)); }
-.hab-titulo > i { color: rgb(var(--a-ink)); font-size: .75rem; }
+.hab-titulo { width: 100%; text-align: left; cursor: pointer; border-radius: .4rem; }
+.hab-titulo:hover { color: rgb(var(--n-ink)); }
+.hab-titulo .seta { font-size: .6rem; color: rgb(var(--n-faint)); transition: transform .15s; }
+.hab-grupo.recolhido .hab-titulo { margin-bottom: 0; }
+.hab-grupo.recolhido .hab-titulo .seta { transform: rotate(-90deg); }
+.hab-grupo.recolhido > .habs, .hab-grupo.recolhido > .hab-numeros { display: none; }
+.buscando .hab-grupo.recolhido > .habs { display: grid; }
+.hab-titulo > i:first-child { color: rgb(var(--a-ink)); font-size: .75rem; }
 .hab-titulo .alvo { letter-spacing: .04em; text-transform: none; font-size: .82rem; font-weight: 600; color: rgb(var(--n-ink)); }
 .hab-titulo .conta { margin-left: auto; font-size: .68rem; letter-spacing: 0; padding: .05rem .4rem; border-radius: .35rem;
   background: rgb(var(--n-surface-2)); color: rgb(var(--n-muted)); }

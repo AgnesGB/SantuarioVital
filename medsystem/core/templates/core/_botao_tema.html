@@ -1,3 +1,27 @@
 <button type="button" onclick="alternarTema()" class="btn-tema" title="Alternar modo claro / escuro" aria-label="Alternar modo claro / escuro">
     <i class="fas fa-moon so-claro"></i><i class="fas fa-sun so-escuro"></i>
 </button>
+<div class="relative">
+    <button type="button" onclick="toggleDropdown('cor-dropdown')" class="btn-tema" title="Cor do site" aria-label="Cor do site"><i class="fas fa-palette"></i></button>
+    <div id="cor-dropdown" class="menu absolute right-0 z-50 mt-1 hidden w-52" style="padding:.75rem">
+        <p class="section-title">Cor do site</p>
+        <div class="cor-grade">
+            <button type="button" class="cor-op" data-cor="" style="background:#f59e0b" title="Dourado" aria-label="Dourado" aria-pressed="false" onclick="escolherCor(this.dataset.cor)"></button>
+            <button type="button" class="cor-op" data-cor="#f97316" style="background:#f97316" title="Laranja" aria-label="Laranja" aria-pressed="false" onclick="escolherCor(this.dataset.cor)"></button>
+            <button type="button" class="cor-op" data-cor="#ef4444" style="background:#ef4444" title="Vermelho" aria-label="Vermelho" aria-pressed="false" onclick="escolherCor(this.dataset.cor)"></button>
+            <button type="button" class="cor-op" data-cor="#ec4899" style="background:#ec4899" title="Rosa" aria-label="Rosa" aria-pressed="false" onclick="escolherCor(this.dataset.cor)"></button>
+            <button type="button" class="cor-op" data-cor="#d946ef" style="background:#d946ef" title="Magenta" aria-label="Magenta" aria-pressed="false" onclick="escolherCor(this.dataset.cor)"></button>
+            <button type="button" class="cor-op" data-cor="#a855f7" style="background:#a855f7" title="Roxo" aria-label="Roxo" aria-pressed="false" onclick="escolherCor(this.dataset.cor)"></button>
+            <button type="button" class="cor-op" data-cor="#6366f1" style="background:#6366f1" title="Índigo" aria-label="Índigo" aria-pressed="false" onclick="escolherCor(this.dataset.cor)"></button>
+            <button type="button" class="cor-op" data-cor="#3b82f6" style="background:#3b82f6" title="Azul" aria-label="Azul" aria-pressed="false" onclick="escolherCor(this.dataset.cor)"></button>
+            <button type="button" class="cor-op" data-cor="#06b6d4" style="background:#06b6d4" title="Ciano" aria-label="Ciano" aria-pressed="false" onclick="escolherCor(this.dataset.cor)"></button>
+            <button type="button" class="cor-op" data-cor="#10b981" style="background:#10b981" title="Verde" aria-label="Verde" aria-pressed="false" onclick="escolherCor(this.dataset.cor)"></button>
+            <button type="button" class="cor-op" data-cor="#84cc16" style="background:#84cc16" title="Lima" aria-label="Lima" aria-pressed="false" onclick="escolherCor(this.dataset.cor)"></button>
+            <button type="button" class="cor-op" data-cor="#94a3b8" style="background:#94a3b8" title="Prata" aria-label="Prata" aria-pressed="false" onclick="escolherCor(this.dataset.cor)"></button>
+        </div>
+        <label class="cor-livre"><input type="color" id="cor-outra" value="#f59e0b" oninput="escolherCor(this.value)"><span>Outra cor…</span></label>
+    </div>
+</div>
+<script>(function(){var c='';try{c=localStorage.getItem('cor')||'';}catch(e){}
+    document.querySelectorAll('[data-cor]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.cor===c));});
+    if(c)document.getElementById('cor-outra').value=c;})();</script>

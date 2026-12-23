@@ -1,7 +1,7 @@
 {# Os grupos de habilidades em cards. grupos = sistema.habilidades.da_ficha(); previa = está na tela de edição #}
 {% for g in grupos %}{% if g.itens or g.numeros %}
 <section class="hab-grupo" data-grupo="{{ g.chave }}">
-    <h3 class="hab-titulo"><i class="fas {{ g.icone }}"></i>{{ g.rotulo }}{% if g.alvo %}<span class="alvo">{{ g.alvo }}</span>{% endif %}<span class="conta">{{ g.itens|length }}</span></h3>
+    <h3><button type="button" class="hab-titulo" aria-expanded="true" title="Recolher ou mostrar este grupo" onclick="var g=this.closest('.hab-grupo'),r=g.classList.toggle('recolhido');this.setAttribute('aria-expanded',!r);try{localStorage.setItem('hab-recolhido-'+g.dataset.grupo,r?'1':'')}catch(e){}"><i class="fas {{ g.icone }}"></i>{{ g.rotulo }}{% if g.alvo %}<span class="alvo">{{ g.alvo }}</span>{% endif %}<span class="conta">{{ g.itens|length }}</span><i class="fas fa-chevron-down seta"></i></button></h3>
     {% if g.numeros %}
     <div class="hab-numeros">{% for rotulo, valor in g.numeros %}<span><b>{{ rotulo }}</b>{{ valor }}</span>{% endfor %}</div>
     {% endif %}

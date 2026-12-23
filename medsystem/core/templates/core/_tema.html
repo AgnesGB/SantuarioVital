@@ -2,3 +2,29 @@
 <script>
 (function(){try{var t=localStorage.getItem('tema');if(t!=='claro'&&t!=='escuro'){t=matchMedia('(prefers-color-scheme: light)').matches?'claro':'escuro';}document.documentElement.dataset.theme=t==='claro'?'light':'dark';}catch(e){document.documentElement.dataset.theme='dark';}})();
 </script>
+{# Cor de destaque escolhida no navegador (localStorage 'cor' = #rrggbb). Sem escolha fica o dourado do site.css. #}
+<script>
+(function(){
+  var SOMBRAS={50:.08,100:.17,200:.33,300:.55,400:.78,500:1,600:-.86,700:-.7,800:-.56,900:-.45,950:-.3};
+  var PAPEL={50:.1,100:.15,200:.24,300:.36}, SUP=[28,25,23], FAMILIAS=['amber','blue','indigo'];
+  function mistura(a,b,t){return a.map(function(v,i){return Math.round(v*t+b[i]*(1-t));}).join(' ');}
+  window.aplicarCor=function(cor){
+    var e=document.documentElement.style, ok=/^#[0-9a-f]{6}$/i.test(cor||''), c=ok?[1,3,5].map(function(i){return parseInt(cor.substr(i,2),16);}):null;
+    Object.keys(SOMBRAS).forEach(function(s){
+      var t=SOMBRAS[s], v=ok?(t>0?mistura(c,[255,255,255],t):mistura(c,[0,0,0],-t)):null;
+      FAMILIAS.forEach(function(f){var n='--c-'+f+'-'+s; if(ok)e.setProperty(n,v);else e.removeProperty(n);});
+    });
+    Object.keys(PAPEL).forEach(function(s){
+      if(ok){e.setProperty('--pa-bg-'+s,mistura(c,SUP,PAPEL[s]));e.setProperty('--pa-bd-'+s,mistura(c,SUP,PAPEL[s]+.16));}
+      else{e.removeProperty('--pa-bg-'+s);e.removeProperty('--pa-bd-'+s);}
+    });
+    if(ok){var l=c.map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);});
+      e.setProperty('--on-accent',(.2126*l[0]+.7152*l[1]+.0722*l[2])>.3?'28 25 23':'255 255 255');}
+    else e.removeProperty('--on-accent');
+  };
+  window.escolherCor=function(cor){try{if(cor)localStorage.setItem('cor',cor);else localStorage.removeItem('cor');}catch(e){} aplicarCor(cor);
+    document.querySelectorAll('[data-cor]').forEach(function(b){b.setAttribute('aria-pressed',String((b.dataset.cor||'')===(cor||'')));});
+    var o=document.getElementById('cor-outra'); if(o&&cor)o.value=cor;};
+  try{var c=localStorage.getItem('cor'); if(c)aplicarCor(c);}catch(e){}
+})();
+</script>

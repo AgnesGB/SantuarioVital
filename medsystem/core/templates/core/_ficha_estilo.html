@@ -2,17 +2,17 @@
     .ficha .rotulo { display:block; font-size:.8rem; font-weight:600; letter-spacing:.03em; color:rgb(var(--c-gray-600)); margin-bottom:.35rem; }
     .ficha .caixa { background:rgb(var(--n-surface)); border:1px solid rgb(var(--c-gray-200)); border-radius:1rem; padding:1.25rem; box-shadow:0 4px 14px rgba(0,0,0,.06); }
     .ficha .caixa h2 { font-size:1.05rem; font-weight:700; color:rgb(var(--c-gray-900)); margin-bottom:1rem; display:flex; align-items:center; gap:.5rem; }
-    .ficha .caixa h2 i { color:#b45309; }
+    .ficha .caixa h2 i { color:rgb(var(--c-amber-700)); }
     .ficha .atr { text-align:center; border:1px solid rgb(var(--c-gray-200)); border-radius:.75rem; padding:.6rem .4rem; }
-    .ficha .atr .sigla { font-size:.75rem; font-weight:700; letter-spacing:.1em; color:#b45309; }
+    .ficha .atr .sigla { font-size:.75rem; font-weight:700; letter-spacing:.1em; color:rgb(var(--c-amber-700)); }
     .ficha .atr .valor { font-size:1.9rem; font-weight:800; color:rgb(var(--c-gray-900)); line-height:1.1; }
     .ficha .marcas ul, .ficha .marcas div { list-style:none; padding:0; margin:0; }
     .ficha .marcas label { display:flex; align-items:center; gap:.45rem; font-size:.92rem; color:rgb(var(--c-gray-700)); padding:.15rem 0; cursor:pointer; }
-    .ficha .marcas input { width:auto !important; accent-color:#b45309; }
+    .ficha .marcas input { width:auto !important; accent-color:rgb(var(--c-amber-700)); }
     .ficha .grupo-per { font-size:.72rem; font-weight:700; letter-spacing:.1em; color:rgb(var(--c-gray-500)); margin:.6rem 0 .1rem; }
     .ficha :is(input[type="text"], input[type="number"], input[type="file"], input[type="search"], select, textarea) { width:100%; padding:.5rem .75rem; border:1px solid rgb(var(--c-gray-300)); border-radius:.5rem; background:rgb(var(--n-surface)); color:rgb(var(--n-ink)); }
     html[data-theme="dark"] .ficha :is(input[type="text"], input[type="number"], input[type="file"], input[type="search"], select, textarea) { background:rgb(var(--c-gray-50)); }
-    .ficha :is(input, select, textarea):focus { outline:none; border-color:transparent; box-shadow:0 0 0 2px #f59e0b; }
+    .ficha :is(input, select, textarea):focus { outline:none; border-color:transparent; box-shadow:0 0 0 2px rgb(var(--c-amber-500)); }
     .ficha .atr input { text-align:center; font-size:1.6rem; font-weight:700; padding:.2rem; }
     .ficha textarea { font-family: Georgia, 'Times New Roman', serif; line-height:1.6; }
 
@@ -20,9 +20,9 @@
     .ficha .abas { display:flex; flex-wrap:wrap; gap:.35rem; border-bottom:1px solid rgb(var(--c-gray-200)); margin-bottom:1rem; }
     .ficha .aba { padding:.45rem .85rem; border-radius:.6rem .6rem 0 0; font-size:.9rem; font-weight:600; color:rgb(var(--c-gray-600)); border:1px solid transparent; border-bottom:none; margin-bottom:-1px; display:flex; align-items:center; gap:.4rem; }
     .ficha .aba:hover { color:rgb(var(--c-gray-900)); }
-    .ficha .aba[aria-selected="true"] { color:#b45309; background:rgb(var(--n-surface)); border-color:rgb(var(--c-gray-200)); }
+    .ficha .aba[aria-selected="true"] { color:rgb(var(--c-amber-700)); background:rgb(var(--n-surface)); border-color:rgb(var(--c-gray-200)); }
     .ficha .aba .alvo { font-weight:400; color:rgb(var(--c-gray-500)); }
-    .ficha .aba .ponto { width:.4rem; height:.4rem; border-radius:999px; background:#f59e0b; }
+    .ficha .aba .ponto { width:.4rem; height:.4rem; border-radius:999px; background:rgb(var(--c-amber-500)); }
     .ficha .texto-livre { white-space:pre-wrap; font-family: Georgia, 'Times New Roman', serif; line-height:1.65; color:rgb(var(--c-gray-800)); }
     .ficha .vazio { color:rgb(var(--c-gray-500)); font-style:italic; }
 
@@ -31,10 +31,10 @@
     .ficha .magia { border:1px solid rgb(var(--c-gray-200)); border-radius:.9rem; padding:.9rem 1rem; background:rgb(var(--c-gray-50)); display:flex; flex-direction:column; gap:.45rem; position:relative; }
     .ficha .magia[hidden] { display:none; }
     .ficha .magia h3 { font-weight:700; font-size:1.02rem; color:rgb(var(--c-gray-900)); }
-    .ficha .magia .circ { position:absolute; top:.75rem; right:.8rem; font-size:.7rem; font-weight:800; letter-spacing:.08em; color:#b45309; border:1px solid #f59e0b; border-radius:999px; padding:.05rem .5rem; }
+    .ficha .magia .circ { position:absolute; top:.75rem; right:.8rem; font-size:.7rem; font-weight:800; letter-spacing:.08em; color:rgb(var(--c-amber-700)); border:1px solid rgb(var(--c-amber-500)); border-radius:999px; padding:.05rem .5rem; }
     .ficha .etiquetas { display:flex; flex-wrap:wrap; gap:.3rem; }
     .ficha .etq { font-size:.75rem; padding:.1rem .55rem; border-radius:999px; background:rgb(var(--c-gray-200)); color:rgb(var(--c-gray-700)); }
-    .ficha .etq.afin { background:#f59e0b22; color:#b45309; font-weight:600; }
+    .ficha .etq.afin { background:rgb(var(--c-amber-500) / .13); color:rgb(var(--c-amber-700)); font-weight:600; }
     .ficha .magia .desc { font-size:.9rem; white-space:pre-wrap; color:rgb(var(--c-gray-700)); line-height:1.5; }
     .ficha .magia.editavel { gap:.4rem; }
     .ficha .magia.editavel .linha { display:grid; grid-template-columns:1fr 1fr; gap:.4rem; }
@@ -44,17 +44,17 @@
     .ficha .magia.editavel input[data-c="nome"] { font-weight:700; width:calc(100% - 1.8rem); }
     .ficha .filtros { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:.6rem; margin-bottom:1rem; }
     .ficha .magia.clicavel { cursor:pointer; transition:border-color .15s, transform .15s, box-shadow .15s; }
-    .ficha .magia.clicavel:hover, .ficha .magia.clicavel:focus-visible { border-color:#f59e0b; transform:translateY(-2px); box-shadow:0 6px 16px rgba(180,83,9,.18); outline:none; }
+    .ficha .magia.clicavel:hover, .ficha .magia.clicavel:focus-visible { border-color:rgb(var(--c-amber-500)); transform:translateY(-2px); box-shadow:0 6px 16px rgb(var(--c-amber-700) / .18); outline:none; }
     .ficha .etq.tipo { background:#dc262618; color:#dc2626; font-weight:700; letter-spacing:.06em; text-transform:uppercase; font-size:.68rem; }
     .ficha .stats { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:.35rem .8rem; margin:0; }
     .ficha .stats dt { font-size:.64rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:rgb(var(--c-gray-500)); }
     .ficha .stats dd { margin:0; font-size:.88rem; color:rgb(var(--c-gray-800)); overflow-wrap:anywhere; }
-    .ficha .abrir { font-size:.75rem; color:#b45309; margin-top:auto; padding-top:.2rem; }
+    .ficha .abrir { font-size:.75rem; color:rgb(var(--c-amber-700)); margin-top:auto; padding-top:.2rem; }
     dialog.modal-magia { max-width:640px; width:calc(100% - 2rem); border:none; border-radius:1rem; padding:0; background:rgb(var(--n-surface)); color:rgb(var(--n-ink)); box-shadow:0 20px 50px rgba(0,0,0,.4); }
     dialog.modal-magia::backdrop { background:rgba(0,0,0,.55); }
     .modal-magia .modal-corpo { padding:1.5rem; position:relative; max-height:85vh; overflow:auto; }
     .modal-magia h3 { font-size:1.45rem; font-weight:800; color:rgb(var(--c-gray-900)); margin-bottom:.5rem; padding-right:2.5rem; }
-    .modal-magia h4 { font-size:.78rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#b45309; margin:1.1rem 0 .35rem; }
+    .modal-magia h4 { font-size:.78rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:rgb(var(--c-amber-700)); margin:1.1rem 0 .35rem; }
     .modal-magia .stats { grid-template-columns:repeat(3, minmax(0,1fr)); margin-top:.9rem; padding:.8rem 1rem; border:1px solid rgb(var(--c-gray-200)); border-radius:.75rem; }
     @media (max-width:520px) { .modal-magia .stats { grid-template-columns:repeat(2, minmax(0,1fr)); } }
     .modal-magia .fechar { position:absolute; top:1rem; right:1rem; width:2rem; height:2rem; border-radius:999px; color:rgb(var(--c-gray-600)); }
@@ -63,7 +63,7 @@
     .ficha .botao { padding:.5rem 1rem; border-radius:.6rem; font-weight:600; font-size:.9rem; }
     .ficha .botao.claro { background:rgb(var(--c-gray-100)); color:rgb(var(--c-gray-700)); }
     .ficha .botao.claro:hover { background:rgb(var(--c-gray-200)); }
-    .ficha .botao.forte { background:linear-gradient(to right,#f59e0b,#b45309); color:#fff; box-shadow:0 4px 12px rgba(180,83,9,.3); }
+    .ficha .botao.forte { background:linear-gradient(to right,rgb(var(--c-amber-500)),rgb(var(--c-amber-700))); color:rgb(var(--on-accent)); box-shadow:0 4px 12px rgb(var(--c-amber-700) / .3); }
 </style>
 <script>
     // abas: qualquer [data-abas] com botões [data-aba] e painéis [data-painel]

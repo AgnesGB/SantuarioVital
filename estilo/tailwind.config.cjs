@@ -14,6 +14,10 @@ const NEUTRO_ESCURO = { 50: "#171412", 100: "#24201d", 200: "#2e2926", 300: "#44
   600: "#b8b2ad", 700: "#d6d3d1", 800: "#e7e5e4", 900: "#f5f5f4", 950: "#fafaf9" };
 const NEUTROS = ["gray", "slate", "zinc", "neutral", "stone"];
 const ALIAS = { blue: "amber", indigo: "amber" }; // a cor "principal" antiga (azul/índigo) vira o dourado
+// As famílias de destaque (amber e os apelidos) leem tudo de variáveis: quem troca a cor do site no navegador
+// (core/_tema.html) só reescreve --c-amber-*, --pa-* e --on-accent.
+const DESTAQUE = ["amber", "blue", "indigo"];
+const papelDestaque = {};
 const FAMILIAS = ["red", "orange", "amber", "yellow", "lime", "green", "emerald", "teal", "cyan", "sky", "blue", "indigo",
   "violet", "purple", "fuchsia", "pink", "rose"];
 
@@ -32,7 +36,11 @@ const D = 'html[data-theme="dark"] ';
 for (const f of FAMILIAS) {
   const base = colors[ALIAS[f] || f], c500 = hex(base["500"]);
   for (const [s, t] of Object.entries({ 50: 0.1, 100: 0.15, 200: 0.24, 300: 0.36 })) {
-    const cor = ch(mix(c500, SURF, t)), borda = ch(mix(c500, SURF, t + 0.16));
+    let cor = ch(mix(c500, SURF, t)), borda = ch(mix(c500, SURF, t + 0.16));
+    if (DESTAQUE.includes(f)) {
+      papelDestaque[`--pa-bg-${s}`] = cor; papelDestaque[`--pa-bd-${s}`] = borda;
+      cor = `var(--pa-bg-${s})`; borda = `var(--pa-bd-${s})`;
+    }
     papeis[`${D}.bg-${f}-${s}, ${D}.hover\\:bg-${f}-${s}:hover`] = { "background-color": `rgb(${cor} / var(--tw-bg-opacity, 1))` };
     papeis[`${D}.border-${f}-${s}`] = { "border-color": `rgb(${borda} / var(--tw-border-opacity, 1))` };
     papeis[`${D}.from-${f}-${s}`] = { "--tw-gradient-from": `rgb(${cor}) var(--tw-gradient-from-position)`,
@@ -41,7 +49,7 @@ for (const f of FAMILIAS) {
     papeis[`${D}.to-${f}-${s}`] = { "--tw-gradient-to": `rgb(${cor}) var(--tw-gradient-to-position)` };
   }
   for (const [s, alvo] of Object.entries({ 700: "300", 800: "200", 900: "100", 950: "50" })) {
-    papeis[`${D}.text-${f}-${s}, ${D}.hover\\:text-${f}-${s}:hover`] = { color: `rgb(${ch(hex(base[alvo]))} / var(--tw-text-opacity, 1))` };
+    papeis[`${D}.text-${f}-${s}, ${D}.hover\\:text-${f}-${s}:hover`] = { color: `rgb(${DESTAQUE.includes(f) ? `var(--c-${f}-${alvo})` : ch(hex(base[alvo]))} / var(--tw-text-opacity, 1))` };
   }
 }
 
@@ -78,7 +86,7 @@ module.exports = {
         faint: "rgb(var(--n-faint) / <alpha-value>)",
         accent: "rgb(var(--c-amber-500) / <alpha-value>)",
         "accent-ink": "rgb(var(--a-ink) / <alpha-value>)",
-        "on-accent": "rgb(28 25 23 / <alpha-value>)",
+        "on-accent": "rgb(var(--on-accent) / <alpha-value>)",
       }),
       fontFamily: {
         display: ["Cinzel", "ui-serif", "Georgia", "serif"],
@@ -103,12 +111,12 @@ module.exports = {
           "--n-bg": "250 249 247", "--n-canvas": "241 239 236", "--n-surface": "255 255 255", "--n-surface-2": "243 242 240",
           "--n-line": "231 229 228", "--n-line-strong": "214 211 209",
           "--n-ink": "28 25 23", "--n-ink-2": "68 64 60", "--n-muted": "120 113 108", "--n-faint": "168 162 158",
-          "--a-ink": "180 83 9" }),
+          "--a-ink": "var(--c-amber-700)", "--on-accent": "28 25 23" }, papelDestaque),
         'html[data-theme="dark"]': Object.assign({ "color-scheme": "dark" }, escuro, {
           "--n-bg": "12 10 9", "--n-canvas": "20 18 16", "--n-surface": "28 25 23", "--n-surface-2": "41 37 36",
           "--n-line": "41 37 36", "--n-line-strong": "68 64 60",
           "--n-ink": "245 245 244", "--n-ink-2": "214 211 209", "--n-muted": "168 162 158", "--n-faint": "120 113 108",
-          "--a-ink": "251 191 36" }),
+          "--a-ink": "var(--c-amber-400)" }),
       });
       addBase(papeis);
     }),

@@ -21,10 +21,10 @@
         transition: background .15s;
     }
     #texto-livro mark.multi { background: #fde047; }
-    #texto-livro mark.ativo { background: #fbbf24; border-bottom-color: #d97706; }
+    #texto-livro mark.ativo { background: rgb(var(--c-amber-400)); border-bottom-color: rgb(var(--c-amber-600)); }
     #texto-livro mark.rascunho { background: #bfdbfe; border-bottom-color: #3b82f6; }
     .comentario-card { transition: top .2s ease, transform .2s ease, box-shadow .2s ease; }
-    .comentario-card.ativo { transform: translateX(-12px); box-shadow: 0 10px 25px -5px rgba(0,0,0,.18); border-color: #f59e0b; }
+    .comentario-card.ativo { transform: translateX(-12px); box-shadow: 0 10px 25px -5px rgba(0,0,0,.18); border-color: rgb(var(--c-amber-500)); }
     @media (min-width: 1024px) {
         #coluna-comentarios.alinhado { position: relative; }
         #coluna-comentarios.alinhado .comentario-card { position: absolute; left: 0; right: 0; }
